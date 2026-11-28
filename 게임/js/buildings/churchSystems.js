@@ -1723,8 +1723,35 @@
             options.unshift({
                 label: activity.label,
                 action: () => {
-                    this.performActivity(activity.id);
-                    this.openNPCMenu(npcId);
+                    const beforeExp = Number(this.data.exp) || 0;
+                    const beforeRank = this.data.rank;
+
+                    const success = this.performActivity(activity.id);
+
+                    const gainedExp = Math.max(
+                        0,
+                        (Number(this.data.exp) || 0) - beforeExp
+                    );
+
+                    const rankMessage =
+                        this.data.rank > beforeRank
+                            ? `\\n계급 승급: ${this.getRankName()}`
+                            : "";
+
+                    const message = success
+                        ? `${activity.label} 완료!\\n균교 EXP +${gainedExp}${rankMessage}`
+                        : "활동을 진행하지 못했습니다. 쿨타임이 남아 있거나 기부금이 부족할 수 있습니다.";
+
+                    this.showDialogue(
+                        npcId,
+                        message,
+                        [
+                            {
+                                label: "돌아가기",
+                                action: () => this.openNPCMenu(npcId)
+                            }
+                        ]
+                    );
                 }
             });
         }
