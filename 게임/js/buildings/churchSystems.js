@@ -132,7 +132,7 @@
                 height: 520,
 
                 positionX: 0,
-                positionY: -100
+                positionY: -15
             }
         }
     };
