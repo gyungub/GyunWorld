@@ -102,10 +102,15 @@
       }
       #dialogLayer .west-actions {display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
       #gyunDialogue {
-        position:absolute!important; inset:0!important; z-index:300!important;
-        display:none; align-items:flex-end!important; justify-content:center!important;
+        position:absolute!important; inset:0!important; z-index:999999!important;
+        width:100%!important; height:100%!important; display:none;
+        align-items:flex-end!important; justify-content:center!important;
         padding:0 16px 15px!important; box-sizing:border-box;
         background:transparent!important; pointer-events:none!important;
+      }
+      #gameScreen > .game-client > #gyunDialogue {
+        position:absolute!important; inset:0!important; z-index:999999!important;
+        width:100%!important; height:100%!important;
       }
       #gyunDialogue .dialogue-stage {
         position:relative!important; width:100%!important; max-width:850px!important;
