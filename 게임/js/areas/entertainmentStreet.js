@@ -389,7 +389,7 @@ if (typeof GyunGame !== "undefined") {
         }
         const p = this.player;
         const interaction = document.getElementById("interaction");
-        if (interaction && p.y <= 105 && p.x >= 1030 && p.x <= 1370) {
+        if (interaction && p.y <= 105 && p.x >= 1820 && p.x <= 2180) {
             interaction.innerHTML = '<strong>E</strong> 키를 눌러 오락의 거리로 이동';
             return;
         }
