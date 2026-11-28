@@ -101,8 +101,8 @@ window.GyunHunt = {
         const level = this.profile.level;
         const weaponId = localStorage.getItem("gyun_equipped_weapon");
         const armorId = localStorage.getItem("gyun_equipped_armor");
-        const weapon = (window.GyunWeapons || []).find(function (item) { return item.id === weaponId; });
-        const armor = (window.GyunArmors || []).find(function (item) { return item.id === armorId; });
+        const weapon = (typeof GyunWeapons !== "undefined" ? GyunWeapons : []).find(function (item) { return item.id === weaponId; });
+        const armor = (typeof GyunArmors !== "undefined" ? GyunArmors : []).find(function (item) { return item.id === armorId; });
         let weaponLevel = 0;
         let armorLevel = 0;
         if (typeof GyunBlacksmith !== "undefined") {
@@ -435,7 +435,7 @@ window.GyunHunt = {
         if (action === "potion") {
             if (player.hp >= player.maxHp) return;
             const potions = this.getPotions();
-            const candidates = (window.GyunPotions || []).filter(function (potion) { return Number(potions[potion.id]) > 0; }).sort(function (a, b) { return b.heal - a.heal; });
+            const candidates = (typeof GyunPotions !== "undefined" ? GyunPotions : []).filter(function (potion) { return Number(potions[potion.id]) > 0; }).sort(function (a, b) { return b.heal - a.heal; });
             if (!candidates.length) { this.toast("사용할 수 있는 체력 물약이 없습니다."); return; }
             const potion = candidates[0];
             const heal = Math.min(potion.heal, player.maxHp - player.hp);
@@ -664,7 +664,7 @@ window.GyunHunt = {
     confirmRetreat() {
         if (this.busy) return;
         const overlay = this.ensureOverlay();
-        overlay.innerHTML = '<div class="hunt-shell hunt-confirm"><small>WITHDRAWAL</small><h2>정말 전투를 포기할까요?</h2><p>현재 원정의 보상은 획득할 수 없습니다. 이미 얻은 전리품도 사라집니다.</p><div><button class="hunt-primary" data-action="yes">철수한다</button><button class="hunt-secondary" data-action="no">계속 싸운다</button></div></div>';
+        overlay.innerHTML = '<div class="hunt-shell hunt-confirm"><small>WITHDRAWAL</small><h2>정말 전투를 포기할까요?</h2><p>경험치와 G 보상은 받을 수 없습니다. 이미 기록된 처치와 재료는 유지됩니다.</p><div><button class="hunt-primary" data-action="yes">철수한다</button><button class="hunt-secondary" data-action="no">계속 싸운다</button></div></div>';
         const self = this;
         overlay.onclick = function (event) {
             const action = event.target.closest("button");
