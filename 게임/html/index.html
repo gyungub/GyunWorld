@@ -172,13 +172,13 @@
 <script src="../js/buildings/church.js"></script>
 <script src="../js/buildings/churchSystems.js"></script>
 <script src="../js/inventory.js"></script>
+<!-- WEST DISTRICT: load its controller before the main game engine -->
+<script src="../js/areas/westDistrict/westData.js" onerror="console.error('West district data failed to load')"></script>
+<script src="../js/areas/westDistrict/westNPCs.js" onerror="console.error('West district NPC module failed to load')"></script>
+<script src="../js/areas/westDistrict/westQuests.js" onerror="console.error('West district quest module failed to load')"></script>
+<script src="../js/areas/westDistrict/westActivities.js" onerror="console.error('West district activity module failed to load')"></script>
+<script src="../js/areas/westDistrict/westDistrict.js" onerror="console.error('West district controller failed to load')"></script>
 <script src="../js/game.js"></script>
-<!-- WEST DISTRICT: dedicated map, NPC, quest and activity modules -->
-<script src="../js/areas/westDistrict/westData.js"></script>
-<script src="../js/areas/westDistrict/westNPCs.js"></script>
-<script src="../js/areas/westDistrict/westQuests.js"></script>
-<script src="../js/areas/westDistrict/westActivities.js"></script>
-<script src="../js/areas/westDistrict/westDistrict.js"></script>
 <script src="../js/areas/entertainmentStreet.js"></script>
 <script src="../js/script.js"></script>
 
