@@ -109,10 +109,30 @@
       }
       #gyunDialogue .dialogue-stage {
         position:relative!important; width:100%!important; max-width:850px!important;
-        height:auto!important; min-height:0!important; margin:0!important;
-        padding:0!important; display:block!important; pointer-events:auto!important;
+        height:min(620px,85vh)!important; min-height:0!important; margin:0!important;
+        padding:0!important; display:flex!important; flex-direction:column!important;
+        justify-content:flex-end!important; pointer-events:auto!important;
       }
-      #gyunDialogue .dialogue-portrait {display:none!important}
+      #gyunDialogue .dialogue-portrait.gyun-protagonist-active {
+        display:block!important; position:absolute!important; right:8px!important;
+        bottom:145px!important; width:min(380px,44vw)!important;
+        height:min(470px,62vh)!important; object-fit:contain!important;
+        object-position:bottom center!important; z-index:1!important;
+        pointer-events:none!important; filter:drop-shadow(0 8px 24px rgba(0,0,0,.55));
+      }
+      #dialogLayer .game-dialog {overflow:visible!important}
+      #dialogLayer .gyun-protagonist-portrait {
+        position:absolute!important; right:8px!important;
+        bottom:calc(100% - 10px)!important;
+        width:min(360px,42vw)!important; height:min(450px,60vh)!important;
+        object-fit:contain!important; object-position:bottom center!important;
+        z-index:1!important; pointer-events:none!important;
+        filter:drop-shadow(0 8px 24px rgba(0,0,0,.55));
+      }
+      #dialogLayer .game-dialog-name,
+      #dialogLayer .game-dialog-text,
+      #dialogLayer .west-actions,
+      #gyunDialogue .dialogue-panel > * {position:relative;z-index:2}
       #gyunDialogue .dialogue-job,
       #gyunDialogue .dialogue-divider,
       #gyunDialogue .dialogue-footer {display:none!important}
@@ -154,6 +174,33 @@
     const hidden = [...root.querySelectorAll("button")].map(node => ({
       node, display:node.style.display, disabled:node.disabled
     }));
+
+    // 주인공 대사일 때만 전용 일러스트를 표시하고, 원래 NPC 초상화는 복구한다.
+    const churchOverlay = root.closest("#gyunDialogue");
+    let portrait = churchOverlay
+      ? churchOverlay.querySelector(".dialogue-portrait")
+      : root.querySelector(".gyun-protagonist-portrait");
+    const createdPortrait = !portrait;
+    if (!portrait) {
+      portrait = document.createElement("img");
+      portrait.className = "gyun-protagonist-portrait";
+      portrait.alt = "주인공";
+      root.appendChild(portrait);
+    }
+    const portraitState = {
+      node:portrait,
+      created:createdPortrait,
+      src:portrait.getAttribute("src"),
+      display:portrait.style.display,
+      hadActiveClass:portrait.classList.contains("gyun-protagonist-active"),
+      onerror:portrait.onerror
+    };
+    portrait.onerror = () => { portrait.style.display = "none"; };
+    portrait.src = "../../캐릭터/완성본/주인공.png";
+    portrait.alt = "주인공";
+    portrait.classList.add("gyun-protagonist-active");
+    portrait.style.display = "block";
+
     const continueButton = document.createElement("button");
     continueButton.type = "button";
     continueButton.className = "gyun-speech-continue";
@@ -163,7 +210,7 @@
     nameNode.textContent = "주인공";
     textNode.textContent = line;
     root.appendChild(continueButton);
-    state.pending = {root,button,nameNode,textNode,oldName,oldText,hidden,continueButton};
+    state.pending = {root,button,nameNode,textNode,oldName,oldText,hidden,continueButton,portraitState};
 
     continueButton.addEventListener("click", () => {
       const p = state.pending;
@@ -171,6 +218,17 @@
       p.continueButton.remove();
       p.nameNode.textContent = p.oldName;
       p.textNode.innerHTML = p.oldText;
+      const ps = p.portraitState;
+      if (ps) {
+        if (ps.created) ps.node.remove();
+        else {
+          if (ps.src === null) ps.node.removeAttribute("src");
+          else ps.node.setAttribute("src", ps.src);
+          ps.node.style.display = ps.display;
+          ps.node.onerror = ps.onerror;
+          if (!ps.hadActiveClass) ps.node.classList.remove("gyun-protagonist-active");
+        }
+      }
       p.hidden.forEach(({node,display,disabled}) => {
         if (node.isConnected) { node.style.display = display; node.disabled = disabled; }
       });
