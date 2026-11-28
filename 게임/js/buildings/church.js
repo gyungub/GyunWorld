@@ -234,18 +234,21 @@ const GyunChurch = {
             saved = {};
         }
 
-        const exp = Math.max(
-            0,
-            Number(saved.exp) || 0
-        );
+        const rawExp = Number(saved.exp);
+        const exp = Number.isFinite(rawExp)
+            ? Math.max(0, rawExp)
+            : 0;
 
-        const savedRank = Math.max(
-            0,
-            Math.min(
-                this.ranks.length - 1,
-                Number(saved.rank) || 0
+        const rawRank = Number(saved.rank);
+        const savedRank = Number.isFinite(rawRank)
+            ? Math.max(
+                0,
+                Math.min(
+                    this.ranks.length - 1,
+                    Math.floor(rawRank)
+                )
             )
-        );
+            : 0;
 
         // 저장된 EXP가 계급보다 앞서 있다면 로드 시 승급 상태를 복구
         const rankFromExp = this.ranks.reduce(
