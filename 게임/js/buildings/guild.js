@@ -285,6 +285,10 @@ const GyunGuild = {
                         의뢰 확인
                     </button>
 
+                    <button class="game-dialog-close" id="guildHuntButton">
+                        사냥터 출정
+                    </button>
+
                     <button class="game-dialog-close" id="guildInfoButton">
                         모험가 정보
                     </button>
@@ -300,6 +304,18 @@ const GyunGuild = {
 
         document.getElementById("guildQuestButton").onclick =
             () => this.showQuestBoard();
+
+        const huntButton = document.getElementById("guildHuntButton");
+        if (huntButton) {
+            huntButton.onclick = () => {
+                GyunGame.closeDialog();
+                if (typeof GyunHunt !== "undefined") {
+                    GyunHunt.open();
+                } else {
+                    GyunGame.showToast("사냥 시스템을 불러오지 못했습니다.");
+                }
+            };
+        }
 
         document.getElementById("guildInfoButton").onclick =
             () => this.showAdventurerInfo();
