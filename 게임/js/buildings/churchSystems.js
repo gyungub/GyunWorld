@@ -160,6 +160,23 @@
             }
         },
         {
+            id: "first_baptism",
+            name: "입교의 절차",
+            type: "general",
+            npc: "baptism_priest",
+            description: "세례·입교실에서 입교 교육을 한 번 진행하세요.",
+            objective: {
+                type: "activity",
+                target: "baptism",
+                count: 1
+            },
+            reward: {
+                exp: 40,
+                g: 30,
+                relationship: 3
+            }
+        },
+        {
             id: "library_reader",
             name: "지식의 첫걸음",
             type: "repeat",
@@ -280,6 +297,41 @@
                 relationship: 5
             },
             requires: "first_prayer"
+        },
+        {
+            id: "visit_library",
+            name: "지식의 공간",
+            type: "general",
+            npc: "librarian",
+            description: "대도서관에 입장해 문헌의 공간을 둘러보세요.",
+            objective: {
+                type: "visit",
+                target: "library",
+                count: 1
+            },
+            reward: {
+                exp: 25,
+                g: 40,
+                relationship: 2
+            }
+        },
+        {
+            id: "visit_council_office",
+            name: "상층부 탐방",
+            type: "rank",
+            requiredRank: 5,
+            npc: "council_secretary",
+            description: "평의회 집무실에 입장하세요.",
+            objective: {
+                type: "visit",
+                target: "council_office",
+                count: 1
+            },
+            reward: {
+                exp: 100,
+                g: 150,
+                relationship: 5
+            }
         },
         {
             id: "pope_audience",
@@ -1560,6 +1612,61 @@
                     this.performActivity(activity.id);
                     this.openNPCMenu(npcId);
                 }
+            });
+        }
+
+        const npcTopics = {
+            registrar: {
+                label: "신도 등록 안내",
+                message: this.data.joined
+                    ? `현재 등록 상태: 완료\\n계급: ${this.getRankName()}\\n보유 EXP: ${this.data.exp}`
+                    : "아직 균교 신도로 등록되지 않았습니다. 접수실에서 가입할 수 있습니다."
+            },
+            counselor: {
+                label: "계급과 활동 안내",
+                message: "균교 활동을 통해 EXP를 쌓으면 계급이 올라갑니다. 계급이 높아질수록 대성당의 상층 시설을 이용할 수 있습니다."
+            },
+            archivist: {
+                label: "기록 보관 안내",
+                message: "이곳에서는 신도 등록 기록과 균교의 행정 문서를 보관합니다. 개인 등록 정보는 접수실에서도 확인할 수 있습니다."
+            },
+            relic_keeper: {
+                label: "성물 관리 규정 확인",
+                message: "성물은 균교의 엄격한 관리 대상입니다. 열람과 취급에는 별도의 권한이 필요하며, 허가되지 않은 정보는 공개할 수 없습니다."
+            },
+            council_secretary: {
+                label: "평의회 업무 안내",
+                message: "평의회 집무실은 최고평의회의 문서와 주요 정책 검토를 담당합니다. 내부 자료는 권한이 확인된 신도에게만 공개됩니다."
+            },
+            council_member: {
+                label: "평의회에 관해 묻기",
+                message: "최고평의회는 균교의 주요 정책과 중대한 사안을 논의합니다. 회의 내용은 관계자 외에는 공개되지 않습니다."
+            },
+            pope_attendant: {
+                label: "교황 알현 절차 확인",
+                message: "교황 알현실은 최고 계급 NAMED에게 허가됩니다. 알현실을 통과하면 교황 집무실로 이동할 수 있습니다."
+            },
+            pope: {
+                label: "교황의 말씀 듣기",
+                message: "균교의 길을 걸으려면 먼저 자신의 역할과 책임을 이해해야 하네. 신도여, 꾸준히 경험을 쌓고 자신의 자리를 증명하게."
+            }
+        };
+
+        const topic = npcTopics[npcId];
+
+        if (topic) {
+            options.unshift({
+                label: topic.label,
+                action: () => this.showDialogue(
+                    npcId,
+                    topic.message,
+                    [
+                        {
+                            label: "돌아가기",
+                            action: () => this.openNPCMenu(npcId)
+                        }
+                    ]
+                )
             });
         }
 
