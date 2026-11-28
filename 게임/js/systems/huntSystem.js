@@ -565,9 +565,10 @@ window.GyunHunt = {
                 this.addLog(enemy.name + "이(가) 생명력 " + heal + "을 흡수했다.");
             }
             if ((enemy.intent === "special" || enemy.intent === "desperate") && Math.random() < 0.38 && player.hp > 0) {
-                const status = { id: "poison", turns: 2, power: Math.max(2, Math.floor(enemy.attack * 0.08)), name: "중독" };
-                this.status.push(status);
-                this.addLog("독성 잔류물이 몸에 스며들었다. 다음 2턴 동안 지속 피해를 받는다.");
+                const statusId = enemy.element === "화염" ? "burn" : "poison";
+                const statusName = statusId === "burn" ? "화상" : "중독";
+                this.applyStatus(statusId, statusName, 2, Math.max(2, Math.floor(enemy.attack * 0.07)));
+                this.addLog(statusName + " 상태가 적용되었다. 지속 피해에 주의하라.");
             }
             if (enemy.isBoss && enemy.hp / enemy.maxHp < 0.5 && enemy.phase === 1) {
                 enemy.phase = 2;
@@ -589,13 +590,65 @@ window.GyunHunt = {
             }
         });
         this.status = this.status.filter(function (item) { return item.turns > 0; });
-        if (player.hp <= 0) { this.endRun(false, "상태 이상으로 전투 불능"); return; }
+        this.turn++;
+        const zoneId = this.zoneId;
+        if (this.turn % 3 === 0 && zoneId === "greenfield") {
+            const heal = Math.min(6, player.maxHp - player.hp);
+            player.hp += heal;
+            if (heal > 0) this.addLog("초원의 산들바람이 HP " + heal + "을 회복시켰다.");
+        } else if (this.turn % 3 === 0 && zoneId === "ash_ruins") {
+            const damage = Math.max(2, Math.floor(enemy.attack * 0.035));
+            player.hp = Math.max(0, player.hp - damage);
+            this.totalTaken += damage;
+            this.addLog("폐허의 낙석! " + damage + " 피해를 받았다.");
+        } else if (this.turn % 3 === 0 && zoneId === "crystal_cave") {
+            const reflect = Math.max(3, Math.floor(enemy.maxHp * 0.006));
+            enemy.hp = Math.max(0, enemy.hp - reflect);
+            this.addLog("수정 공명이 적에게 " + reflect + " 반사 피해를 주었다.");
+            if (enemy.hp <= 0) { this.defeatEnemy(); return; }
+        } else if (this.turn % 3 === 0 && zoneId === "mire") {
+            this.applyStatus("poison", "늪독", 2, Math.max(2, Math.floor(enemy.attack * 0.045)));
+            this.addLog("늪의 독안개가 몸에 스며들었다.");
+        } else if (this.turn % 3 === 0 && zoneId === "red_canyon") {
+            const damage = Math.max(3, Math.floor(enemy.attack * 0.04));
+            player.hp = Math.max(0, player.hp - damage);
+            this.totalTaken += damage;
+            this.addLog("협곡의 열풍이 HP " + damage + "을 앗아갔다.");
+        } else if (this.turn % 3 === 0 && zoneId === "hollow_forest") {
+            enemy.attack = Math.max(1, Math.floor(enemy.attack * 0.94));
+            this.addLog("공허 수림의 그림자가 적의 기세를 꺾었다.");
+        } else if (this.turn % 3 === 0 && zoneId === "sealed_depths") {
+            player.stamina = Math.max(0, player.stamina - 1);
+            this.addLog("봉인 장치가 기력을 흡수했다.");
+        } else if (this.turn % 3 === 0 && zoneId === "rift_nexus") {
+            if (Math.random() < 0.5) {
+                const heal = Math.min(10, player.maxHp - player.hp);
+                player.hp += heal;
+                this.addLog("균열의 역류가 HP " + heal + "을 회복시켰다.");
+            } else {
+                const damage = Math.max(4, Math.floor(enemy.attack * 0.055));
+                player.hp = Math.max(0, player.hp - damage);
+                this.totalTaken += damage;
+                this.addLog("공간이 뒤틀리며 " + damage + " 피해를 받았다.");
+            }
+        }
+        if (player.hp <= 0) { this.endRun(false, "사냥터의 환경 효과로 전투 불능"); return; }
         Object.keys(this.cooldowns).forEach(function (key) { selfCooldown(this, key); }, this);
         function selfCooldown(owner, key) { if (owner.cooldowns[key] > 0) owner.cooldowns[key]--; }
         player.stamina = Math.min(player.maxStamina, player.stamina + 1);
         enemy.intent = this.rollIntent();
         this.busy = false;
         this.renderBattle();
+    },
+
+    applyStatus(id, name, turns, power) {
+        const existing = this.status.find(function (item) { return item.id === id; });
+        if (existing) {
+            existing.turns = Math.max(existing.turns, turns);
+            existing.power = Math.max(existing.power || 0, power || 0);
+        } else {
+            this.status.push({ id: id, name: name, turns: turns, power: power || 0 });
+        }
     },
 
     inspectEnemy() {
@@ -642,6 +695,8 @@ window.GyunHunt = {
 
     finishRun() {
         const daily = this.profile.daily;
+        this.profile.totalClears++;
+        this.profile.daily.clears++;
         if (!daily.claimed && daily.kills >= 20 && daily.clears >= 3) {
             daily.claimed = true;
             this.runRewards.exp += 300;
@@ -649,8 +704,6 @@ window.GyunHunt = {
             this.runRewards.drops.push({ name: "일일 사냥 목표 달성 보너스", amount: 1 });
         }
         const result = this.addExperience(this.runRewards.exp);
-        this.profile.totalClears++;
-        this.profile.daily.clears++;
         this.profile.streak++;
         this.profile.bestStreak = Math.max(this.profile.bestStreak, this.profile.streak);
         if (this.profile.totalKills >= 1 && this.profile.achievements.indexOf("first_blood") < 0) this.profile.achievements.push("first_blood");
