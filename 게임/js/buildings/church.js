@@ -262,17 +262,33 @@ const GyunChurch = {
         // 관리자가 부여한 계급 등 기존의 더 높은 계급은 강제로 낮추지 않음
         const rank = Math.max(savedRank, rankFromExp);
 
+        const cooldowns = {};
+
+        if (
+            saved.cooldowns &&
+            typeof saved.cooldowns === "object" &&
+            !Array.isArray(saved.cooldowns)
+        ) {
+            for (const [activityId, timestamp] of Object.entries(
+                saved.cooldowns
+            )) {
+                const value = Number(timestamp);
+
+                if (
+                    typeof activityId === "string" &&
+                    Number.isFinite(value) &&
+                    value > 0
+                ) {
+                    cooldowns[activityId] = value;
+                }
+            }
+        }
+
         return {
             joined: Boolean(saved.joined),
             exp,
             rank,
-
-            cooldowns:
-                saved.cooldowns &&
-                typeof saved.cooldowns === "object" &&
-                !Array.isArray(saved.cooldowns)
-                    ? saved.cooldowns
-                    : {}
+            cooldowns
         };
     },
 
