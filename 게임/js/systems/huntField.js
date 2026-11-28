@@ -40,9 +40,9 @@ window.GyunHuntField = {
   const ids=zone.monsterIds;
   for(let i=0;i<12;i++)this.spawn(ids[i%ids.length],300+(i%4)*560,420+Math.floor(i/4)*380,false);
   this.spawn(zone.bossId,1850,430,true);
-  const controls=document.getElementById("huntScreenControls");
+  const controlRoot=document.getElementById("huntScreenControls");
   if(this.screenControlsHandler)document.getElementById("gameScreen").removeEventListener("click",this.screenControlsHandler);
-  this.screenControlsHandler=e=>{const b=e.target.closest("button");if(!b||!controls.contains(b))return;if(b.dataset.fight)this.action(b.dataset.fight);if(b.dataset.field==="map")this.openZoneSelect();if(b.dataset.field==="leave")this.leave();};
+  this.screenControlsHandler=e=>{const b=e.target.closest("button");if(!b||!controlRoot.contains(b))return;if(b.dataset.fight)this.action(b.dataset.fight);if(b.dataset.field==="map")this.openZoneSelect();if(b.dataset.field==="leave")this.leave();};
   document.getElementById("gameScreen").addEventListener("click",this.screenControlsHandler);
   this.renderEnemies();this.renderHud();GyunGame.updateCamera();GyunGame.renderPlayer();this.addLog(zone.name+"에 진입했다. 주변의 적을 찾아라.");
  },
