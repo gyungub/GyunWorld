@@ -1735,11 +1735,11 @@
 
                     const rankMessage =
                         this.data.rank > beforeRank
-                            ? `\\n계급 승급: ${this.getRankName()}`
+                            ? `\n계급 승급: ${this.getRankName()}`
                             : "";
 
                     const message = success
-                        ? `${activity.label} 완료!\\n균교 EXP +${gainedExp}${rankMessage}`
+                        ? `${activity.label} 완료!\n균교 EXP +${gainedExp}${rankMessage}`
                         : "활동을 진행하지 못했습니다. 쿨타임이 남아 있거나 기부금이 부족할 수 있습니다.";
 
                     this.showDialogue(
