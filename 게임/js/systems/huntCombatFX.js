@@ -109,7 +109,7 @@
     const items = [
       ["attack", this.lastAttack, 480],
       ["skill", this.lastSkill, 3200],
-      ["dodge", this.dodgeUntil - 1250, 1000]
+      ["dodge", this.dodgeUntil - 1250, 2250]
     ];
     items.forEach(([id, started, duration]) => {
       const node = ui.cooldowns.querySelector('[data-cd="' + id + '"]');
