@@ -1,0 +1,76 @@
+/* GYUNWORLD / ARDEN ENTERTAINMENT STREET */
+.entertainment-street {
+    position:absolute; left:0; top:0; width:1600px; height:950px; overflow:hidden;
+    color:#fff8e9; font-family:Arial,sans-serif;
+    background:radial-gradient(ellipse at 50% 18%,rgba(255,239,176,.42),transparent 38%),linear-gradient(180deg,#8fc5d4 0%,#c8dfc7 42%,#77a76d 43%,#63935d 100%);
+    image-rendering:pixelated;
+}
+.entertainment-skyline {
+    position:absolute; inset:80px 0 auto; height:180px; opacity:.65;
+    background:linear-gradient(90deg,transparent 0 4%,#b78c63 4% 10%,transparent 10% 14%,#d3b07b 14% 22%,transparent 22% 29%,#b88b62 29% 36%,transparent 36% 45%,#d4b17a 45% 54%,transparent 54% 62%,#b88b62 62% 70%,transparent 70% 78%,#d3b07b 78% 88%,transparent 88%);
+    clip-path:polygon(0 100%,0 28%,5% 28%,5% 0,12% 0,12% 100%,18% 100%,18% 22%,25% 22%,25% 100%,31% 100%,31% 8%,39% 8%,39% 100%,45% 100%,45% 30%,54% 30%,54% 100%,60% 100%,60% 15%,68% 15%,68% 100%,76% 100%,76% 26%,84% 26%,84% 100%,90% 100%,90% 5%,97% 5%,97% 100%);
+}
+.entertainment-lanterns {
+    position:absolute; inset:0 0 auto; height:210px;
+    background:radial-gradient(circle,#fff2b8 0 5px,#d59b4e 6px 8px,transparent 9px) 80px 25px/180px 95px repeat-x,linear-gradient(7deg,transparent 48%,rgba(95,64,42,.8) 49% 50%,transparent 51%);
+}
+.entertainment-road {
+    position:absolute; left:0; top:455px; width:1600px; height:310px;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,transparent 3px 100px),linear-gradient(180deg,#d4b58a,#b88e64);
+    border-top:12px solid #e8d2a7; border-bottom:12px solid #e8d2a7;
+    box-shadow:inset 0 10px 0 rgba(91,62,39,.12),inset 0 -10px 0 rgba(91,62,39,.12);
+}
+.entertainment-road-line { position:absolute; left:0; top:603px; width:1600px; border-top:5px dashed rgba(255,245,214,.65); }
+.entertainment-plaza { position:absolute; left:650px; top:55px; width:300px; text-align:center; color:#68472c; text-shadow:0 1px rgba(255,255,255,.65); }
+.entertainment-plaza span,.entertainment-plaza strong,.entertainment-plaza small { display:block; }
+.entertainment-plaza span { font-size:10px; letter-spacing:3px; font-weight:bold; }
+.entertainment-plaza strong { margin:7px 0; font-size:31px; letter-spacing:5px; }
+.entertainment-plaza small { font-size:12px; }
+.entertainment-booth {
+    position:absolute; width:230px; height:130px; padding:38px 12px 10px; text-align:center; color:#fff7e7;
+    background:linear-gradient(180deg,#98623c,#70442e); border:5px solid #593722; border-radius:8px;
+    box-shadow:0 9px 0 rgba(55,43,31,.22),0 12px 18px rgba(40,54,38,.2); z-index:5;
+}
+.entertainment-booth strong { display:block; font-size:17px; text-shadow:0 2px 2px #39251a; }
+.entertainment-booth small { display:block; margin-top:5px; font-size:10px; color:#f6dfb9; }
+.booth-awning { position:absolute; top:-19px; left:-5px; right:-5px; height:35px; border:4px solid #593722; border-radius:7px 7px 0 0; background:repeating-linear-gradient(90deg,#f2d48c 0 24px,#b84f46 24px 48px); }
+.ring-booth { left:255px; top:245px; }
+.quiz-booth { left:575px; top:205px; }
+.snack-booth { left:960px; top:265px; }
+.stage-booth { left:1230px; top:205px; }
+.photo-booth { left:365px; top:570px; }
+.ring-targets { display:flex; justify-content:center; gap:14px; margin-top:8px; }
+.ring-targets i { width:17px; height:17px; border:4px solid #e6c46f; border-radius:50%; box-shadow:0 2px 0 #38251a; }
+.quiz-mark { position:absolute; right:15px; top:42px; color:#ffe29a; font-size:32px; font-weight:bold; }
+.snack-display { display:flex; justify-content:center; gap:12px; margin-top:9px; }
+.snack-display i { width:17px; height:17px; border-radius:50% 50% 40% 40%; background:#e6b45e; border:2px solid #77452a; }
+.stage-lights { margin-top:8px; color:#ffe7a2; font-size:20px; letter-spacing:8px; }
+.photo-frame { width:70px; margin:8px auto 0; padding:5px; border:3px solid #f0d99f; background:#4d6871; color:#fff; font-size:10px; letter-spacing:2px; }
+.entertainment-fountain {
+    position:absolute; left:765px; top:500px; width:150px; height:115px; border:10px solid #d7c39b; border-radius:50%;
+    background:radial-gradient(ellipse,#76c8d2 0 35%,#4b9ca8 36% 55%,#c6b38c 56%);
+    box-shadow:0 6px 0 rgba(53,63,45,.2); color:#fff8e7; text-align:center; padding-top:42px;
+    font-size:12px; font-weight:bold; text-shadow:0 1px 3px #344; z-index:3;
+}
+.fountain-water { position:absolute; width:20px; height:45px; left:55px; top:-32px; border-left:4px solid #b8f0f2; border-right:4px solid #b8f0f2; border-radius:50%; }
+.entertainment-npc { position:absolute; width:76px; height:115px; text-align:center; z-index:8; }
+.entertainment-npc img { display:block; width:68px; height:88px; object-fit:contain; image-rendering:pixelated; margin:0 auto; filter:drop-shadow(0 4px 2px rgba(0,0,0,.3)); }
+.entertainment-npc span { display:inline-block; padding:4px 7px; border-radius:4px; background:rgba(42,39,32,.82); color:#fff; font-size:10px; white-space:nowrap; }
+.guide-npc { left:855px; top:625px; }
+.musician-npc { left:1150px; top:660px; }
+.entertainment-exit {
+    position:absolute; left:710px; bottom:18px; width:180px; height:58px; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; background:#5b4632; border:4px solid #e3c48c; border-radius:7px;
+    color:#fff4d7; z-index:8; box-shadow:0 4px 0 rgba(0,0,0,.2);
+}
+.entertainment-exit strong { font-size:14px; }
+.entertainment-exit small { margin-top:3px; color:#f1d69e; font-size:10px; }
+.entertainment-dialog .entertainment-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.entertainment-dialog .game-dialog-close { margin:0; min-width:105px; }
+@media (max-width:700px) {
+    .entertainment-plaza strong { font-size:25px; }
+    .entertainment-booth { transform:scale(.86); transform-origin:top left; }
+    .entertainment-fountain,.entertainment-npc { transform:scale(.85); transform-origin:top left; }
+    .entertainment-dialog .entertainment-actions { gap:6px; }
+    .entertainment-dialog .game-dialog-close { min-width:90px; padding:8px 12px; }
+}
