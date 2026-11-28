@@ -113,10 +113,26 @@
         width:100%!important; height:100%!important;
       }
       #gyunDialogue .dialogue-stage {
-        position:relative!important; width:100%!important; max-width:850px!important;
-        height:min(620px,85vh)!important; min-height:0!important; margin:0!important;
+        position:relative!important; width:100%!important; max-width:1500px!important;
+        height:min(820px,94vh)!important; min-height:0!important; margin:0!important;
         padding:0!important; display:flex!important; flex-direction:column!important;
-        justify-content:flex-end!important; pointer-events:auto!important;
+        justify-content:flex-end!important; pointer-events:auto!important; overflow:visible!important;
+      }
+      #gyunDialogue .dialogue-player-portrait {
+        display:block!important; position:absolute!important; left:2%!important; right:auto!important;
+        bottom:145px!important; width:min(440px,35vw)!important; height:min(690px,78vh)!important;
+        object-fit:contain!important; object-position:bottom center!important; z-index:1!important;
+        pointer-events:none!important; background:transparent!important; filter:none!important;
+      }
+      #gyunDialogue .dialogue-portrait {
+        position:absolute!important; left:auto!important; right:2%!important;
+        bottom:145px!important; width:min(440px,35vw)!important; height:min(690px,78vh)!important;
+        object-fit:contain!important; object-position:bottom center!important; z-index:1!important;
+        pointer-events:none!important; background:transparent!important; filter:none!important;
+      }
+      #gyunDialogue .dialogue-panel {
+        position:relative!important; z-index:3!important; width:min(850px,72%)!important;
+        margin:0 auto!important;
       }
       #gyunDialogue .dialogue-portrait.gyun-protagonist-active {
         display:block!important; position:absolute!important; right:8px!important;
