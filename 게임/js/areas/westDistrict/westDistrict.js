@@ -1,7 +1,7 @@
 /* GYUNWORLD / ARDEN WEST DISTRICT
    Independent area controller. The main game only calls enter/update/interact.
 */
-const GyunWestDistrict = {
+window.GyunWestDistrict = {
     active:false,
     width:1900,
     height:1400,
