@@ -11,7 +11,7 @@
 .hunt-fx-spark{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff2ad;box-shadow:0 0 12px 4px #ffb84d;animation:huntSpark .48s ease-out forwards}
 .hunt-fx-spark.kill{background:#fff2ad;box-shadow:0 0 16px 6px #ff9b3d}
 .hunt-fx-spark.skill{background:#a9f4ff;box-shadow:0 0 16px 5px #49cfff}
-.hunt-fx-cooldowns{position:absolute;z-index:42;left:50%;bottom:112px;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none}
+.hunt-fx-cooldowns{position:absolute;z-index:125;left:50%;bottom:102px;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none}
 .hunt-fx-cooldowns>div{position:relative;display:grid;grid-template-columns:34px auto;grid-template-rows:18px 15px;column-gap:8px;min-width:112px;padding:8px 10px 11px;background:#101a1beF;border:1px solid #bba875;border-radius:8px;color:#fff1d0;box-shadow:0 5px 18px #0008;overflow:hidden}
 .hunt-fx-cooldowns b{grid-row:1/3;display:grid;place-items:center;border:1px solid #d8c18a;border-radius:6px;background:#594a31;font-size:17px}
 .hunt-fx-cooldowns span{font-size:11px;font-weight:900}.hunt-fx-cooldowns small{font-size:10px;color:#d5c39a}
@@ -25,4 +25,4 @@
 @keyframes huntSpark{0%{opacity:1;translate:0 0;scale:1.2}100%{opacity:0;translate:var(--dx) var(--dy);scale:.1}}
 @keyframes huntRedFlash{0%{opacity:1}100%{opacity:0}}
 @keyframes huntScreenShake{0%,100%{transform:translate(0,0)}15%{transform:translate(-7px,3px)}30%{transform:translate(6px,-4px)}45%{transform:translate(-5px,-3px)}60%{transform:translate(5px,4px)}75%{transform:translate(-3px,2px)}}
-@media(max-width:760px){.hunt-fx-cooldowns{bottom:152px;gap:4px}.hunt-fx-cooldowns>div{min-width:82px;padding:6px}.hunt-fx-cooldowns span{font-size:9px}.hunt-fx-cooldowns small{font-size:9px}}
+@media(max-width:760px){.hunt-fx-cooldowns{bottom:142px;gap:4px}.hunt-fx-cooldowns>div{min-width:82px;padding:6px}.hunt-fx-cooldowns span{font-size:9px}.hunt-fx-cooldowns small{font-size:9px}}
