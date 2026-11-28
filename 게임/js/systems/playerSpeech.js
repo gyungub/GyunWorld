@@ -1,149 +1,197 @@
-/* GYUNWORLD · PROTAGONIST SPEECH BRIDGE
-   Adds a protagonist line before a selected dialogue action is executed.
-   Works with the main dialogue layer, West District, Abyss, hideout and church UI.
+/* GYUNWORLD · UNIFIED DIALOGUE PRESENTATION
+   Every NPC and protagonist line uses the same in-place dialogue window.
 */
 (() => {
   "use strict";
-
   if (window.GyunPlayerSpeech?.installed) return;
 
-  const state = {
-    installed: true,
-    pending: null,
-    bypassButton: null
-  };
+  const state = { installed:true, pending:null, bypassButton:null };
 
-  const closeLabels = /^(닫기|확인|취소|대화 종료|대화 마치기|작별 인사|그만하기|그만|끝내기|종료|나가기|메뉴로 돌아가기|돌아가기|이전)$/;
+  const closeLabels = /^(닫기|확인|취소|대화 종료|대화 마치기|작별 인사|그만하기|그만|끝내기|종료|나가기|메뉴로 돌아가기|돌아가기|뒤로|이전)$/;
 
-  function getSpeaker(button) {
-    const root = button.closest("#gyunDialogue, #dialogLayer");
-    if (!root) return "상대";
-    const node = root.querySelector(".dialogue-name, .game-dialog-name");
-    return node?.textContent?.trim() || "상대";
+  function rootFor(button) {
+    return button.closest(".game-dialog, .dialogue-panel") ||
+      button.closest("#dialogLayer, #gyunDialogue");
   }
 
-  function getPlayerLine(label, speaker) {
-    const value = String(label || "").replace(/\s+/g, " ").trim();
-    if (/구매|구입|사기/.test(value)) {
-      const item = value.replace(/\s*[·|].*$/, "").trim();
-      const last = item.charCodeAt(item.length - 1);
-      const hasFinal = last >= 0xAC00 && last <= 0xD7A3 && (last - 0xAC00) % 28 !== 0;
-      return item && item !== value
-        ? item + (hasFinal ? "을" : "를") + " 구매하고 싶습니다."
-        : "이 물건을 구매하고 싶습니다. 가격을 알려주시겠어요?";
-    }
-    if (/치료|회복/.test(value)) return "몸 상태가 좋지 않습니다. 치료를 부탁드립니다.";
-    if (/휴식|숙박|잠자기/.test(value)) return "잠시 쉬어 가고 싶습니다. 이용할 수 있을까요?";
-    if (/퀘스트|의뢰/.test(value) && /수락|맡|도전|시작/.test(value)) return "그 의뢰를 맡겠습니다. 자세한 내용을 알려주시겠습니까?";
-    if (/퀘스트|의뢰/.test(value) && /포기|취소/.test(value)) return "이 의뢰는 여기서 그만두겠습니다.";
-    if (/가입|합류|입단|등록/.test(value)) return "저도 이곳에 합류하고 싶습니다. 받아 주시겠습니까?";
-    if (/선물/.test(value)) return "작은 선물을 준비했습니다. 받아 주셨으면 합니다.";
-    if (/기도|예배/.test(value)) return "기도를 드리고 싶습니다. 어떻게 하면 될까요?";
-    if (/기록|문서|자료|책|열람/.test(value)) return "관련 기록을 확인하고 싶습니다. 보여 주실 수 있나요?";
-    if (/지도|보고서|상황/.test(value)) return "관련 내용을 확인하고 싶습니다. 설명해 주시겠습니까?";
-    if (/이야기 더 듣기|이야기 계속/.test(value)) return "이야기를 조금 더 들려주시겠습니까?";
-    if (/이야기 나누기|와 이야기/.test(value)) return "저와 이야기를 나눠 주시겠습니까?";
-    if (/만나러|만나고 싶/.test(value)) return "잠시 만나 뵙고 싶습니다.";
-    if (/대화|이야기|질문|설명|정보/.test(value)) return "저기, 몇 가지 여쭤보고 싶은 게 있습니다.";
-    if (/보상|정산/.test(value)) return "받을 수 있는 보상을 확인하고 싶습니다.";
-    if (/강화|제작|수리/.test(value)) return "장비를 맡기고 싶습니다. 작업을 부탁드립니다.";
-    if (/던지고 소원|소원 빌기/.test(value)) return "동전을 던지고 소원을 빌어 보겠습니다.";
-    if (/수확|돌보기|채집/.test(value)) return "제가 직접 해 보겠습니다. 방법을 알려 주세요.";
-    if (/배달|전달/.test(value)) return "제가 맡아서 전달하겠습니다.";
-    if (/확인|살펴|조사|읽기/.test(value)) return "그 내용을 확인하고 싶습니다.";
-    return "저기, " + value.replace(/[.!?]+$/, "") + " 부탁드립니다.";
+  function getLine(button, speaker) {
+    const label = String(button.textContent || "").replace(/\s+/g," ").trim();
+    const context = button.closest(".weapon-list-item, .armor-list-item, .potion-shop-item, .west-product, .shop-item");
+    const itemName = context?.querySelector("strong")?.textContent?.trim();
+    const target = itemName || label.replace(/\s*[·|].*$/,"").trim();
+
+    if (/구매|구입|사기/.test(label)) return target && target !== "구매" ? target + "을 구매하고 싶습니다." : "이 물건을 구매하고 싶습니다.";
+    if (/치료|회복/.test(label)) return "몸 상태가 좋지 않습니다. 치료를 부탁드립니다.";
+    if (/숙박|휴식|잠자기/.test(label)) return "잠시 쉬어 가고 싶습니다. 이용할 수 있을까요?";
+    if (/퀘스트|의뢰/.test(label) && /수락|맡|도전|시작/.test(label)) return "그 의뢰를 맡겠습니다. 자세한 내용을 알려주시겠습니까?";
+    if (/퀘스트|의뢰/.test(label) && /포기|취소/.test(label)) return "이 의뢰는 여기서 그만두겠습니다.";
+    if (/가입|합류|입단|등록/.test(label)) return "저도 이곳에 합류하고 싶습니다. 받아 주시겠습니까?";
+    if (/선물/.test(label)) return "작은 선물을 준비했습니다. 받아 주셨으면 합니다.";
+    if (/기도|예배/.test(label)) return "기도를 드리고 싶습니다. 어떻게 하면 될까요?";
+    if (/기록|문서|자료|책|열람/.test(label)) return "관련 기록을 확인하고 싶습니다. 보여 주실 수 있나요?";
+    if (/지도|보고서|상황/.test(label)) return "관련 내용을 확인하고 싶습니다. 설명해 주시겠습니까?";
+    if (/이야기 더 듣기|이야기 계속/.test(label)) return "이야기를 조금 더 들려주시겠습니까?";
+    if (/이야기 나누기|와 이야기/.test(label)) return "저와 이야기를 나눠 주시겠습니까?";
+    if (/만나러|만나고 싶/.test(label)) return "잠시 만나 뵙고 싶습니다.";
+    if (/대화|이야기|질문|설명|정보/.test(label)) return "저기, 몇 가지 여쭤보고 싶은 게 있습니다.";
+    if (/보상|정산/.test(label)) return "받을 수 있는 보상을 확인하고 싶습니다.";
+    if (/강화|제작|수리/.test(label)) return "장비를 맡기고 싶습니다. 작업을 부탁드립니다.";
+    if (/소원 빌기/.test(label)) return "동전을 던지고 소원을 빌어 보겠습니다.";
+    if (/수확|돌보기|채집/.test(label)) return "제가 직접 해 보겠습니다. 방법을 알려 주세요.";
+    if (/배달|전달/.test(label)) return "제가 맡아서 전달하겠습니다.";
+    if (/확인|살펴|조사|읽기/.test(label)) return "그 내용을 확인하고 싶습니다.";
+    return "저기, " + label.replace(/[.!?]+$/,"") + " 부탁드립니다.";
   }
 
-  function ensureStyles() {
-    if (document.getElementById("gyunPlayerSpeechStyle")) return;
+  function installStyles() {
+    if (document.getElementById("gyunUnifiedDialogueStyle")) return;
     const style = document.createElement("style");
-    style.id = "gyunPlayerSpeechStyle";
+    style.id = "gyunUnifiedDialogueStyle";
     style.textContent = `
-      .gyun-player-speech {
-        position:fixed; inset:0; z-index:1000000;
-        display:flex; align-items:flex-end; justify-content:center;
-        padding:24px; box-sizing:border-box;
-        background:rgba(5,9,15,.58); backdrop-filter:blur(3px);
+      /* Shared dialogue window for every area and NPC */
+      #dialogLayer .game-dialog,
+      #gyunDialogue .dialogue-panel {
+        position:absolute!important; left:50%!important; right:auto!important;
+        top:auto!important; bottom:15px!important; transform:translateX(-50%)!important;
+        width:min(850px,90%)!important; max-width:850px!important;
+        max-height:min(72vh,720px)!important; min-height:160px;
+        overflow-y:auto; box-sizing:border-box!important;
+        padding:24px 30px!important; margin:0!important;
+        color:#edf3fa!important;
+        background:linear-gradient(145deg,rgba(20,32,48,.98),rgba(10,16,27,.98))!important;
+        border:1px solid rgba(130,170,205,.58)!important;
+        border-radius:10px!important;
+        box-shadow:0 16px 48px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.05)!important;
       }
-      .gyun-player-speech-card {
-        width:min(680px, calc(100vw - 32px));
-        padding:22px 24px 18px; box-sizing:border-box;
-        color:#edf5ff; background:linear-gradient(145deg,#172637,#0d1724);
-        border:1px solid rgba(130,185,220,.48); border-radius:15px;
-        box-shadow:0 18px 70px rgba(0,0,0,.58), inset 0 1px rgba(255,255,255,.06);
-        font-family:inherit;
+      #dialogLayer .game-dialog-name,
+      #gyunDialogue .dialogue-name {
+        display:block; color:#9fd3f2!important; font-size:18px!important;
+        font-weight:900!important; letter-spacing:.03em; margin:0 0 13px!important;
       }
-      .gyun-player-speech-label {
-        display:block; margin-bottom:10px; color:#83c8ed;
-        font-size:12px; font-weight:900; letter-spacing:.16em;
+      #dialogLayer .game-dialog-text,
+      #gyunDialogue .dialogue-text {
+        color:#e5edf6!important; font-size:15px!important;
+        line-height:1.85!important; white-space:pre-wrap!important;
+        word-break:keep-all; min-height:48px; margin:0 0 16px!important;
       }
-      .gyun-player-speech-line {
-        min-height:48px; white-space:pre-wrap; line-height:1.75;
-        font-size:16px; font-weight:650;
+      #dialogLayer .game-dialog-close,
+      #dialogLayer .west-actions button,
+      #gyunDialogue .dialogue-options button {
+        display:inline-flex; align-items:center; justify-content:center;
+        min-height:38px; margin:7px 7px 0 0!important; padding:9px 16px!important;
+        color:#e8f3fb!important; background:rgba(55,83,108,.62)!important;
+        border:1px solid rgba(132,177,210,.48)!important; border-radius:6px!important;
+        font:inherit; font-size:13px; cursor:pointer;
       }
-      .gyun-player-speech-continue {
-        display:block; margin:18px 0 0 auto; min-width:112px;
-        padding:10px 18px; border:1px solid #6ca8ce; border-radius:8px;
-        color:#f4faff; background:#234763; font:inherit; font-weight:800;
-        cursor:pointer;
+      #dialogLayer .game-dialog-close:hover,
+      #dialogLayer .west-actions button:hover,
+      #gyunDialogue .dialogue-options button:hover {
+        background:rgba(75,116,148,.8)!important; border-color:#b7d9ef!important;
       }
-      .gyun-player-speech-continue:hover { background:#2e5c7c; }
+      #dialogLayer .west-actions {display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+      #gyunDialogue {
+        position:absolute!important; inset:0!important; z-index:300!important;
+        display:none; align-items:flex-end!important; justify-content:center!important;
+        padding:0 16px 15px!important; box-sizing:border-box;
+        background:transparent!important; pointer-events:none!important;
+      }
+      #gyunDialogue .dialogue-stage {
+        position:relative!important; width:100%!important; max-width:850px!important;
+        height:auto!important; min-height:0!important; margin:0!important;
+        padding:0!important; display:block!important; pointer-events:auto!important;
+      }
+      #gyunDialogue .dialogue-portrait {display:none!important}
+      #gyunDialogue .dialogue-job,
+      #gyunDialogue .dialogue-divider,
+      #gyunDialogue .dialogue-footer {display:none!important}
+      #gyunDialogue .dialogue-options {
+        display:flex!important; flex-wrap:wrap; gap:5px!important;
+        grid-template-columns:none!important;
+      }
+      #gyunDialogue .dialogue-panel {position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:100%!important}
+      #dialogLayer .game-dialog .gyun-speech-continue,
+      #gyunDialogue .dialogue-panel .gyun-speech-continue {
+        display:inline-flex!important; align-items:center; justify-content:center;
+        min-width:105px; min-height:38px; margin:12px 0 0 auto!important;
+        padding:9px 18px!important; color:#edf7ff!important;
+        background:#315b79!important; border:1px solid #8bbbdc!important;
+        border-radius:6px!important; cursor:pointer;
+      }
+      @media(max-width:700px){
+        #dialogLayer .game-dialog,
+        #gyunDialogue .dialogue-panel {width:calc(100% - 20px)!important;max-height:65vh!important;padding:18px!important;bottom:10px!important}
+        #gyunDialogue {padding:0 10px 10px!important}
+        #dialogLayer .game-dialog-text,
+        #gyunDialogue .dialogue-text {font-size:14px!important}
+      }
     `;
     document.head.appendChild(style);
   }
 
-  function speakBefore(button) {
+  function startSpeech(button) {
     if (!button?.isConnected || state.pending) return;
-    const label = button.textContent.trim();
-    if (!label || closeLabels.test(label)) return;
+    const root = rootFor(button);
+    if (!root) return;
+    const nameNode = root.querySelector(".game-dialog-name, .dialogue-name");
+    const textNode = root.querySelector(".game-dialog-text, .dialogue-text");
+    if (!nameNode || !textNode) return;
 
-    const speaker = getSpeaker(button);
-    const line = getPlayerLine(label, speaker);
-    ensureStyles();
+    const line = getLine(button, nameNode.textContent.trim());
+    const oldName = nameNode.textContent;
+    const oldText = textNode.innerHTML;
+    const hidden = [...root.querySelectorAll("button")].map(node => ({
+      node, display:node.style.display, disabled:node.disabled
+    }));
+    const continueButton = document.createElement("button");
+    continueButton.type = "button";
+    continueButton.className = "gyun-speech-continue";
+    continueButton.textContent = "계속";
 
-    const overlay = document.createElement("div");
-    overlay.className = "gyun-player-speech";
-    overlay.innerHTML = '<div class="gyun-player-speech-card" role="dialog" aria-label="주인공 대사"><span class="gyun-player-speech-label">PLAYER · 주인공</span><div class="gyun-player-speech-line"></div><button type="button" class="gyun-player-speech-continue">계속</button></div>';
-    overlay.querySelector(".gyun-player-speech-line").textContent = line;
-    document.body.appendChild(overlay);
-    state.pending = overlay;
+    hidden.forEach(({node}) => { node.style.display = "none"; });
+    nameNode.textContent = "주인공";
+    textNode.textContent = line;
+    root.appendChild(continueButton);
+    state.pending = {root,button,nameNode,textNode,oldName,oldText,hidden,continueButton};
 
-    overlay.querySelector(".gyun-player-speech-continue").addEventListener("click", () => {
-      overlay.remove();
+    continueButton.addEventListener("click", () => {
+      const p = state.pending;
+      if (!p) return;
+      p.continueButton.remove();
+      p.nameNode.textContent = p.oldName;
+      p.textNode.innerHTML = p.oldText;
+      p.hidden.forEach(({node,display,disabled}) => {
+        if (node.isConnected) { node.style.display = display; node.disabled = disabled; }
+      });
       state.pending = null;
-      if (!button.isConnected) return;
-      state.bypassButton = button;
-      button.click();
-    }, { once:true });
+      if (!p.button.isConnected) return;
+      state.bypassButton = p.button;
+      p.button.click();
+    }, {once:true});
   }
 
   document.addEventListener("click", event => {
     const button = event.target.closest("button");
     if (!button) return;
-
-    if (state.bypassButton === button) {
-      state.bypassButton = null;
-      return;
-    }
-
+    if (state.bypassButton === button) { state.bypassButton = null; return; }
     if (state.pending) {
-      if (state.pending.contains(button)) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
+      if (state.pending.continueButton === button) return;
+      if (state.pending.root.contains(button)) {
+        event.preventDefault(); event.stopImmediatePropagation();
+      }
       return;
     }
-
     if (!button.closest("#dialogLayer, #gyunDialogue")) return;
     if (button.matches(".dialogue-close, #dialogClose")) return;
     if (button.disabled) return;
-
     const label = button.textContent.trim();
     if (!label || closeLabels.test(label)) return;
+    if (!rootFor(button)) return;
 
     event.preventDefault();
     event.stopImmediatePropagation();
-    speakBefore(button);
+    startSpeech(button);
   }, true);
 
+  installStyles();
   window.GyunPlayerSpeech = state;
 })();
