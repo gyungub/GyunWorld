@@ -245,6 +245,10 @@ const GyunGame = {
                             UI 숨기기
                         </button>
 
+                        <button class="game-fullscreen" id="gameFullscreen" type="button">
+                            전체화면
+                        </button>
+
                         <button class="game-exit" id="gameExit">
                             나가기
                         </button>
@@ -361,6 +365,31 @@ const GyunGame = {
                 }
             }
         );
+
+        const fullscreenButton = document.getElementById("gameFullscreen");
+        const gameScreen = document.getElementById("gameScreen");
+        const syncFullscreenLabel = () => {
+            if (!fullscreenButton) return;
+            fullscreenButton.textContent =
+                document.fullscreenElement === gameScreen ? "전체화면 해제" : "전체화면";
+        };
+        fullscreenButton?.addEventListener("click", async () => {
+            try {
+                if (document.fullscreenElement === gameScreen) {
+                    await document.exitFullscreen();
+                } else if (gameScreen?.requestFullscreen) {
+                    await gameScreen.requestFullscreen();
+                } else {
+                    this.showToast("이 브라우저에서는 전체화면 기능을 사용할 수 없습니다.");
+                }
+            } catch (error) {
+                console.error("전체화면 전환 실패:", error);
+                this.showToast("전체화면 전환에 실패했습니다. 브라우저 권한을 확인해 주세요.");
+            }
+            syncFullscreenLabel();
+        });
+        document.addEventListener("fullscreenchange", syncFullscreenLabel);
+        syncFullscreenLabel();
 
         const hudToggle = document.getElementById("hudToggle");
 
