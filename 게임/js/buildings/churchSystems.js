@@ -446,7 +446,17 @@
 
         // 구버전 GyunQuest 저장 형식의 진행도를 신형 퀘스트 구조로 이전
         if (!hasModernQuestData) {
-            for (const [questId, oldState] of Object.entries(rawQuests)) {
+            const legacyQuestAliases = {
+                church_training: "clergy_training",
+                library_visit: "library_reader",
+                history_study: "history_research",
+                ceremony_training: "ceremony_preparation",
+                church_donation: "donation_chain",
+                explore_library: "visit_library",
+                explore_council: "visit_council_office"
+            };
+
+            for (const [legacyId, oldState] of Object.entries(rawQuests)) {
                 if (
                     !oldState ||
                     typeof oldState !== "object" ||
@@ -454,6 +464,9 @@
                 ) {
                     continue;
                 }
+
+                const questId =
+                    legacyQuestAliases[legacyId] || legacyId;
 
                 const definition = QUESTS.find(
                     quest => quest.id === questId
