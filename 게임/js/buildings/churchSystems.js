@@ -993,6 +993,8 @@
     };
 
     C.abandonQuest = function (questId) {
+        if (!this.data.joined) return false;
+
         if (!this.data.quests.active[questId]) {
             return false;
         }
@@ -1058,6 +1060,8 @@
     };
 
     C.completeQuest = function (questId) {
+        if (!this.data.joined) return false;
+
         const quest = QUESTS.find(item => item.id === questId);
 
         if (!quest || !this.isQuestComplete(questId)) {
