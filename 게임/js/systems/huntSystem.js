@@ -107,9 +107,9 @@ window.GyunHunt = {
         const armor = (typeof GyunArmors !== "undefined" ? GyunArmors : []).find(function (item) { return item.id === armorId; });
         let armorLevel = 0;
         if (typeof GyunBlacksmith !== "undefined") armorLevel = GyunBlacksmith.getEnhancement("armor", armorId) || 0;
-        const attack = 8 + Math.floor((level - 1) * 1.8) + this.profile.perks.power * 3;
-        const defense = (armor ? armor.defense + armorLevel * 2 : 0) + Math.floor((level - 1) * 1.25) + this.profile.perks.guard * 2;
-        const maxHp = Math.max(100, Number(player.maxHp) || 100) + (level - 1) * 8 + this.profile.perks.vitality * 12;
+        const attack = 22 + level * 13 + this.profile.perks.power * 10;
+        const defense = (armor ? armor.defense + armorLevel * 2 : 0) + level * 4 + this.profile.perks.guard * 3;
+        const maxHp = Math.max(100, Number(player.maxHp) || 100) + (level - 1) * 20 + this.profile.perks.vitality * 30;
         return { level: level, attack: attack, defense: defense, maxHp: maxHp, hp: Math.min(maxHp, Math.max(1, Number(player.hp) || maxHp)), armor: armor };
     },
 
@@ -315,11 +315,14 @@ window.GyunHunt = {
         const modifier = (!base.boss && difficulty.scale >= 1.32 && Math.random() < 0.22) ?
             GyunHuntData.modifiers[Math.floor(Math.random() * GyunHuntData.modifiers.length)] : null;
         const waveScale = 1 + (this.wave - 1) * 0.13;
+        const bossHpScale = base.boss ? Math.max(0.12, 0.65 - zone.level * 0.012) : (0.65 + scale * 0.35);
+        const enemyHp = Math.max(1, Math.floor(base.hp * (base.boss ? scale * bossHpScale : bossHpScale) * waveScale * (modifier ? modifier.hp : 1)));
+        const enemyPowerScale = 0.55 + scale * 0.15;
         this.enemy = Object.assign({}, base, {
-            maxHp: Math.max(1, Math.floor(base.hp * scale * waveScale * (modifier ? modifier.hp : 1))),
-            hp: Math.max(1, Math.floor(base.hp * scale * waveScale * (modifier ? modifier.hp : 1))),
-            attack: Math.max(1, Math.floor(base.atk * scale * (modifier ? modifier.atk : 1))),
-            defense: Math.max(0, Math.floor(base.def * (1 + (scale - 1) * 0.5) * (modifier ? modifier.def : 1))),
+            maxHp: enemyHp,
+            hp: enemyHp,
+            attack: Math.max(1, Math.floor(base.atk * enemyPowerScale * (modifier ? modifier.atk : 1))),
+            defense: Math.max(0, Math.floor(base.def * enemyPowerScale * (modifier ? modifier.def : 1))),
             modifier: modifier,
             isBoss: !!base.boss || isBoss,
             phase: 1,
