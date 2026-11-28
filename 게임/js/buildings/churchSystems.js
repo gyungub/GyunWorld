@@ -1107,7 +1107,7 @@
         overlay.style.display = "flex";
         this.dialogueOpen = true;
 
-        if (window.GyunGame) {
+        if (typeof GyunGame !== "undefined") {
             GyunGame.dialogOpen = true;
             GyunGame.keys = {};
         }
@@ -1121,7 +1121,7 @@
         this.dialogueOpen = false;
         this.dialogueNPC = null;
 
-        if (window.GyunGame) {
+        if (typeof GyunGame !== "undefined") {
             GyunGame.dialogOpen = false;
             GyunGame.keys = {};
         }
