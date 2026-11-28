@@ -3,13 +3,13 @@
    Real-time field combat. Independent from Adventurers Guild.
 ========================================= */
 window.GyunHuntField = {
- active:false, zone:null, difficulty:null, enemies:[], lastAttack:0, lastSkill:0, dodgeUntil:0, elapsed:0, log:[], previous:{x:2140,y:900}, profile:null,
+ active:false, zone:null, difficulty:null, enemies:[], lastAttack:0, lastSkill:0, dodgeUntil:0, elapsed:0, log:[], previous:{x:2140,y:900}, previousStats:{}, profile:null,
  get data(){return window.GyunHuntData;},
  enterGate(){
   if(this.active)return;
   const map=document.getElementById("worldMap"), player=document.getElementById("player");
   if(!map||!player){GyunGame.showToast("동쪽 사냥터 입구를 불러오지 못했습니다.");return;}
-  this.previous={x:GyunGame.player.x,y:GyunGame.player.y};
+  this.previous={x:GyunGame.player.x,y:GyunGame.player.y};this.previousStats={maxHp:GyunGame.player.maxHp,defense:GyunGame.player.defense,attack:GyunGame.player.attack};
   if(window.GyunHunt){GyunHunt.loadProfile();this.profile=GyunHunt.profile;}
   this.active=true;GyunGame.dialogOpen=true;GyunGame.keys={};
   const overlay=document.createElement("div");overlay.id="huntFieldSelect";overlay.className="hunt-field-select";
@@ -26,7 +26,7 @@ window.GyunHuntField = {
   document.getElementById("huntFieldSelect")?.remove();player?.remove();
   this.zone=zone;this.difficulty=this.difficulty||this.data.difficulties[0];this.enemies=[];this.log=[];this.elapsed=0;this.lastAttack=0;this.lastSkill=0;this.dodgeUntil=0;
   this.active=true;GyunGame.dialogOpen=false;GyunGame.keys={};GyunGame.mapWidth=2300;GyunGame.mapHeight=1700;
-  const p=GyunGame.player;p.x=1150;p.y=1320;p.hp=Math.max(1,Number(p.hp)||100);p.moving=false;
+  const p=GyunGame.player;const stats=window.GyunHunt?GyunHunt.getPlayerStats():{maxHp:p.maxHp||100,defense:p.defense||0,attack:p.attack||35,hp:p.hp||100};p.maxHp=stats.maxHp;p.defense=stats.defense;p.attack=stats.attack;p.x=1150;p.y=1320;p.hp=Math.max(1,Math.min(p.maxHp,Number(stats.hp)||p.maxHp));p.moving=false;
   const trees=[[180,280],[430,430],[720,260],[900,560],[1500,260],[1810,430],[2080,260],[300,1200],[600,1430],[1600,1390],[1980,1200],[2200,900],[250,820],[1900,700]];
   const ruins=[[350,650],[1450,600],[700,1080],[1770,1030],[1120,250]];
   map.innerHTML='<div class="hunt-field hunt-zone-'+zone.id+'"><div class="hunt-field-title"><small>EASTERN FRONTIER / HUNTING TERRITORY</small><strong>'+zone.name+'</strong></div><div class="hunt-field-path h"></div><div class="hunt-field-path v"></div>'+trees.map(t=>'<i class="hunt-field-tree" style="left:'+t[0]+'px;top:'+t[1]+'px"></i>').join("")+ruins.map(t=>'<i class="hunt-field-ruin" style="left:'+t[0]+'px;top:'+t[1]+'px"></i>').join("")+'<div id="huntMobLayer"></div><div id="huntFieldPlayerLayer"></div><div class="hunt-field-top"><button data-field="map">지역 변경</button><button data-field="leave">수도 귀환</button></div><div class="hunt-field-hud"><div class="hunt-field-vitals" id="huntVitals"></div><div class="hunt-field-actions"><button data-fight="attack">⚔ 공격<span>J · 가까운 적</span></button><button data-fight="skill">✦ 강타<span>K · 범위 공격</span></button><button data-fight="dodge">➤ 회피<span>L · 짧은 무적</span></button><button data-fight="potion">♥ 물약<span>회복</span></button></div><div class="hunt-field-log" id="huntLog"></div></div></div>';
@@ -68,7 +68,7 @@ window.GyunHuntField = {
   const targets=this.enemies.filter(e=>{if(!e.alive)return false;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);if(d>range)return false;if(!area&&d>0&&(dx*facing[0]+dy*facing[1])/d<-.15)return false;return true;}).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));
   if(!targets.length){this.addLog("사정거리 안에 몬스터가 없다.");return;}
   const selected=area?targets.slice(0,4):targets.slice(0,1);
-  selected.forEach(e=>{const crit=Math.random()<.12;const raw=(22+(this.profile?.level||1)*13)*mult*(.88+Math.random()*.24)*(crit?1.7:1);const dmg=Math.max(1,Math.floor(raw-e.def));e.hp=Math.max(0,e.hp-dmg);this.addLog((crit?"치명타! ":"")+e.name+"에게 "+dmg+" 피해.");if(e.hp<=0)this.kill(e);});
+  selected.forEach(e=>{const crit=Math.random()<.12;const raw=(p.attack||((22+(this.profile?.level||1)*13)))*mult*(.88+Math.random()*.24)*(crit?1.7:1);const dmg=Math.max(1,Math.floor(raw-e.def));e.hp=Math.max(0,e.hp-dmg);this.addLog((crit?"치명타! ":"")+e.name+"에게 "+dmg+" 피해.");if(e.hp<=0)this.kill(e);});
  },
  kill(e){
   e.alive=false;e.respawnAt=e.boss?0:performance.now()+9000;const p=this.profile||{};const reward=this.difficulty.reward;
@@ -91,14 +91,14 @@ window.GyunHuntField = {
  leave(){
   const map=document.getElementById("worldMap"),player=document.getElementById("player");document.getElementById("huntFieldSelect")?.remove();document.getElementById("huntFieldSelect")?.remove();if(player)player.remove();this.active=false;this.zone=null;GyunGame.dialogOpen=false;GyunGame.keys={};GyunGame.mapWidth=2400;GyunGame.mapHeight=1800;
   map.innerHTML='<div class="ground-decoration one"></div><div class="ground-decoration two"></div><div class="world-road horizontal"></div><div class="world-road vertical"></div><div class="world-road cross"></div><div class="town-square"><div class="square-inner"></div><div class="town-fountain"></div></div><div id="treeLayer"></div><div id="buildingLayer"></div><div id="npcLayer"></div><div id="playerLayer"></div>';
-  map.style.width="2400px";map.style.height="1800px";map.style.left="0px";map.style.top="0px";GyunGame.createMap();GyunGame.createNPCs();GyunGame.createTrees();GyunGame.player.x=2140;GyunGame.player.y=900;document.getElementById("playerLayer").appendChild(player);GyunGame.updateCamera();GyunGame.renderPlayer();GyunGame.updateMinimap();GyunGame.showToast("아르덴 동쪽 경계로 돌아왔습니다.");
+  map.style.width="2400px";map.style.height="1800px";map.style.left="0px";map.style.top="0px";GyunGame.createMap();GyunGame.createNPCs();GyunGame.createTrees();GyunGame.player.x=2140;GyunGame.player.y=900;GyunGame.player.maxHp=this.previousStats.maxHp||100;GyunGame.player.hp=Math.min(GyunGame.player.hp,GyunGame.player.maxHp);GyunGame.player.defense=this.previousStats.defense||0;GyunGame.player.attack=this.previousStats.attack||0;document.getElementById("playerLayer").appendChild(player);GyunGame.updateCamera();GyunGame.renderPlayer();GyunGame.updateMinimap();GyunGame.showToast("아르덴 동쪽 경계로 돌아왔습니다.");
  }
 };
 if(typeof GyunGame!=="undefined"){
  const oldUpdate=GyunGame.update.bind(GyunGame),oldInteract=GyunGame.interact.bind(GyunGame),oldHUD=GyunGame.updateInteraction.bind(GyunGame);
  GyunGame.update=function(){if(GyunHuntField.active){GyunHuntField.tick();return;}oldUpdate();};
  GyunGame.interact=function(){if(GyunHuntField.active){return;}const p=this.player;if(p.x>=2280&&p.y>=700&&p.y<=1100){GyunHuntField.enterGate();return;}oldInteract();};
- GyunGame.updateInteraction=function(){if(GyunHuntField.active){return;}oldHUD();const p=this.player;const gate=document.querySelector(".hunt-east-gate");if(gate)gate.remove();if(p.x>=2100&&p.y>=700&&p.y<=1100){const map=document.getElementById("worldMap");if(map&&!document.querySelector(".hunt-east-gate")){const el=document.createElement("div");el.className="hunt-east-gate";el.innerHTML="<strong>동부</strong><strong>사냥터</strong><small>E · 입장</small>";map.appendChild(el);}}};
+ GyunGame.updateInteraction=function(){if(GyunHuntField.active){return;}oldHUD();const p=this.player;const gate=document.querySelector(".hunt-east-gate");if(gate)gate.remove();if(p.x>=2100&&p.y>=700&&p.y<=1100){const map=document.getElementById("worldMap");if(map&&!document.querySelector(".hunt-east-gate")){const el=document.createElement("div");el.className="hunt-east-gate";el.innerHTML="<strong>동부</strong><strong>사냥터</strong><small>E · 입장</small>";map.appendChild(el);}const interaction=document.getElementById("interaction");if(interaction)interaction.innerHTML='<strong>E</strong> 키를 눌러 동부 사냥터로 이동';}};
  document.addEventListener("keydown",e=>{if(!GyunHuntField.active)return;const k=e.key.toLowerCase();if(["j","k","l"].includes(k)){GyunGame.keys[k]=true;e.preventDefault();}},{passive:false});
  document.addEventListener("keyup",e=>{if(["j","k","l"].includes(e.key.toLowerCase()))GyunGame.keys[e.key.toLowerCase()]=false;});
 }
