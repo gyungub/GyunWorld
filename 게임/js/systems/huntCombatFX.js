@@ -15,14 +15,16 @@
       layer.className = "hunt-fx-layer";
       field.appendChild(layer);
     }
-    let cooldowns = field.querySelector("#huntCooldowns");
+    // Cooldowns live on #gameScreen, not inside the scrolling map.
+    // Query globally so ensure() never creates a new HUD node every animation frame.
+    let cooldowns = document.getElementById("huntCooldowns");
     if (!cooldowns) {
       cooldowns = document.createElement("div");
       cooldowns.id = "huntCooldowns";
       cooldowns.className = "hunt-fx-cooldowns";
       cooldowns.innerHTML = '<div data-cd="attack"><b>J</b><span>일반 공격</span><i></i><small>준비 완료</small></div><div data-cd="skill"><b>K</b><span>강타</span><i></i><small>준비 완료</small></div><div data-cd="dodge"><b>L</b><span>회피</span><i></i><small>준비 완료</small></div>';
       const screen=document.getElementById("gameScreen");
-      if(screen && cooldowns.parentElement!==screen)screen.appendChild(cooldowns);
+      if(screen)screen.appendChild(cooldowns);
     }
     return {field, layer, cooldowns};
   }
