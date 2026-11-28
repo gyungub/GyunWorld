@@ -1205,14 +1205,14 @@ const GyunChurch = {
             GyunGame.showToast(
                 "교황: 균교의 미래를 위해 계속 나아가도록."
             );
-            return;
+            return true;
         }
 
         if (actionId === "popeOffice") {
             GyunGame.showToast(
                 "교황의 집무실입니다. 현재 별도의 업무는 없습니다."
             );
-            return;
+            return false;
         }
 
         const setting = this.activitySettings[actionId];
@@ -1221,14 +1221,14 @@ const GyunChurch = {
             GyunGame.showToast(
                 "아직 이용할 수 없는 활동입니다."
             );
-            return;
+            return false;
         }
 
         if (!this.data.joined) {
             GyunGame.showToast(
                 "먼저 균교에 가입해야 합니다."
             );
-            return;
+            return false;
         }
 
         if (
@@ -1251,7 +1251,7 @@ const GyunChurch = {
             GyunGame.showToast(
                 `아직 활동할 수 없습니다. 남은 시간: ${Math.ceil(remaining / 1000)}초`
             );
-            return;
+            return false;
         }
 
         if (setting.cost) {
@@ -1259,7 +1259,7 @@ const GyunChurch = {
                 GyunGame.showToast(
                     `코인이 부족합니다. 필요 금액: ${setting.cost} G`
                 );
-                return;
+                return false;
             }
         }
 
@@ -1267,7 +1267,7 @@ const GyunChurch = {
 
         this.save();
 
-        this.addExp(setting.exp);
+        return this.addExp(setting.exp);
     },
 
     // =====================================
