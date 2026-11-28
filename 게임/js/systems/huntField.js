@@ -29,13 +29,21 @@ window.GyunHuntField = {
   const p=GyunGame.player;const stats=window.GyunHunt?GyunHunt.getPlayerStats():{maxHp:p.maxHp||100,defense:p.defense||0,attack:p.attack||35,hp:p.hp||100};p.maxHp=stats.maxHp;p.defense=stats.defense;p.attack=stats.attack;p.x=1150;p.y=1320;p.hp=Math.max(1,Math.min(p.maxHp,Number(stats.hp)||p.maxHp));p.moving=false;
   const trees=[[180,280],[430,430],[720,260],[900,560],[1500,260],[1810,430],[2080,260],[300,1200],[600,1430],[1600,1390],[1980,1200],[2200,900],[250,820],[1900,700]];
   const ruins=[[350,650],[1450,600],[700,1080],[1770,1030],[1120,250]];
-  map.innerHTML='<div class="hunt-field hunt-zone-'+zone.id+'"><div class="hunt-field-title"><small>EASTERN FRONTIER / HUNTING TERRITORY</small><strong>'+zone.name+'</strong></div><div class="hunt-field-path h"></div><div class="hunt-field-path v"></div>'+trees.map(t=>'<i class="hunt-field-tree" style="left:'+t[0]+'px;top:'+t[1]+'px"></i>').join("")+ruins.map(t=>'<i class="hunt-field-ruin" style="left:'+t[0]+'px;top:'+t[1]+'px"></i>').join("")+'<div id="huntMobLayer"></div><div id="huntFieldPlayerLayer"></div><div class="hunt-field-top"><button data-field="map">지역 변경</button><button data-field="leave">수도 귀환</button></div><div class="hunt-field-hud"><div class="hunt-field-vitals" id="huntVitals"></div><div class="hunt-field-actions"><button data-fight="attack">⚔ 공격<span>J · 가까운 적</span></button><button data-fight="skill">✦ 강타<span>K · 범위 공격</span></button><button data-fight="dodge">➤ 회피<span>L · 짧은 무적</span></button><button data-fight="potion">♥ 물약<span>회복</span></button></div><div class="hunt-field-log" id="huntLog"></div></div></div>';
+  map.innerHTML='<div class="hunt-field hunt-zone-'+zone.id+'"><div class="hunt-field-title"><small>EASTERN FRONTIER / HUNTING TERRITORY</small><strong>'+zone.name+'</strong></div><div class="hunt-field-path h"></div><div class="hunt-field-path v"></div>'+trees.map(t=>'<i class="hunt-field-tree" style="left:'+t[0]+'px;top:'+t[1]+'px"></i>').join("")+ruins.map(t=>'<i class="hunt-field-ruin" style="left:'+t[0]+'px;top:'+t[1]+'px"></i>').join("")+'<div id="huntMobLayer"></div><div id="huntFieldPlayerLayer"></div></div>';
+  const screen=document.getElementById("gameScreen");
+  screen.querySelector("#huntScreenControls")?.remove();
+  const controls=document.createElement("div");controls.id="huntScreenControls";controls.className="hunt-screen-controls";
+  controls.innerHTML='<div class="hunt-field-top"><button data-field="map">지역 변경</button><button data-field="leave">수도 귀환</button></div><div class="hunt-field-actions"><button data-fight="attack">⚔ 공격<span>J · 가까운 적</span></button><button data-fight="skill">✦ 강타<span>K · 범위 공격</span></button><button data-fight="dodge">➤ 회피<span>L · 짧은 무적</span></button><button data-fight="potion">♥ 물약<span>회복</span></button></div><div class="hunt-field-log" id="huntLog"></div>';
+  screen.appendChild(controls);
   document.getElementById("huntFieldPlayerLayer").appendChild(player);
   const layer=document.getElementById("huntMobLayer");
   const ids=zone.monsterIds;
   for(let i=0;i<12;i++)this.spawn(ids[i%ids.length],300+(i%4)*560,420+Math.floor(i/4)*380,false);
   this.spawn(zone.bossId,1850,430,true);
-  const root=document.querySelector(".hunt-field");root.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.fight)this.action(b.dataset.fight);if(b.dataset.field==="map")this.openZoneSelect();if(b.dataset.field==="leave")this.leave();});
+  const controls=document.getElementById("huntScreenControls");
+  if(this.screenControlsHandler)document.getElementById("gameScreen").removeEventListener("click",this.screenControlsHandler);
+  this.screenControlsHandler=e=>{const b=e.target.closest("button");if(!b||!controls.contains(b))return;if(b.dataset.fight)this.action(b.dataset.fight);if(b.dataset.field==="map")this.openZoneSelect();if(b.dataset.field==="leave")this.leave();};
+  document.getElementById("gameScreen").addEventListener("click",this.screenControlsHandler);
   this.renderEnemies();this.renderHud();GyunGame.updateCamera();GyunGame.renderPlayer();this.addLog(zone.name+"에 진입했다. 주변의 적을 찾아라.");
  },
  spawn(id,x,y,boss){
@@ -48,9 +56,6 @@ window.GyunHuntField = {
   layer.innerHTML=this.enemies.filter(e=>e.alive).map((e,i)=>'<div class="hunt-field-monster '+(e.boss?'boss':'')+'" data-mob="'+i+'" style="left:'+e.x+'px;top:'+e.y+'px;--mob-color:'+e.color+'"><div class="hunt-mob-glyph">'+e.glyph+'</div><span class="hunt-mob-name">'+e.name+'</span><div class="hunt-field-hp"><i style="width:'+(e.hp/e.maxHp*100)+'%"></i></div></div>').join("");
  },
  renderHud(){
-  const p=GyunGame.player,v=document.getElementById("huntVitals");if(!v)return;
-  const max=Math.max(1,p.maxHp||100),hp=Math.max(0,p.hp||0);
-  v.innerHTML='<strong>사냥꾼 Lv.'+(this.profile?.level||1)+' · '+this.zone.name+'</strong><div>HP '+Math.ceil(hp)+' / '+max+'</div><div class="hunt-field-bar"><i style="width:'+Math.min(100,hp/max*100)+'%"></i></div><small>처치 '+(this.profile?.totalKills||0)+' · G '+GyunGame.coins+'</small>';
   const log=document.getElementById("huntLog");if(log)log.innerHTML=this.log.slice(-5).map(t=>'<div>'+this.escape(t)+'</div>').join("");
  },
  escape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));},
@@ -89,7 +94,7 @@ window.GyunHuntField = {
  },
  openZoneSelect(){const gate=document.createElement("div");gate.id="huntFieldSelect";gate.className="hunt-field-select";gate.innerHTML=this.selectionHTML();document.getElementById("gameScreen").appendChild(gate);gate.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.diff){this.difficulty=this.data.difficulties.find(d=>d.id===b.dataset.diff);gate.innerHTML=this.selectionHTML();}if(b.dataset.zone){const z=this.data.zones.find(z=>z.id===b.dataset.zone);if(z)this.startZone(z);}if(b.dataset.leave)this.leave();};},
  leave(){
-  const map=document.getElementById("worldMap"),player=document.getElementById("player");document.getElementById("huntFieldSelect")?.remove();document.getElementById("huntFieldSelect")?.remove();if(player)player.remove();this.active=false;this.zone=null;GyunGame.dialogOpen=false;GyunGame.keys={};GyunGame.mapWidth=2400;GyunGame.mapHeight=1800;
+  const map=document.getElementById("worldMap"),player=document.getElementById("player");document.getElementById("huntFieldSelect")?.remove();document.getElementById("huntScreenControls")?.remove();if(player)player.remove();this.active=false;this.zone=null;GyunGame.dialogOpen=false;GyunGame.keys={};GyunGame.mapWidth=2400;GyunGame.mapHeight=1800;
   map.innerHTML='<div class="ground-decoration one"></div><div class="ground-decoration two"></div><div class="world-road horizontal"></div><div class="world-road vertical"></div><div class="world-road cross"></div><div class="town-square"><div class="square-inner"></div><div class="town-fountain"></div></div><div id="treeLayer"></div><div id="buildingLayer"></div><div id="npcLayer"></div><div id="playerLayer"></div>';
   map.style.width="2400px";map.style.height="1800px";map.style.left="0px";map.style.top="0px";GyunGame.createMap();GyunGame.createNPCs();GyunGame.createTrees();GyunGame.player.x=2140;GyunGame.player.y=900;GyunGame.player.maxHp=this.previousStats.maxHp||100;GyunGame.player.hp=Math.min(GyunGame.player.hp,GyunGame.player.maxHp);GyunGame.player.defense=this.previousStats.defense||0;GyunGame.player.attack=this.previousStats.attack||0;document.getElementById("playerLayer").appendChild(player);GyunGame.updateCamera();GyunGame.renderPlayer();GyunGame.updateMinimap();GyunGame.showToast("아르덴 동쪽 경계로 돌아왔습니다.");
  }
@@ -98,7 +103,7 @@ if(typeof GyunGame!=="undefined"){
  const oldUpdate=GyunGame.update.bind(GyunGame),oldInteract=GyunGame.interact.bind(GyunGame),oldHUD=GyunGame.updateInteraction.bind(GyunGame);
  GyunGame.update=function(){if(GyunHuntField.active){GyunHuntField.tick();return;}oldUpdate();};
  GyunGame.interact=function(){if(GyunHuntField.active){return;}const p=this.player;if(p.x>=2280&&p.y>=700&&p.y<=1100){GyunHuntField.enterGate();return;}oldInteract();};
- GyunGame.updateInteraction=function(){if(GyunHuntField.active){return;}oldHUD();const p=this.player;const gate=document.querySelector(".hunt-east-gate");if(gate)gate.remove();if(p.x>=2100&&p.y>=700&&p.y<=1100){const screen=document.getElementById("gameScreen");if(screen&&!document.querySelector(".hunt-east-gate")){const el=document.createElement("div");el.className="hunt-east-gate";el.innerHTML="<strong>동부 사냥터</strong><small>E 키를 눌러 입장</small>";screen.appendChild(el);}const interaction=document.getElementById("interaction");if(interaction)interaction.innerHTML='<strong>E</strong> 키를 눌러 동부 사냥터로 이동';}};
+ GyunGame.updateInteraction=function(){if(GyunHuntField.active){return;}oldHUD();const p=this.player;const gate=document.querySelector(".hunt-east-gate");if(gate)gate.remove();if(p.x>=2100&&p.y>=700&&p.y<=1100){if(!document.querySelector(".hunt-east-gate")){const el=document.createElement("div");el.className="hunt-east-gate";el.innerHTML="<strong>동부 사냥터</strong><small>E 키를 눌러 입장</small>";document.getElementById("worldMap")?.appendChild(el);}const interaction=document.getElementById("interaction");if(interaction)interaction.innerHTML='<strong>E</strong> 키를 눌러 동부 사냥터로 이동';}};
  document.addEventListener("keydown",e=>{if(!GyunHuntField.active)return;const k=e.key.toLowerCase();if(["j","k","l"].includes(k)){GyunGame.keys[k]=true;e.preventDefault();}},{passive:false});
  document.addEventListener("keyup",e=>{if(["j","k","l"].includes(e.key.toLowerCase()))GyunGame.keys[e.key.toLowerCase()]=false;});
 }
