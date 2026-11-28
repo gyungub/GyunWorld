@@ -21,7 +21,8 @@
       cooldowns.id = "huntCooldowns";
       cooldowns.className = "hunt-fx-cooldowns";
       cooldowns.innerHTML = '<div data-cd="attack"><b>J</b><span>일반 공격</span><i></i><small>준비 완료</small></div><div data-cd="skill"><b>K</b><span>강타</span><i></i><small>준비 완료</small></div><div data-cd="dodge"><b>L</b><span>회피</span><i></i><small>준비 완료</small></div>';
-      field.appendChild(cooldowns);
+      const screen=document.getElementById("gameScreen");
+      if(screen && cooldowns.parentElement!==screen)screen.appendChild(cooldowns);
     }
     return {field, layer, cooldowns};
   }
