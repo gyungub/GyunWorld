@@ -932,6 +932,8 @@
     };
 
     C.canAcceptQuest = function (quest) {
+        if (!this.data.joined) return false;
+
         this.refreshDailyQuests();
 
         if (
@@ -972,6 +974,8 @@
     };
 
     C.acceptQuest = function (questId) {
+        if (!this.data.joined) return false;
+
         const quest = QUESTS.find(item => item.id === questId);
 
         if (!quest || !this.canAcceptQuest(quest)) {
@@ -1001,6 +1005,8 @@
     };
 
     C.trackQuest = function (eventType, target, amount = 1) {
+        if (!this.data.joined) return;
+
         this.refreshDailyQuests();
 
         let changed = false;
@@ -1160,6 +1166,20 @@
     };
 
     C.openQuestMenu = function (npcId) {
+        if (!this.data.joined) {
+            this.showDialogue(
+                npcId,
+                "퀘스트를 이용하려면 먼저 균교에 가입해야 합니다.",
+                [
+                    {
+                        label: "돌아가기",
+                        action: () => this.openNPCMenu(npcId)
+                    }
+                ]
+            );
+            return;
+        }
+
         const quests = this.getQuestListForNPC(npcId);
 
         const options = [];
@@ -1278,14 +1298,17 @@
 
         const options = [
             {
-                label: "퀘스트 확인",
-                action: () => this.openQuestMenu(npcId)
-            },
-            {
                 label: "대화 기록 확인",
                 action: () => this.showDialogueHistory(npcId)
             }
         ];
+
+        if (this.data.joined) {
+            options.unshift({
+                label: "퀘스트 확인",
+                action: () => this.openQuestMenu(npcId)
+            });
+        }
 
         // 접수 담당자: 현재 대화 시스템에서 신도 가입 기능 연결
         if (npcId === "receptionist") {
@@ -1364,6 +1387,29 @@
                     )
                 });
             }
+        }
+
+        const npcActivities = {
+            chapel_priest: { id: "prayer", label: "기도 진행하기" },
+            baptism_priest: { id: "baptism", label: "입교 교육 진행하기" },
+            librarian: { id: "library", label: "도서 열람하기" },
+            historian: { id: "history", label: "역사 기록 조사하기" },
+            scripture_keeper: { id: "scripture", label: "성서 연구하기" },
+            instructor: { id: "training", label: "성직자 훈련하기" },
+            ceremony_master: { id: "ceremony", label: "의전 준비하기" },
+            treasurer: { id: "donate", label: "100 G 기부하기" }
+        };
+
+        const activity = npcActivities[npcId];
+
+        if (this.data.joined && activity) {
+            options.unshift({
+                label: activity.label,
+                action: () => {
+                    this.performActivity(activity.id);
+                    this.openNPCMenu(npcId);
+                }
+            });
         }
 
         if (
