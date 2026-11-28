@@ -23,7 +23,7 @@ window.GyunAbyss = {
   },
   enterBranch(id){
     const branch=GyunAbyssData.branches.find(b=>b.id===id);if(!branch)return;
-    this.branch=branch;this.mode="branch";GyunGame.player.x=950;GyunGame.player.y=1280;
+    this.branch=branch;if(id==="rebel_hideout"){this.mode="hideout";this.width=GyunAbyssHideoutData.width;this.height=GyunAbyssHideoutData.height;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=1500;GyunGame.player.y=420;GyunAbyssHideout.render();const loc=document.querySelector(".game-location");if(loc)loc.textContent="ANTI-GYUN · UNDERGROUND HEADQUARTERS";this.camera();GyunGame.renderPlayer();this.showToast("반균파 지하 본부에 진입했습니다.");return;}this.mode="branch";this.width=2400;this.height=1800;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=950;GyunGame.player.y=1280;
     const map=document.getElementById("worldMap");
     map.innerHTML='<div class="abyss-branch-map" style="--branch-glow:'+branch.color+';--branch-accent:'+branch.accent+'"><div class="branch-path"></div><header class="abyss-header"><small>'+branch.tag+'</small><strong>'+branch.name+'</strong><span>'+branch.description+'</span></header><button class="branch-return" id="abyssBranchReturn">← 잔불 거점으로</button><div class="branch-landmark" style="left:700px;top:410px">'+branch.subtitle+'</div>'+branch.spots.map(s=>'<button class="abyss-search-point" data-abyss-spot="'+s.id+'" style="left:'+s.x+'px;top:'+s.y+'px">'+s.name+' · 조사</button>').join("")+'<div id="abyssPlayerLayer"></div></div>';
     document.getElementById("abyssPlayerLayer").appendChild(document.getElementById("player"));
@@ -72,7 +72,7 @@ window.GyunAbyss = {
     GyunGame.camera.y=Math.max(0,Math.min(this.height-viewport.clientHeight,GyunGame.player.y-viewport.clientHeight/2));
     map.style.left=-GyunGame.camera.x+"px";map.style.top=-GyunGame.camera.y+"px";map.style.transform="none";
   },
-  returnHub(){this.mode="hub";this.branch=null;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=1200;GyunGame.player.y=1600;this.renderHub();document.getElementById("abyssPlayerLayer")?.appendChild(document.getElementById("player"));const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · ASHEN REFUGE";this.camera();GyunGame.renderPlayer();},
+  returnHub(){this.mode="hub";this.branch=null;this.width=2400;this.height=1800;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=1200;GyunGame.player.y=1600;this.renderHub();document.getElementById("abyssPlayerLayer")?.appendChild(document.getElementById("player"));const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · ASHEN REFUGE";this.camera();GyunGame.renderPlayer();},
   leave(){
     if(!this.active)return;const map=document.getElementById("worldMap"),player=document.getElementById("player");if(player)player.remove();this.active=false;this.branch=null;this.mode="hub";GyunGame.mapWidth=2400;GyunGame.mapHeight=1800;
     map.innerHTML='<div class="ground-decoration one"></div><div class="ground-decoration two"></div><div class="world-road horizontal"></div><div class="world-road vertical"></div><div class="world-road cross"></div><div class="town-square"><div class="square-inner"></div><div class="town-fountain"></div></div><div id="treeLayer"></div><div id="buildingLayer"></div><div id="npcLayer"></div><div id="playerLayer"></div>';
