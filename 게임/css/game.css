@@ -1507,3 +1507,53 @@
     .west-dialog .west-actions { gap:6px; }
     .west-dialog .game-dialog-close { min-width:90px; padding:8px 10px; }
 }
+
+
+/* WEST DISTRICT LAYOUT HOTFIX */
+#worldMap > .west-district {
+    position:absolute !important; inset:0 auto auto 0 !important;
+    display:block !important; width:1900px !important; height:1400px !important;
+    min-width:1900px !important; min-height:1400px !important;
+    overflow:hidden !important;
+    background:
+      radial-gradient(ellipse at 52% 44%,rgba(255,245,194,.35),transparent 34%),
+      radial-gradient(ellipse at 12% 85%,rgba(68,116,66,.3),transparent 28%),
+      linear-gradient(180deg,#91c5c9 0%,#d5dfbd 36%,#a7bd83 37%,#739a64 100%) !important;
+}
+#worldMap > .west-district .west-header {
+    position:absolute !important; top:35px !important; left:0 !important;
+    width:100% !important; text-align:center !important; z-index:20 !important;
+    color:#5b4933 !important;
+}
+#worldMap > .west-district .west-road,
+#worldMap > .west-district .west-building,
+#worldMap > .west-district .west-square,
+#worldMap > .west-district .west-notice,
+#worldMap > .west-district .west-photo-spot,
+#worldMap > .west-district .west-pond,
+#worldMap > .west-district .west-stage,
+#worldMap > .west-district .west-exit,
+#worldMap > .west-district .west-skyline,
+#worldMap > .west-district .west-npc-layer {
+    position:absolute !important;
+}
+#worldMap > .west-district .west-road-main { left:0 !important; top:650px !important; width:1900px !important; height:155px !important; }
+#worldMap > .west-district .west-road-cross { left:880px !important; top:290px !important; width:150px !important; height:1110px !important; }
+#worldMap > .west-district .west-building {
+    width:280px !important; height:175px !important; display:flex !important;
+    flex-direction:column !important; justify-content:center !important; align-items:center !important;
+    z-index:5 !important; color:#fff4d8 !important; box-sizing:border-box !important;
+}
+#worldMap > .west-district .west-market { left:205px !important; top:250px !important; }
+#worldMap > .west-district .west-cafe { left:625px !important; top:250px !important; }
+#worldMap > .west-district .west-library { left:1350px !important; top:245px !important; }
+#worldMap > .west-district .west-garden { left:190px !important; top:930px !important; }
+#worldMap > .west-district .west-tailor { left:620px !important; top:930px !important; }
+#worldMap > .west-district .west-atelier { left:1060px !important; top:930px !important; }
+#worldMap > .west-district .west-square { left:780px !important; top:560px !important; width:390px !important; height:360px !important; z-index:4 !important; }
+#worldMap > .west-district .west-npc-layer { inset:0 !important; width:1900px !important; height:1400px !important; z-index:12 !important; pointer-events:none !important; }
+#worldMap > .west-district .west-npc {
+    position:absolute !important; width:88px !important; height:118px !important;
+    transform:translate(-50%,-100%) !important; text-align:center !important;
+}
+#worldMap > .west-district .west-npc img { display:block !important; width:72px !important; height:88px !important; margin:0 auto !important; object-fit:contain !important; }
