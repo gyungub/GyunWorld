@@ -2,12 +2,12 @@
 window.GyunAbyssHideout = {
   active:false,
   render(){
-    const map=document.getElementById("worldMap"),data=GyunAbyssHideoutData;
+    const map=document.getElementById("worldMap"),data=GyunAbyssHideoutData,player=document.getElementById("player");
     map.innerHTML='<div class="abyss-hideout"><div class="hideout-floor"></div><div class="hideout-wall outer"></div><div class="hideout-corridor horizontal"></div><div class="hideout-corridor vertical"></div><div class="hideout-corridor upper"></div><div class="hideout-corridor lower"></div>'+data.rooms.map(r=>'<button class="hideout-room '+r.id+'" data-hideout-room="'+r.id+'" style="left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px"><b>'+r.name+'</b><small>'+r.tag+'</small><span>'+r.desc+'</span></button>').join("")+'<div class="hideout-console"></div><div class="hideout-lamp l1"></div><div class="hideout-lamp l2"></div><div class="hideout-lamp l3"></div><div class="hideout-lamp l4"></div><div class="hideout-lamp l5"></div><div class="hideout-lamp l6"></div><div class="hideout-npc-layer" id="hideoutNpcLayer"></div><div id="abyssPlayerLayer"></div></div>';
     map.style.width=data.width+"px";map.style.height=data.height+"px";map.style.overflow="hidden";
     const layer=document.getElementById("hideoutNpcLayer");
     layer.innerHTML=data.npcs.map(n=>'<div class="hideout-npc '+n.id+'" data-hideout-npc="'+n.id+'" style="left:'+n.x+'px;top:'+n.y+'px"><i></i><b>'+n.name+'</b><small>'+n.role+'</small></div>').join("");
-    document.getElementById("abyssPlayerLayer").appendChild(document.getElementById("player"));
+    const playerLayer=document.getElementById("abyssPlayerLayer");playerLayer.appendChild(player);playerLayer.style.cssText="position:absolute;inset:0;z-index:60;pointer-events:none";player.style.zIndex="70";player.style.display="block";player.style.visibility="visible";
     const screen=document.getElementById("gameScreen")?.querySelector(".game-client")||document.getElementById("gameScreen");
     document.getElementById("hideoutScreenUI")?.remove();
     const ui=document.createElement("div");ui.id="hideoutScreenUI";ui.className="hideout-screen-ui";
@@ -29,13 +29,30 @@ window.GyunAbyssHideout = {
       archives:[{label:"자료 열람 신청",run:()=>GyunAbyss.showPanel("기록 보관소","기록관의 허가가 필요하다. 먼저 기록관 에린과 대화해 보자.",[{label:"확인",run:()=>{}}])},{label:"닫기",run:()=>{}}],
       canteen:[{label:"식사하기 · G 25",run:()=>{if(GyunGame.spendCoins(25)){GyunGame.player.hp=Math.min(GyunGame.player.maxHp,GyunGame.player.hp+30);GyunGame.updateHUD();GyunAbyss.showToast("따뜻한 식사로 HP가 30 회복되었습니다.");}else GyunAbyss.showToast("G가 부족합니다.");}},{label:"닫기",run:()=>{}}],
       detention:[{label:"구금실 살펴보기",run:()=>GyunAbyss.showPanel("임시 구금실","현재 구금된 인원은 없다. 봉인된 유물 보관함에는 접근 금지 표식이 붙어 있다.",[{label:"확인",run:()=>{}}])},{label:"닫기",run:()=>{}}],
-      tunnel:[{label:"통로 상태 확인",run:()=>GyunAbyss.showPanel("비밀 탈출 통로","북쪽 산맥 아래로 이어지는 비상 통로다. 현재는 붕괴 위험 때문에 출입이 통제되어 있다.",[{label:"확인",run:()=>{}}])},{label:"닫기",run:()=>{}}]
+      tunnel:[{label:"통로 상태 확인",run:()=>GyunAbyss.showPanel("비밀 탈출 통로","북쪽 산맥 아래로 이어지는 비상 통로다. 현재는 붕괴 위험 때문에 출입이 통제되어 있다.",[{label:"확인",run:()=>{}}])},{label:"닫기",run:()=>{}}],
+      leader_chamber:[{label:"잠결을 만나러 간다",run:()=>this.talk("jamgyeol")},{label:"닫기",run:()=>{}}]
     };
     GyunAbyss.showPanel(room.name,room.desc,extras[id]||[{label:"닫기",run:()=>{}}]);
   },
+  isMember(){return localStorage.getItem("gyun_abyss_faction")==="rebel";},
+  joinFaction(){
+    localStorage.setItem("gyun_abyss_faction","rebel");
+    GyunAbyss.showPanel("반균파 합류","잠결은 잠시 너를 바라보다 고개를 끄덕였다.\n\n“좋아. 오늘부터 너는 반균파의 일원이다. 다만 우리 이름을 빌려 민간인을 위협하거나, 힘을 과시하지는 마라. 우리가 거부한 것을 우리 손으로 반복할 수는 없으니까.”\n\n[반균파 소속 등록 완료]",[{label:"확인",run:()=>{}}]);
+  },
   talk(id){
     const n=GyunAbyssHideoutData.npcs.find(x=>x.id===id);if(!n)return;
-    GyunAbyss.showPanel(n.name,n.line+"\n\n"+n.more,[{label:"대화 마치기",run:()=>{}}]);
+    if(id==="jamgyeol"){
+      const joined=this.isMember();
+      const actions=joined
+        ?[{label:"반균파의 현재 상황",run:()=>GyunAbyss.showPanel("잠결","“아직 끝난 일은 없어. 임루아의 검도 우리 움직임을 주시하고 있겠지. 불필요한 충돌은 피하되, 물러서야 할 때와 맞서야 할 때를 구분해.”",[{label:"확인",run:()=>{}}])},{label:"대화 마치기",run:()=>{}}]
+        :[{label:"반균파에 합류한다",run:()=>this.joinFaction()},{label:"조금 더 생각한다",run:()=>{}}];
+      GyunAbyss.showPanel("잠결 · 반균파 창립자",n.line+"\n\n"+n.more+(joined?"\n\n[현재 소속: 반균파]":"\n\n“우리와 뜻을 함께할 생각이라면, 네 의지로 결정해라.”"),actions);
+      return;
+    }
+    const extra=id==="strategist"?"\n\n“임루아의 검은 우리와 대립하는 라이벌 세력이다. 그들의 움직임이 포착되면 잠결에게 먼저 보고해.”":"";
+    const archive=id==="archivist"?"\n\n기록 한쪽에는 ‘임루아의 검’이라 적힌 경계 문서가 있다. 반균파와 여러 차례 충돌한 라이벌 세력으로 분류되어 있다.":"";
+    const joined=this.isMember()?"\n\n[소속: 반균파]":"";
+    GyunAbyss.showPanel(n.name,n.line+"\n\n"+n.more+extra+archive+joined,[{label:"대화 마치기",run:()=>{}}]);
   },
   nearby(){
     const p=GyunGame.player,v=document.getElementById("worldViewport")?.getBoundingClientRect();if(!v)return null;
