@@ -345,15 +345,29 @@ if (typeof GyunGame !== "undefined") {
     const originalCreateMap = GyunGame.createMap.bind(GyunGame);
     GyunGame.createMap = function () {
         originalCreateMap();
-        const layer = document.getElementById("buildingLayer");
-        if (layer && !document.getElementById("entertainmentGateSign")) {
-            const sign = document.createElement("div");
-            sign.id = "entertainmentGateSign";
-            sign.className = "entertainment-gate-sign";
-            sign.innerHTML = "<strong>오락의 거리</strong><small>북쪽 길 · E</small>";
-            sign.style.left = "1850px";
-            sign.style.top = "35px";
-            layer.appendChild(sign);
+
+        const map = document.getElementById("worldMap");
+        const treeLayer = document.getElementById("treeLayer");
+        const buildingLayer = document.getElementById("buildingLayer");
+
+        // 수도 중앙 대로에서 북쪽 출구까지 이어지는 길
+        if (map && !document.getElementById("entertainmentNorthRoad")) {
+            const road = document.createElement("div");
+            road.id = "entertainmentNorthRoad";
+            road.className = "entertainment-north-road";
+            if (treeLayer) map.insertBefore(road, treeLayer);
+            else map.appendChild(road);
+        }
+
+        // 북쪽 대로 끝에 설치되는 오락의 거리 입구
+        if (buildingLayer && !document.getElementById("entertainmentNorthGate")) {
+            const gate = document.createElement("div");
+            gate.id = "entertainmentNorthGate";
+            gate.className = "entertainment-north-gate";
+            gate.innerHTML = "<strong>오락의 거리</strong><small>북쪽 대로 · E</small>";
+            gate.style.left = "1325px";
+            gate.style.top = "18px";
+            buildingLayer.appendChild(gate);
         }
     };
 
@@ -367,7 +381,7 @@ if (typeof GyunGame !== "undefined") {
             return;
         }
         const p = this.player;
-        if (p.y <= 105 && p.x >= 1820 && p.x <= 2180) {
+        if (p.y <= 115 && p.x >= 1300 && p.x <= 1550) {
             GyunEntertainmentStreet.enter();
             return;
         }
@@ -389,7 +403,7 @@ if (typeof GyunGame !== "undefined") {
         }
         const p = this.player;
         const interaction = document.getElementById("interaction");
-        if (interaction && p.y <= 105 && p.x >= 1820 && p.x <= 2180) {
+        if (interaction && p.y <= 115 && p.x >= 1300 && p.x <= 1550) {
             interaction.innerHTML = '<strong>E</strong> 키를 눌러 오락의 거리로 이동';
             return;
         }
