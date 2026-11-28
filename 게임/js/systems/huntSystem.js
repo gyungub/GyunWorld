@@ -108,7 +108,7 @@ window.GyunHunt = {
         let armorLevel = 0;
         if (typeof GyunBlacksmith !== "undefined") armorLevel = GyunBlacksmith.getEnhancement("armor", armorId) || 0;
         const attack = 22 + level * 13 + this.profile.perks.power * 10;
-        const defense = (armor ? armor.defense + armorLevel * 2 : 0) + level * 4 + this.profile.perks.guard * 3;
+        const defense = (armor ? armor.defense + armorLevel * 2 : 0) + Math.floor(level * 1.6) + this.profile.perks.guard * 2;
         const maxHp = Math.max(100, Number(player.maxHp) || 100) + (level - 1) * 20 + this.profile.perks.vitality * 30;
         return { level: level, attack: attack, defense: defense, maxHp: maxHp, hp: Math.min(maxHp, Math.max(1, Number(player.hp) || maxHp)), armor: armor };
     },
