@@ -370,3 +370,57 @@
     .hunt-result-shell { padding: 22px 16px; }
     .hunt-result-rewards > div { width: 100%; margin-bottom: 10px; }
 }
+
+
+/* Hunter specialization panel */
+.hunt-perk-points {
+    margin: 20px 0 12px;
+    padding: 14px 16px;
+    border: 1px solid rgba(214,185,119,.28);
+    border-radius: 9px;
+    color: #a9b5bd;
+    background: rgba(214,185,119,.07);
+    font-size: 12px;
+}
+.hunt-perk-points strong { margin-left: 8px; color: #f0d59a; font-size: 20px; }
+.hunt-perk-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
+.hunt-perk-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 110px;
+    padding: 15px;
+    border: 1px solid rgba(206,221,232,.14);
+    border-radius: 10px;
+    background: rgba(255,255,255,.035);
+}
+.hunt-perk-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    height: 42px;
+    border: 1px solid rgba(219,190,133,.35);
+    border-radius: 10px;
+    color: #e5c98e;
+    background: rgba(219,190,133,.09);
+    font-size: 20px;
+}
+.hunt-perk-card > div:nth-child(2) { flex: 1; min-width: 0; }
+.hunt-perk-card strong, .hunt-perk-card small, .hunt-perk-card span { display: block; }
+.hunt-perk-card strong { color: #eee3ce; font-size: 13px; }
+.hunt-perk-card small { margin-top: 5px; color: #98a7b1; font-size: 10px; line-height: 1.4; }
+.hunt-perk-card span { margin-top: 7px; color: #d4bd8b; font-size: 10px; }
+.hunt-perk-card button {
+    min-width: 52px;
+    padding: 8px 10px;
+    border: 1px solid rgba(214,185,119,.45);
+    border-radius: 6px;
+    color: #f0dfb9;
+    background: rgba(214,185,119,.1);
+    cursor: pointer;
+}
+.hunt-perk-card button:disabled { opacity: .3; cursor: not-allowed; }
+@media (max-width: 700px) {
+    .hunt-perk-grid { grid-template-columns: 1fr; }
+    .hunt-perk-card { min-height: 85px; padding: 11px; }
+}
