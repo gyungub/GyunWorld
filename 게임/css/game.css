@@ -1567,10 +1567,13 @@ html, body {
 #gameScreen.game-screen {
     position: fixed !important;
     inset: 0 !important;
+    display: none;
     width: 100vw !important;
     height: 100vh !important;
+    height: 100dvh !important;
     min-width: 100vw !important;
     min-height: 100vh !important;
+    min-height: 100dvh !important;
     max-width: none !important;
     max-height: none !important;
     margin: 0 !important;
@@ -1612,4 +1615,16 @@ html, body {
 .game-fullscreen:hover {
     background: rgba(255,255,255,.15);
     border-color: #9fc8e5;
+}
+
+#gameScreen.game-screen.active { display:block !important; }
+#gameScreen.game-screen > .game-client > .world-viewport {
+    position:absolute !important;
+    top:62px !important; right:0 !important; bottom:0 !important; left:0 !important;
+    width:auto !important; height:auto !important; min-width:0 !important; min-height:0 !important;
+}
+#gameScreen:fullscreen,
+#gameScreen:fullscreen > .game-client {
+    position:fixed !important; inset:0 !important;
+    width:100vw !important; height:100vh !important; height:100dvh !important;
 }
