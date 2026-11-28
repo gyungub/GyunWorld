@@ -30,7 +30,8 @@ window.GyunHunt = {
         const fallback = {
             level: 1, exp: 0, totalKills: 0, totalClears: 0,
             bestStreak: 0, streak: 0, materials: {}, bestiary: {},
-            achievements: [], daily: { date: "", kills: 0, clears: 0 },
+            achievements: [], skillPoints: 0, perks: { power: 0, vitality: 0, guard: 0 },
+            daily: { date: "", kills: 0, clears: 0, claimed: false },
             unlockedZones: ["greenfield"], selectedTitle: "신입 사냥꾼"
         };
         try {
@@ -39,6 +40,8 @@ window.GyunHunt = {
             this.profile.materials = this.profile.materials || {};
             this.profile.bestiary = this.profile.bestiary || {};
             this.profile.achievements = Array.isArray(this.profile.achievements) ? this.profile.achievements : [];
+            this.profile.skillPoints = Math.max(0, Number(this.profile.skillPoints) || 0);
+            this.profile.perks = Object.assign({ power: 0, vitality: 0, guard: 0 }, this.profile.perks || {});
             this.profile.unlockedZones = Array.isArray(this.profile.unlockedZones) ? this.profile.unlockedZones : ["greenfield"];
             this.profile.daily = Object.assign(fallback.daily, this.profile.daily || {});
             if (!Number.isFinite(Number(this.profile.level))) this.profile.level = 1;
@@ -59,7 +62,7 @@ window.GyunHunt = {
     refreshDaily() {
         const date = new Date();
         const key = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
-        if (this.profile.daily.date !== key) this.profile.daily = { date: key, kills: 0, clears: 0 };
+        if (this.profile.daily.date !== key) this.profile.daily = { date: key, kills: 0, clears: 0, claimed: false };
     },
 
     expToNext(level) {
@@ -73,6 +76,7 @@ window.GyunHunt = {
         while (this.profile.exp >= this.expToNext(this.profile.level) && this.profile.level < 99) {
             this.profile.exp -= this.expToNext(this.profile.level);
             this.profile.level++;
+            this.profile.skillPoints++;
             levels++;
         }
         if (this.profile.level >= 99) this.profile.exp = Math.min(this.profile.exp, this.expToNext(99) - 1);
@@ -109,9 +113,10 @@ window.GyunHunt = {
             weaponLevel = GyunBlacksmith.getEnhancement("weapon", weaponId) || 0;
             armorLevel = GyunBlacksmith.getEnhancement("armor", armorId) || 0;
         }
-        const attack = Math.max(8, Number(player.attack) || (weapon ? weapon.attack + weaponLevel * 2 : 8)) + Math.floor((level - 1) * 1.8);
-        const defense = (armor ? armor.defense + armorLevel * 2 : 0) + Math.floor((level - 1) * 1.25);
-        const maxHp = Math.max(100, Number(player.maxHp) || 100) + (level - 1) * 8;
+        const baseAttack = weapon ? weapon.attack + weaponLevel * 2 : (Number(player.attack) || 8);
+        const attack = Math.max(8, baseAttack) + Math.floor((level - 1) * 1.8) + this.profile.perks.power * 3;
+        const defense = (armor ? armor.defense + armorLevel * 2 : 0) + Math.floor((level - 1) * 1.25) + this.profile.perks.guard * 2;
+        const maxHp = Math.max(100, Number(player.maxHp) || 100) + (level - 1) * 8 + this.profile.perks.vitality * 12;
         return { level: level, attack: attack, defense: defense, maxHp: maxHp, hp: Math.min(maxHp, Math.max(1, Number(player.hp) || maxHp)), weapon: weapon, armor: armor };
     },
 
@@ -190,7 +195,7 @@ window.GyunHunt = {
                 '<div class="hunt-daily"><strong>오늘의 사냥 기록</strong><span>처치 ' + daily.kills + ' / 20</span><span>완수 ' + daily.clears + ' / 3</span><div class="hunt-daily-track"><i style="width:' + Math.min(100, daily.kills / 20 * 100) + '%"></i></div></div>' +
                 '<div class="hunt-mode-buttons"><button class="hunt-primary" data-mode="expedition">3개 구역 원정 시작</button><button class="hunt-secondary" data-mode="hunt">5연속 토벌</button><button class="hunt-boss" data-mode="boss">보스 단독 도전</button></div>' +
                 '<p class="hunt-mode-note">원정은 마지막 구역에 지역 보스가 등장합니다. 연속 토벌은 보상과 위험이 증가하며, 보스 도전은 즉시 보스전에 진입합니다.</p></section></div>' +
-                '<footer class="hunt-footer"><span>WASD 이동 중에도 출정 메뉴를 열 수 있습니다.</span><button data-action="codex">몬스터 도감</button><button data-action="materials">재료 보관함</button><button data-action="achievements">업적</button></footer>' +
+                '<footer class="hunt-footer"><span>WASD 이동 중에도 출정 메뉴를 열 수 있습니다.</span><button data-action="perks">사냥꾼 특성 (' + this.profile.skillPoints + ')</button><button data-action="codex">몬스터 도감</button><button data-action="materials">재료 보관함</button><button data-action="achievements">업적</button></footer>' +
             '</div>';
         overlay.onclick = function (event) {
             const button = event.target.closest("button");
@@ -199,9 +204,37 @@ window.GyunHunt = {
             else if (button.dataset.difficulty) { self.difficultyId = button.dataset.difficulty; self.renderLobby(); }
             else if (button.dataset.mode) self.startRun(button.dataset.mode);
             else if (button.dataset.action === "close") self.close();
+            else if (button.dataset.action === "perks") self.renderPerks();
             else if (button.dataset.action === "codex") self.renderCodex();
             else if (button.dataset.action === "materials") self.renderMaterials();
             else if (button.dataset.action === "achievements") self.renderAchievements();
+        };
+    },
+
+    renderPerks() {
+        const overlay = this.ensureOverlay();
+        const self = this;
+        const perks = [
+            { id: "power", name: "전투 감각", desc: "특성 레벨마다 공격력 +3", value: this.profile.perks.power, max: 5 },
+            { id: "vitality", name: "생존 훈련", desc: "특성 레벨마다 최대 HP +12", value: this.profile.perks.vitality, max: 5 },
+            { id: "guard", name: "견고한 자세", desc: "특성 레벨마다 방어력 +2", value: this.profile.perks.guard, max: 5 }
+        ];
+        overlay.innerHTML = '<div class="hunt-shell hunt-subview"><header class="hunt-header"><div><small>HUNTER TRAINING</small><h1>사냥꾼 특성</h1><p>레벨업으로 얻은 특성 포인트를 투자해 전투 방식을 다듬습니다.</p></div><button class="hunt-close" data-action="back">←</button></header><div class="hunt-perk-points">사용 가능한 특성 포인트 <strong>' + this.profile.skillPoints + '</strong></div><div class="hunt-perk-grid">' +
+            perks.map(function (perk) { return '<article class="hunt-perk-card"><div class="hunt-perk-icon">' + (perk.id === "power" ? "⚔" : perk.id === "vitality" ? "♥" : "▣") + '</div><div><strong>' + perk.name + '</strong><small>' + perk.desc + '</small><span>Lv.' + perk.value + ' / ' + perk.max + '</span></div><button data-perk="' + perk.id + '" ' + (self.profile.skillPoints < 1 || perk.value >= perk.max ? "disabled" : "") + '>투자</button></article>'; }).join("") +
+            '</div></div>';
+        overlay.onclick = function (event) {
+            const button = event.target.closest("button");
+            if (!button) return;
+            if (button.dataset.action === "back") self.renderLobby();
+            if (button.dataset.perk) {
+                const id = button.dataset.perk;
+                if (self.profile.skillPoints > 0 && self.profile.perks[id] < 5) {
+                    self.profile.skillPoints--;
+                    self.profile.perks[id]++;
+                    self.saveProfile();
+                    self.renderPerks();
+                }
+            }
         };
     },
 
@@ -302,6 +335,7 @@ window.GyunHunt = {
             shield: 0
         });
         this.enemy.intent = this.rollIntent();
+        this.turn = 0;
         this.addLog(this.enemy.name + " 등장! " + (modifier ? modifier.name + " 개체다." : "전투를 준비하라."));
     },
 
@@ -538,7 +572,12 @@ window.GyunHunt = {
             if (enemy.isBoss && enemy.hp / enemy.maxHp < 0.5 && enemy.phase === 1) {
                 enemy.phase = 2;
                 enemy.attack = Math.floor(enemy.attack * 1.2);
-                this.addLog(enemy.name + "의 2페이즈! 공격이 거세졌다.");
+                enemy.shield += Math.floor(enemy.maxHp * 0.06);
+                this.addLog(enemy.name + "의 2페이즈! 공격이 거세지고 보호막이 생겼다.");
+            } else if (enemy.isBoss && enemy.hp / enemy.maxHp < 0.2 && enemy.phase === 2) {
+                enemy.phase = 3;
+                enemy.attack = Math.floor(enemy.attack * 1.18);
+                this.addLog(enemy.name + "의 최종 페이즈! 마지막 패턴이 시작된다.");
             }
         }
         this.guard = false;
@@ -602,6 +641,13 @@ window.GyunHunt = {
     },
 
     finishRun() {
+        const daily = this.profile.daily;
+        if (!daily.claimed && daily.kills >= 20 && daily.clears >= 3) {
+            daily.claimed = true;
+            this.runRewards.exp += 300;
+            this.runRewards.coins += 500;
+            this.runRewards.drops.push({ name: "일일 사냥 목표 달성 보너스", amount: 1 });
+        }
         const result = this.addExperience(this.runRewards.exp);
         this.profile.totalClears++;
         this.profile.daily.clears++;
