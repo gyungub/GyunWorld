@@ -18,7 +18,10 @@ const GyunGame = {
         lastFrameTime: 0
     },
 
-    coins: Number(localStorage.getItem("gyunworld_coins") ?? 1000),
+    coins: Math.max(
+        0,
+        Number(localStorage.getItem("gyunworld_coins") ?? 1000) || 0
+    ),
 
     camera: {
         x: 0,
@@ -29,19 +32,38 @@ const GyunGame = {
     initialized: false,
     dialogOpen: false,
 
-        // 코인 획득
+    // 코인 획득
     addCoins(amount) {
-        this.coins += amount;
-        localStorage.setItem("gyunworld_coins", this.coins);
+        const value = Number(amount);
+
+        if (!Number.isFinite(value) || value <= 0) {
+            return false;
+        }
+
+        this.coins = Math.max(0, Number(this.coins) || 0) + value;
+
+        localStorage.setItem("gyunworld_coins", String(this.coins));
         this.updateHUD();
+
+        return true;
     },
 
     // 코인 사용
     spendCoins(amount) {
-        if (this.coins < amount) return false;
+        const value = Number(amount);
+        const current = Math.max(0, Number(this.coins) || 0);
 
-        this.coins -= amount;
-        localStorage.setItem("gyunworld_coins", this.coins);
+        if (
+            !Number.isFinite(value) ||
+            value <= 0 ||
+            current < value
+        ) {
+            return false;
+        }
+
+        this.coins = current - value;
+
+        localStorage.setItem("gyunworld_coins", String(this.coins));
         this.updateHUD();
 
         return true;
