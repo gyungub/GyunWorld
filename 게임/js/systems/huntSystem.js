@@ -103,21 +103,14 @@ window.GyunHunt = {
     getPlayerStats() {
         const player = GyunGame.player;
         const level = this.profile.level;
-        const weaponId = localStorage.getItem("gyun_equipped_weapon");
         const armorId = localStorage.getItem("gyun_equipped_armor");
-        const weapon = (typeof GyunWeapons !== "undefined" ? GyunWeapons : []).find(function (item) { return item.id === weaponId; });
         const armor = (typeof GyunArmors !== "undefined" ? GyunArmors : []).find(function (item) { return item.id === armorId; });
-        let weaponLevel = 0;
         let armorLevel = 0;
-        if (typeof GyunBlacksmith !== "undefined") {
-            weaponLevel = GyunBlacksmith.getEnhancement("weapon", weaponId) || 0;
-            armorLevel = GyunBlacksmith.getEnhancement("armor", armorId) || 0;
-        }
-        const baseAttack = weapon ? weapon.attack + weaponLevel * 2 : (Number(player.attack) || 8);
-        const attack = Math.max(8, baseAttack) + Math.floor((level - 1) * 1.8) + this.profile.perks.power * 3;
+        if (typeof GyunBlacksmith !== "undefined") armorLevel = GyunBlacksmith.getEnhancement("armor", armorId) || 0;
+        const attack = 8 + Math.floor((level - 1) * 1.8) + this.profile.perks.power * 3;
         const defense = (armor ? armor.defense + armorLevel * 2 : 0) + Math.floor((level - 1) * 1.25) + this.profile.perks.guard * 2;
         const maxHp = Math.max(100, Number(player.maxHp) || 100) + (level - 1) * 8 + this.profile.perks.vitality * 12;
-        return { level: level, attack: attack, defense: defense, maxHp: maxHp, hp: Math.min(maxHp, Math.max(1, Number(player.hp) || maxHp)), weapon: weapon, armor: armor };
+        return { level: level, attack: attack, defense: defense, maxHp: maxHp, hp: Math.min(maxHp, Math.max(1, Number(player.hp) || maxHp)), armor: armor };
     },
 
     open() {
@@ -365,7 +358,7 @@ window.GyunHunt = {
 
     intentText(intent) {
         return ({
-            attack: "기본 공격을 준비한다",
+            attack: "마력 타격을 준비한다",
             heavy: "강력한 일격을 준비한다",
             special: "특수 패턴을 준비한다",
             drain: "생명력 흡수를 시도한다",
@@ -404,9 +397,9 @@ window.GyunHunt = {
                     '<section class="hunt-actions-panel"><div class="hunt-action-heading"><small>YOUR TURN</small><strong>행동 선택</strong><span>' + (this.busy ? "적의 행동을 기다리는 중..." : "전투 행동을 선택하세요") + '</span></div>' +
                     '<div class="hunt-action-grid">' +
                         '<button data-action="attack" ' + (this.busy ? "disabled" : "") + '><b>⚔</b><strong>기본 공격</strong><small>안정적인 단일 공격</small></button>' +
-                        '<button data-action="quick" ' + (this.busy || player.stamina < 1 ? "disabled" : "") + '><b>➶</b><strong>연속 베기</strong><small>1.25배 피해 · 기력 1</small></button>' +
-                        '<button data-action="heavy" ' + (this.busy || player.stamina < 2 || cooldown.heavy > 0 ? "disabled" : "") + '><b>✦</b><strong>강타</strong><small>1.9배 피해 · 기력 2 · 재사용 ' + (cooldown.heavy || 0) + '</small></button>' +
-                        '<button data-action="break" ' + (this.busy || player.stamina < 2 || cooldown.break > 0 ? "disabled" : "") + '><b>◇</b><strong>균열 타격</strong><small>방어 관통 · 기절 확률 · 재사용 ' + (cooldown.break || 0) + '</small></button>' +
+                        '<button data-action="quick" ' + (this.busy || player.stamina < 1 ? "disabled" : "") + '><b>➶</b><strong>마력 연사</strong><small>1.25배 피해 · 기력 1</small></button>' +
+                        '<button data-action="heavy" ' + (this.busy || player.stamina < 2 || cooldown.heavy > 0 ? "disabled" : "") + '><b>✦</b><strong>별빛 폭발</strong><small>1.9배 피해 · 기력 2 · 재사용 ' + (cooldown.heavy || 0) + '</small></button>' +
+                        '<button data-action="break" ' + (this.busy || player.stamina < 2 || cooldown.break > 0 ? "disabled" : "") + '><b>◇</b><strong>균열 파동</strong><small>방어 관통 · 기절 확률 · 재사용 ' + (cooldown.break || 0) + '</small></button>' +
                         '<button data-action="guard" ' + (this.busy ? "disabled" : "") + '><b>▣</b><strong>방어 태세</strong><small>다음 피해 60% 감소</small></button>' +
                         '<button data-action="evade" ' + (this.busy || player.stamina < 1 ? "disabled" : "") + '><b>↗</b><strong>회피 준비</strong><small>다음 공격 회피 시도 · 기력 1</small></button>' +
                         '<button data-action="potion" ' + (this.busy || potionCount < 1 || player.hp >= player.maxHp ? "disabled" : "") + '><b>✚</b><strong>물약 사용</strong><small>보유 ' + potionCount + '개 · 턴 소모</small></button>' +
