@@ -657,6 +657,7 @@ mobileButtons.forEach(button => {
 
     button.addEventListener("pointerdown", event => {
         event.preventDefault();
+        if (this.dialogOpen) return;
 
         button.setPointerCapture(event.pointerId);
 
