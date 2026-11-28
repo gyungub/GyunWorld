@@ -1,0 +1,45 @@
+/* GYUNWORLD EASTERN HUNTING GROUNDS */
+.hunt-east-gate{position:absolute;z-index:30;left:2225px;top:730px;width:125px;height:250px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;color:#f8e7c2;background:linear-gradient(90deg,#392d26,#76543a,#392d26);border:8px solid #c8a66d;box-shadow:0 0 28px #e8b96b88,inset 0 0 0 4px #30251e;font-weight:900;text-align:center;pointer-events:none}
+.hunt-east-gate strong{font-size:20px;letter-spacing:4px;text-shadow:0 2px 5px #000}
+.hunt-east-gate small{font-size:10px;letter-spacing:2px}
+.hunt-field{position:absolute;inset:0;width:2300px;height:1700px;overflow:hidden;color:#f2f5e9;background:radial-gradient(ellipse at 50% 45%,#45664a 0,#263f35 48%,#182c2b 100%);font-family:Arial,sans-serif}
+.hunt-field:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#b5d18b22 1px,transparent 1px),linear-gradient(35deg,transparent 48%,#b5c68b12 49%,transparent 51%);background-size:34px 34px,120px 120px;pointer-events:none}
+.hunt-field-title{position:absolute;left:50%;top:40px;transform:translateX(-50%);text-align:center;z-index:2;text-shadow:0 3px 8px #000}
+.hunt-field-title small{display:block;letter-spacing:5px;color:#d6c28e}.hunt-field-title strong{display:block;font-size:38px;letter-spacing:8px}
+.hunt-field-path{position:absolute;background:#927c55;border:8px solid #b6a078;box-shadow:inset 0 0 0 4px #5b513c66}
+.hunt-field-path.h{left:0;top:810px;width:2300px;height:170px}.hunt-field-path.v{left:1070px;top:150px;width:170px;height:1400px}
+.hunt-field-ruin{position:absolute;width:210px;height:130px;border:9px solid #514b3d;background:linear-gradient(145deg,#77745d,#343d35);box-shadow:0 12px 0 #202b26,0 18px 22px #0007;border-radius:9px}
+.hunt-field-ruin:before{content:"";position:absolute;left:-10px;right:-10px;top:-24px;height:38px;background:repeating-linear-gradient(90deg,#77745d 0 35px,#4b5143 36px 65px);border:5px solid #303b32}
+.hunt-field-tree{position:absolute;width:90px;height:110px;border-radius:50% 50% 42% 42%;background:radial-gradient(circle at 35% 30%,#9ab879,#496e4c 55%,#233f35 100%);border:7px solid #344b38;box-shadow:0 12px 0 #172a25,0 16px 20px #0005}
+.hunt-field-tree:after{content:"";position:absolute;width:22px;height:45px;left:27px;top:83px;background:#604a34;z-index:-1}
+.hunt-field-monster{position:absolute;width:100px;height:116px;transform:translate(-50%,-50%);z-index:12;text-align:center;filter:drop-shadow(0 7px 5px #0009);transition:filter .1s}
+.hunt-field-monster .hunt-mob-glyph{width:76px;height:76px;margin:auto;border-radius:24px 24px 18px 18px;display:grid;place-items:center;font-size:43px;font-weight:900;color:var(--mob-color);background:radial-gradient(circle at 35% 25%,#ffffff55,transparent 55%),#17231fdc;border:4px solid var(--mob-color);box-shadow:0 0 18px color-mix(in srgb,var(--mob-color),transparent 55%)}
+.hunt-field-monster.boss{transform:translate(-50%,-50%) scale(1.55);z-index:13}
+.hunt-field-monster .hunt-mob-name{display:block;white-space:nowrap;font-size:11px;font-weight:900;text-shadow:0 2px 4px #000;margin-top:4px}
+.hunt-field-hp{height:6px;background:#301f1f;border:1px solid #d8d1b5;margin-top:3px;border-radius:9px;overflow:hidden}
+.hunt-field-hp i{display:block;height:100%;background:#d85d58}
+.hunt-field-hit{animation:huntHit .16s linear 2}
+@keyframes huntHit{50%{filter:brightness(2.5) saturate(.2);transform:translate(-50%,-50%) scale(1.12)}}
+.hunt-field-hud{position:absolute;z-index:40;left:18px;right:18px;bottom:16px;display:flex;align-items:end;justify-content:space-between;gap:12px;pointer-events:none}
+.hunt-field-hud>*{pointer-events:auto}
+.hunt-field-vitals{width:270px;padding:12px;background:#111c1beF;border:1px solid #bba875;border-radius:10px;box-shadow:0 8px 22px #0008}
+.hunt-field-vitals strong{display:block;font-size:14px;margin-bottom:7px}.hunt-field-bar{height:13px;background:#382d2b;border-radius:8px;overflow:hidden;margin:5px 0}.hunt-field-bar i{display:block;height:100%;background:linear-gradient(90deg,#9c3636,#e66d59)}
+.hunt-field-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.hunt-field-actions button,.hunt-field-exit{border:1px solid #cdb77f;background:linear-gradient(#594c38,#282b26);color:#fff3d5;padding:12px 16px;border-radius:8px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #151c18}
+.hunt-field-actions button:disabled{opacity:.35;cursor:not-allowed}
+.hunt-field-actions button span{display:block;font-size:10px;color:#d5c39a;margin-top:3px}
+.hunt-field-log{width:245px;max-height:110px;overflow:hidden;padding:10px;background:#101a19df;border:1px solid #8f9b7b;border-radius:8px;font-size:11px;line-height:1.55}
+.hunt-field-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hunt-field-top{position:absolute;z-index:40;top:14px;right:18px;display:flex;gap:8px}
+.hunt-field-top button{background:#18231feF;color:#f5e7c8;border:1px solid #bba875;padding:9px 13px;border-radius:7px;cursor:pointer}
+.hunt-field-select{position:absolute;z-index:60;inset:0;background:#0c1715eF;display:grid;place-items:center;padding:24px}
+.hunt-field-select-panel{width:min(980px,94%);max-height:90%;overflow:auto;background:linear-gradient(145deg,#263d35,#172722);border:2px solid #b99d67;border-radius:16px;padding:24px;box-shadow:0 20px 60px #000b}
+.hunt-field-select-panel h2{font-size:28px;margin:0 0 6px}.hunt-field-select-panel p{color:#c5d0bd;margin:0 0 18px}
+.hunt-field-zone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hunt-field-zone-grid button{display:flex;align-items:center;gap:12px;text-align:left;padding:13px;background:#172722;border:1px solid #62745c;border-radius:9px;color:#f5eedc;cursor:pointer}
+.hunt-field-zone-grid button:disabled{opacity:.35;cursor:not-allowed}
+.hunt-field-zone-grid button b{font-size:25px}.hunt-field-zone-grid button span{display:block}.hunt-field-zone-grid button small{display:block;color:#c3c9b8;margin-top:4px}
+.hunt-field-difficulty{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.hunt-field-difficulty button{background:#344a3d;color:#f4e6c5;border:1px solid #9caa83;border-radius:7px;padding:8px 11px;cursor:pointer}.hunt-field-difficulty button.selected{background:#b28b4e;color:#201b12}
+.hunt-field-select-footer{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.hunt-field-select-footer button{padding:11px 18px;border-radius:8px;border:1px solid #c5ad75;background:#a17b42;color:#17160f;font-weight:900;cursor:pointer}
+.hunt-field-toast{position:absolute;z-index:50;left:50%;top:125px;transform:translateX(-50%);padding:9px 16px;border-radius:20px;background:#101a1beF;border:1px solid #c8ad75;color:#fff0c9;pointer-events:none}
+@media(max-width:760px){.hunt-field-title strong{font-size:24px}.hunt-field-hud{left:6px;right:6px;bottom:6px;flex-wrap:wrap}.hunt-field-vitals{width:190px}.hunt-field-log{display:none}.hunt-field-actions button{padding:9px}.hunt-field-zone-grid{grid-template-columns:1fr}}
