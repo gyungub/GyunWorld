@@ -1,0 +1,213 @@
+/* =========================================
+   GYUNWORLD - POTION SHOP
+   Arden Capital / PRE-ALPHA 0.6
+========================================= */
+
+.potion-interior {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #283b38;
+}
+
+.potion-floor {
+    position: absolute;
+    inset: 35px;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #526c59 0px,
+            #526c59 45px,
+            #465e50 45px,
+            #465e50 90px
+        );
+    border: 12px solid #26332d;
+}
+
+.potion-wall {
+    position: absolute;
+    background: #473c35;
+    border: 5px solid #2b2521;
+    z-index: 2;
+}
+
+.potion-wall.top,
+.potion-wall.bottom {
+    left: 0;
+    width: 100%;
+    height: 55px;
+}
+
+.potion-wall.top {
+    top: 0;
+}
+
+.potion-wall.bottom {
+    bottom: 0;
+}
+
+.potion-wall.left,
+.potion-wall.right {
+    top: 0;
+    height: 100%;
+    width: 55px;
+}
+
+.potion-wall.left {
+    left: 0;
+}
+
+.potion-wall.right {
+    right: 0;
+}
+
+.potion-shelf {
+    position: absolute;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+
+    width: 300px;
+    height: 90px;
+
+    background: #67452e;
+    border: 8px solid #38291f;
+    border-radius: 5px;
+
+    z-index: 3;
+}
+
+.potion-shelf span {
+    font-size: 35px;
+    filter: drop-shadow(0 3px 3px #111);
+}
+
+.potion-shelf.shelf-one {
+    top: 120px;
+    left: 110px;
+}
+
+.potion-shelf.shelf-two {
+    top: 120px;
+    right: 110px;
+}
+
+.potion-counter {
+    position: absolute;
+    top: 340px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 350px;
+    height: 85px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #6e452a;
+    border: 8px solid #382719;
+
+    color: #f1d5a2;
+    font-size: 24px;
+    font-weight: bold;
+
+    z-index: 3;
+}
+
+.potion-npc {
+    position: absolute;
+    top: 280px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 65px;
+    height: 90px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    background: #527d91;
+    border: 3px solid #243c47;
+    border-radius: 12px 12px 5px 5px;
+
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+
+    z-index: 4;
+}
+
+.potion-exit {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 120px;
+    height: 55px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: #493329;
+    border: 3px solid #211a16;
+
+    color: white;
+    font-weight: bold;
+
+    z-index: 3;
+}
+
+.potion-exit small {
+    font-size: 10px;
+    color: #d5c2a4;
+}
+
+.potion-dialog .game-dialog-name {
+    color: #8bd5b0;
+}
+
+.potion-menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.potion-npc {
+    width: 200px;
+    height: 200px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.potion-npc img {
+    display: block;
+    width: 100px !important;
+    height: 100px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+}
+
+.potion-npc span {
+    position: absolute;
+    top: -30px;
+    white-space: nowrap;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 2px 3px black;
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GYUNWORLD</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tutorial.css">
+    <link rel="stylesheet" href="../css/loading.css">
+    <link rel="stylesheet" href="../css/game.css">
+    <link rel="stylesheet" href="../css/buildings/weaponShop.css">
+    <link rel="stylesheet" href="../css/buildings/armorShop.css">
+    <link rel="stylesheet" href="../css/buildings/blacksmith.css">
+    <link rel="stylesheet" href="../css/buildings/potionShop.css">
+    <link rel="stylesheet" href="../css/buildings/guild.css">
+    <link rel="stylesheet" href="../css/buildings/church.css">
+    <link rel="stylesheet" href="../css/inventory.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">GYUNWORLD</div>
+        <div class="version">PRE-ALPHA 0.1</div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="profile">
+            <div class="profile-avatar">G</div>
+
+            <div class="profile-info">
+                <small>PLAYER PROFILE</small>
+                <h3 id="playerName">방문자</h3>
+                <p>UNREGISTERED EXPLORER</p>
+            </div>
+
+            <button id="editProfile">프로필 설정</button>
+        </section>
+
+        <section class="title-screen">
+
+            <div class="logo">
+                <div class="logo-symbol">G</div>
+                <h1>균균월드</h1>
+                <p>G Y U N W O R L D</p>
+            </div>
+
+            <div class="subtitle">
+                기록된 세계 너머, 아직 발견되지 않은 이야기.
+            </div>
+
+            <nav class="menu">
+                <button onclick="startGame()">
+                    <strong>게임 시작</strong>
+                    <span>ENTER THE WORLD</span>
+                </button>
+
+                <button type="button"
+                    onclick="window.location.href='tutorial.html'">
+                    <strong>튜토리얼</strong>
+                    <span>HOW TO EXPLORE</span>
+                </button>
+
+                <button type="button"
+                    onclick="window.location.href='home.html'">
+                    <strong>홈페이지로 이동</strong>
+                    <span>OFFICIAL HOMEPAGE</span>
+                </button>
+            </nav>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © GYUNWORLD PROJECT
+    </footer>
+
+
+    <!-- =========================
+         LOADING SCREEN
+    ========================== -->
+
+    <section id="loadingScreen" class="loading-screen">
+
+        <div class="loading-stars"></div>
+
+        <div class="loading-content">
+
+            <div class="loading-logo">
+                <img
+                    src="../images/gyunworld-logo.png"
+                    alt="GYUNWORLD 공식 로고"
+                >
+            </div>
+
+            <div class="loading-subtitle">
+                ENTERING THE WORLD
+            </div>
+
+            <div class="loading-status" id="loadingStatus">
+                세계의 데이터를 불러오는 중...
+            </div>
+
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loadingBar"></div>
+            </div>
+
+            <div class="loading-progress">
+                <span id="loadingLabel">INITIALIZING</span>
+                <span id="loadingPercent">0%</span>
+            </div>
+
+            <div class="loading-tip">
+                <div class="tip-heading">
+                    <span>TIP</span>
+                    <div></div>
+                </div>
+
+                <p id="loadingTip">
+                    균균월드에 오신 것을 환영합니다.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="loading-footer">
+            GYUNWORLD © ALL RIGHTS RESERVED
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GAME SCREEN
+    ========================== -->
+
+<section id="gameScreen" class="game-screen">
+
+    <div class="game-placeholder">
+        <div class="game-placeholder-logo">GYUNWORLD</div>
+
+        <h1>세계에 진입했습니다.</h1>
+
+        <p>
+            게임 클라이언트 연결을 기다리는 중입니다.
+        </p>
+
+        <button onclick="returnToTitle()">
+            타이틀 화면으로 돌아가기
+        </button>
+    </div>
+
+</section>
+
+<script src="../js/data/weapons.js"></script>
+<script src="../js/data/armors.js"></script>
+<script src="../js/data/potions.js"></script>
+
+<script src="../js/buildings/inn.js"></script>
+<script src="../js/buildings/weaponShop.js"></script>
+<script src="../js/buildings/armorShop.js"></script>
+<script src="../js/buildings/blacksmith.js"></script>
+<script src="../js/buildings/potionShop.js"></script>
+<script src="../js/buildings/guild.js"></script>
+
+<!-- CHURCH SYSTEM -->
+<script src="../js/buildings/church/dialogueData.js"></script>
+<script src="../js/buildings/church/questData.js"></script>
+<script src="../js/buildings/church/quest.js"></script>
+<script src="../js/buildings/church/dialogue.js"></script>
+
+<script src="../js/buildings/church.js"></script>
+<script src="../js/buildings/churchSystems.js"></script>
+<script src="../js/inventory.js"></script>
+<script src="../js/game.js"></script>
+<script src="../js/script.js"></script>
+
+</body>
+</html>

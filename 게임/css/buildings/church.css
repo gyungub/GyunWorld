@@ -1,0 +1,713 @@
+/* =========================================
+   GYUNWORLD - GYUN CHURCH INTERIOR
+   PRE-ALPHA 1.0
+========================================= */
+
+#churchInterior {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1000px;
+    height: 700px;
+    overflow: hidden;
+    background: #d7c6a3;
+    z-index: 1;
+    isolation: isolate;
+}
+
+.church-scene-floor {
+    position: absolute;
+    inset: 0;
+    width: 1000px;
+    height: 700px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.58), transparent 55%),
+        linear-gradient(135deg, #d8c9a8, #c8b58d);
+    border: 12px solid #6f5635;
+    box-sizing: border-box;
+}
+
+.church-scene-floor::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 2px solid rgba(111, 86, 53, .45);
+    pointer-events: none;
+}
+
+.church-scene-floor::after {
+    content: "";
+    position: absolute;
+    inset: 28px;
+    background-image:
+        linear-gradient(rgba(105, 81, 49, .09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(105, 81, 49, .09) 1px, transparent 1px);
+    background-size: 54px 54px;
+    pointer-events: none;
+}
+
+.church-scene-title {
+    position: absolute;
+    z-index: 4;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 320px;
+    max-width: 620px;
+    padding: 12px 24px;
+    text-align: center;
+    color: #f7edda;
+    background: linear-gradient(135deg, #493a2c, #715738);
+    border: 2px solid #c6a86e;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(38, 27, 14, .25);
+}
+
+.church-scene-title span {
+    display: block;
+    margin-bottom: 3px;
+    color: #d9bd80;
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.church-scene-title strong {
+    display: block;
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+.church-scene-title small {
+    display: block;
+    margin-top: 5px;
+    color: #e5d8c0;
+    font-size: 11px;
+}
+
+.church-scene-emblem {
+    position: absolute;
+    left: 50%;
+    top: 51%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    display: grid;
+    place-items: center;
+    border: 3px solid rgba(145, 112, 61, .24);
+    border-radius: 50%;
+    color: rgba(145, 112, 61, .22);
+    font-family: Georgia, serif;
+    font-size: 150px;
+    font-weight: 900;
+    pointer-events: none;
+}
+
+.church-scene-runner {
+    position: absolute;
+    left: 50%;
+    top: 51%;
+    width: 2px;
+    height: 220px;
+    background: rgba(145, 112, 61, .12);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.church-scene-counter {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 335px;
+    transform: translateX(-50%);
+    width: 330px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    color: #f4e7cd;
+    background: linear-gradient(#775638, #4e3827);
+    border: 3px solid #c4a46a;
+    border-radius: 8px;
+    box-shadow: 0 7px 12px rgba(47, 33, 20, .25);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.church-scene-waiting {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 255px;
+    transform: translateX(-50%);
+    width: 220px;
+    padding: 8px;
+    text-align: center;
+    color: #715638;
+    border: 1px dashed rgba(113, 86, 56, .55);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.church-scene-altar {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 235px;
+    transform: translateX(-50%);
+    width: 230px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    color: #f4e9d2;
+    background: linear-gradient(135deg, #715438, #3d2e23);
+    border: 3px solid #d0b47c;
+    border-radius: 8px;
+    font-weight: 800;
+    box-shadow: 0 8px 18px rgba(40, 28, 16, .25);
+}
+
+.church-scene-pews {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 390px;
+    height: 28px;
+    border-top: 6px solid #765236;
+    border-bottom: 5px solid #4c3828;
+    background: #a37c4c;
+    border-radius: 4px;
+}
+
+.church-scene-pews.pew-one { top: 350px; }
+.church-scene-pews.pew-two { top: 395px; }
+
+.church-scene-bookshelf {
+    position: absolute;
+    z-index: 1;
+    top: 245px;
+    width: 95px;
+    height: 190px;
+    border: 5px solid #513b28;
+    border-radius: 5px;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            #8a5c37 0 8px,
+            #d3b17a 8px 12px,
+            #68472e 12px 25px
+        );
+    box-shadow: 0 7px 12px rgba(40, 28, 16, .22);
+}
+
+.church-scene-bookshelf.shelf-one { left: 90px; }
+.church-scene-bookshelf.shelf-two { right: 90px; }
+
+.church-scene-vault {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 285px;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 125px;
+    display: grid;
+    place-items: center;
+    color: #f5d98b;
+    background: linear-gradient(145deg, #5a5141, #27231e);
+    border: 5px solid #c6a45f;
+    border-radius: 12px;
+    font-size: 56px;
+    font-weight: 900;
+    box-shadow: 0 9px 20px rgba(0,0,0,.25);
+}
+
+.church-scene-relic {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 300px;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    display: grid;
+    place-items: center;
+    color: #f3d68c;
+    background: radial-gradient(circle, #9a7848, #493725);
+    border: 4px solid #d8bb7d;
+    border-radius: 50%;
+    font-size: 66px;
+    box-shadow: 0 0 28px rgba(208, 174, 102, .3);
+}
+
+.church-scene-table {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 320px;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 95px;
+    background: linear-gradient(#87623d, #543b29);
+    border: 5px solid #c5a56b;
+    border-radius: 50%;
+    box-shadow: 0 8px 14px rgba(0,0,0,.22);
+}
+
+.church-scene-throne {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 265px;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 150px;
+    display: grid;
+    place-items: center;
+    color: #f5d68b;
+    background: linear-gradient(145deg, #51402e, #211d19);
+    border: 5px solid #c9a968;
+    border-radius: 18px 18px 35px 35px;
+    font-size: 70px;
+    box-shadow: 0 12px 24px rgba(0,0,0,.3);
+}
+
+.church-scene-door-layer {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    pointer-events: none;
+}
+
+.church-scene-door {
+    position: absolute;
+    width: 170px;
+    min-height: 68px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    padding: 7px 10px;
+    box-sizing: border-box;
+    color: #f7ebd5;
+    background: linear-gradient(145deg, #715438, #493625);
+    border: 2px solid #c9aa70;
+    border-radius: 8px;
+    box-shadow: 0 5px 12px rgba(44, 31, 18, .28);
+    text-align: center;
+    pointer-events: auto;
+}
+
+.church-scene-door::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(240, 216, 167, .25);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.church-scene-door strong {
+    font-size: 13px;
+    line-height: 1.25;
+}
+
+.church-scene-door small {
+    color: #e5cc9d;
+    font-size: 10px;
+}
+
+.church-door-icon {
+    color: #e8cc8e;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.church-scene-door.locked {
+    color: #f2dada;
+    background: linear-gradient(145deg, #67413d, #392827);
+    border-color: #bd7770;
+}
+
+.church-scene-door.locked small {
+    color: #f1b8ae;
+}
+
+.church-scene-exit {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: 190px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #f8ecd5;
+    background: linear-gradient(135deg, #3f3429, #6a5135);
+    border: 2px solid #c7a96e;
+    border-radius: 7px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.25);
+    font-size: 12px;
+}
+
+.church-scene-exit span {
+    color: #e5c98b;
+    font-size: 18px;
+}
+
+.church-scene-npc {
+    position: absolute;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 115px;
+    pointer-events: none;
+    color: #3f3021;
+    text-shadow: 0 1px rgba(255,255,255,.7);
+}
+
+.church-npc-avatar {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: #f5e4bd;
+    background: linear-gradient(145deg, #796044, #35291e);
+    border: 3px solid #d3b77d;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,.3);
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.church-scene-npc strong {
+    margin-top: 4px;
+    padding: 3px 8px;
+    color: #f7ebd5;
+    background: rgba(55, 41, 28, .88);
+    border: 1px solid rgba(208, 177, 119, .8);
+    border-radius: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.church-scene-npc small {
+    margin-top: 2px;
+    color: #5b432a;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+#churchInterior #playerLayer {
+    position: absolute;
+    inset: 0;
+    width: 1000px;
+    height: 700px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* NPC 상호작용 대화창. 방 이동은 실제 문을 통해 진행한다. */
+.church-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(13, 11, 9, .42);
+}
+
+.church-dialog-card {
+    width: min(540px, 94vw);
+    max-height: min(78vh, 680px);
+    overflow-y: auto;
+    padding: 22px;
+    color: #f5ead7;
+    background: linear-gradient(145deg, #33291f, #51402d);
+    border: 2px solid #c6a66c;
+    border-radius: 13px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.42);
+}
+
+.church-dialog-kicker {
+    color: #d6b978;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.church-dialog-person {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 12px;
+}
+
+.church-dialog-avatar {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    display: grid;
+    place-items: center;
+    color: #f4d99b;
+    background: #211c17;
+    border: 2px solid #c6a66c;
+    border-radius: 50%;
+    font-size: 27px;
+}
+
+.church-dialog-person strong,
+.church-dialog-person small {
+    display: block;
+}
+
+.church-dialog-person strong {
+    font-size: 19px;
+}
+
+.church-dialog-person small {
+    margin-top: 3px;
+    color: #d7c39f;
+    font-size: 12px;
+}
+
+.church-dialog-message {
+    margin: 18px 0;
+    color: #e9ddc8;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.church-dialog-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 11px 13px;
+    color: #d9c8a8;
+    background: rgba(0,0,0,.2);
+    border: 1px solid rgba(210, 181, 125, .25);
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.church-dialog-status b {
+    margin-left: 5px;
+    color: #f0d18e;
+}
+
+.church-dialog-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.church-dialog-actions button,
+.church-dialog-close {
+    min-height: 42px;
+    padding: 9px 12px;
+    color: #f8ecd5;
+    background: linear-gradient(135deg, #81613c, #59412c);
+    border: 1px solid #c6a66c;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    transition: filter .15s, transform .15s;
+}
+
+.church-dialog-actions button:hover,
+.church-dialog-close:hover {
+    filter: brightness(1.18);
+    transform: translateY(-1px);
+}
+
+.church-dialog-close {
+    width: 100%;
+    margin-top: 10px;
+    color: #e5d7c0;
+    background: rgba(0,0,0,.22);
+    border-color: rgba(218, 196, 158, .35);
+}
+
+@media (max-width: 700px) {
+    .church-scene-title {
+        top: 18px;
+        min-width: 250px;
+        max-width: 80%;
+        padding: 9px 14px;
+    }
+
+    .church-scene-title strong {
+        font-size: 17px;
+    }
+
+    .church-scene-door {
+        width: 145px;
+        min-height: 62px;
+        padding: 5px;
+    }
+
+    .church-scene-door strong {
+        font-size: 11px;
+    }
+
+    .church-scene-counter {
+        width: 260px;
+    }
+
+    .church-dialog-overlay {
+        padding: 10px;
+    }
+
+    .church-dialog-card {
+        padding: 16px;
+    }
+
+    .church-dialog-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   CHURCH INTERIOR - ROOM DETAILS
+   PRE-ALPHA 1.1
+========================================= */
+
+.church-scene-subtitle {
+    position: absolute;
+    z-index: 4;
+    top: 91px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    color: #72583a;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.church-scene-center {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    width: 270px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #715638;
+    background: rgba(239, 225, 194, .48);
+    border: 2px solid rgba(135, 104, 59, .28);
+    border-radius: 50%;
+    text-align: center;
+    pointer-events: none;
+}
+
+.church-scene-center-symbol {
+    color: #a88750;
+    font-size: 38px;
+}
+
+.church-scene-center strong {
+    font-size: 17px;
+}
+
+.church-scene-center span {
+    color: #806b4d;
+    font-size: 11px;
+}
+
+.church-scene-wall {
+    position: absolute;
+    z-index: 3;
+    background: linear-gradient(90deg, #59432d, #8c6a43, #59432d);
+    pointer-events: none;
+}
+
+.church-scene-wall.top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+}
+
+.church-scene-wall.left {
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 100%;
+}
+
+.church-scene-wall.right {
+    top: 0;
+    right: 0;
+    width: 12px;
+    height: 100%;
+}
+
+.church-dialog-message {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.church-dialog-actions button {
+    text-align: left;
+}
+
+.church-dialog-actions button:active {
+    transform: scale(.98);
+}
+
+@media (max-width: 700px) {
+    .church-scene-center {
+        width: 210px;
+        min-height: 120px;
+    }
+
+    .church-scene-subtitle {
+        top: 78px;
+        font-size: 10px;
+    }
+}
+
+/* =========================================
+   CHURCH NPC SPRITES
+========================================= */
+
+.church-npc-sprite {
+    display: block;
+    width: 96px;
+    height: 120px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.church-scene-npc.pope-npc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.church-scene-npc.pope-npc span {
+    white-space: nowrap;
+}

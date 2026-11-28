@@ -1,0 +1,302 @@
+
+/* =========================================
+   GYUNWORLD - ADVENTURERS GUILD
+   Arden Capital / PRE-ALPHA 0.1
+========================================= */
+
+.guild-interior {
+    position: relative;
+    width: 1000px;
+    height: 700px;
+    overflow: hidden;
+    background: #30271f;
+    font-family: sans-serif;
+}
+
+/* 바닥 */
+
+.guild-floor {
+    position: absolute;
+    inset: 55px 55px 45px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 65px,
+            rgba(0,0,0,0.18) 66px,
+            rgba(0,0,0,0.18) 68px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #76553b 0px,
+            #76553b 95px,
+            #684a34 96px,
+            #684a34 100px
+        );
+    border: 12px solid #493326;
+    box-shadow: inset 0 0 45px rgba(0,0,0,0.45);
+}
+
+/* 벽 */
+
+.guild-wall {
+    position: absolute;
+    background: #59402e;
+    border: 5px solid #33251c;
+    z-index: 2;
+}
+
+.guild-wall.top {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 65px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #654832 0px,
+            #654832 95px,
+            #493326 97px,
+            #493326 103px
+        );
+}
+
+.guild-wall.bottom {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 55px;
+}
+
+.guild-wall.left {
+    left: 0;
+    top: 60px;
+    width: 55px;
+    height: 585px;
+}
+
+.guild-wall.right {
+    right: 0;
+    top: 60px;
+    width: 55px;
+    height: 585px;
+}
+
+/* 길드 간판 */
+
+.guild-sign {
+    position: absolute;
+    top: 85px;
+    left: 340px;
+    width: 320px;
+    padding: 15px;
+    text-align: center;
+    color: #f3d59b;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: #493326;
+    border: 5px solid #a77b48;
+    border-radius: 8px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+    z-index: 4;
+}
+
+.guild-sign small {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    color: #c6a875;
+    letter-spacing: 3px;
+}
+
+/* 의뢰 게시판 */
+
+.guild-quest-board {
+    position: absolute;
+    top: 230px;
+    left: 105px;
+    width: 260px;
+    height: 220px;
+    padding: 15px;
+    box-sizing: border-box;
+    background: #5a3925;
+    border: 10px solid #352419;
+    box-shadow:
+        inset 0 0 0 3px #b58a54,
+        0 8px 15px rgba(0,0,0,0.4);
+    color: #f0d4a0;
+    text-align: center;
+    z-index: 4;
+}
+
+.guild-quest-board strong {
+    display: block;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.guild-quest-board > span {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.guild-quest-paper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 95px;
+    margin: 12px 3px 0;
+    background: #e4d1a5;
+    color: #60452d;
+    font-size: 11px;
+    font-weight: bold;
+    border: 2px solid #a98b5c;
+    transform: rotate(-2deg);
+}
+
+/* 접수대 */
+
+.guild-counter {
+    position: absolute;
+    top: 300px;
+    left: 550px;
+    width: 300px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e8c68b;
+    font-weight: bold;
+    letter-spacing: 4px;
+    background: linear-gradient(
+        180deg,
+        #805b3a,
+        #493020
+    );
+    border: 8px solid #38251a;
+    box-shadow:
+        inset 0 0 0 3px #b18a57,
+        0 10px 15px rgba(0,0,0,0.4);
+    z-index: 5;
+}
+
+/* 접수원 */
+
+.guild-npc {
+    position: absolute;
+    left: 670px;
+    top: 225px;
+    width: 100px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff0cf;
+    font-size: 12px;
+    font-weight: bold;
+    background: #59432f;
+    border: 3px solid #b58a54;
+    border-radius: 8px;
+    z-index: 6;
+}
+
+/* 대기 공간 */
+
+.guild-table {
+    position: absolute;
+    left: 390px;
+    top: 490px;
+    width: 230px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e4c18c;
+    font-size: 13px;
+    font-weight: bold;
+    background: #68462e;
+    border: 6px solid #3d291d;
+    box-shadow: 0 8px 12px rgba(0,0,0,0.35);
+    z-index: 4;
+}
+
+/* 출구 */
+
+.guild-exit {
+    position: absolute;
+    left: 440px;
+    bottom: 5px;
+    width: 120px;
+    height: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #f0d6a5;
+    background: #3c281b;
+    border: 3px solid #9a7146;
+    font-size: 13px;
+    font-weight: bold;
+    z-index: 4;
+}
+
+.guild-exit small {
+    margin-top: 3px;
+    color: #c6a875;
+    font-size: 10px;
+}
+
+/* 접수원과 플레이어가 겹치지 않도록 */
+
+#guildPlayerLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* 모바일 */
+
+@media (max-width: 700px) {
+    .guild-interior {
+        transform-origin: top left;
+    }
+}
+
+/* 길드 접수원 이미지 */
+
+.guild-npc {
+    width: 200px;
+    height: 200px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.guild-npc img {
+    display: block;
+    width: 100px !important;
+    height: 100px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+}
+
+.guild-npc span {
+    position: absolute;
+    top: -30px;
+    white-space: nowrap;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 2px 3px black;
+}

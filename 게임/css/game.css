@@ -1,0 +1,1413 @@
+
+/* =========================================
+   GYUNWORLD - GAME CLIENT
+   Arden Capital / PRE-ALPHA 0.1
+========================================= */
+
+:root {
+    --game-bg: #101820;
+    --game-panel: rgba(13, 22, 32, 0.94);
+    --game-border: rgba(180, 205, 220, 0.2);
+    --game-gold: #d9b66f;
+    --game-text: #edf2f5;
+    --game-muted: #8999a5;
+}
+
+.game-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    overflow: hidden;
+    background: var(--game-bg);
+    color: var(--game-text);
+    font-family: Arial, sans-serif;
+}
+
+.game-screen.active {
+    display: block;
+}
+
+/* 게임 전체 */
+
+.game-client {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #263b3b, #101820 85%);
+}
+
+/* 게임 상단 바 */
+
+.game-topbar {
+    position: absolute;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    background: linear-gradient(
+        180deg,
+        rgba(8, 14, 21, 0.96),
+        rgba(8, 14, 21, 0.72)
+    );
+    border-bottom: 1px solid var(--game-border);
+    backdrop-filter: blur(12px);
+}
+
+.game-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.game-brand-symbol {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--game-gold);
+    color: var(--game-gold);
+    transform: rotate(45deg);
+}
+
+.game-brand-symbol span {
+    transform: rotate(-45deg);
+}
+
+.game-location {
+    color: var(--game-muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.game-exit {
+    padding: 9px 16px;
+    color: white;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--game-border);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.game-exit:hover {
+    background: rgba(255,255,255,0.14);
+    border-color: var(--game-gold);
+}
+
+/* 월드 화면 */
+
+.world-viewport {
+    position: absolute;
+    inset: 62px 0 0;
+    overflow: hidden;
+    background: #426d4d;
+}
+
+.world-map {
+    position: absolute;
+    width: 2400px;
+    height: 1800px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+    overflow: hidden;
+    background-color: #65915a;
+    background-image:
+        radial-gradient(
+            ellipse at 20% 25%,
+            rgba(150, 181, 103, 0.55),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 75% 70%,
+            rgba(46, 99, 63, 0.35),
+            transparent 38%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 47px,
+            rgba(20, 70, 38, 0.08) 48px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 47px,
+            rgba(20, 70, 38, 0.08) 48px
+        );
+}
+
+/* 바닥 장식 */
+
+.ground-decoration {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    opacity: 0.2;
+    background: #315c38;
+}
+
+.ground-decoration.one {
+    width: 450px;
+    height: 280px;
+    left: 100px;
+    top: 180px;
+}
+
+.ground-decoration.two {
+    width: 350px;
+    height: 250px;
+    right: 120px;
+    bottom: 150px;
+}
+
+/* 도로 */
+
+.world-road {
+    position: absolute;
+    background: #b99b70;
+    border: 5px solid #92754f;
+    box-shadow:
+        inset 0 0 0 3px rgba(255,255,255,0.12),
+        0 5px 12px rgba(0,0,0,0.2);
+}
+
+.world-road.horizontal {
+    left: 0;
+    top: 850px;
+    width: 2400px;
+    height: 150px;
+}
+
+.world-road.vertical {
+    left: 1125px;
+    top: 0;
+    width: 150px;
+    height: 1800px;
+}
+
+.world-road.cross {
+    left: 600px;
+    top: 650px;
+    width: 1200px;
+    height: 500px;
+    border-radius: 50%;
+    background: #b99b70;
+}
+
+/* 광장 */
+
+.town-square {
+    position: absolute;
+    left: 850px;
+    top: 580px;
+    width: 700px;
+    height: 650px;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #c9b99b 0px,
+            #c9b99b 48px,
+            #b8a889 49px,
+            #b8a889 50px
+        );
+    border: 14px solid #8b795e;
+    box-shadow:
+        0 12px 25px rgba(0,0,0,0.28),
+        inset 0 0 0 5px rgba(255,255,255,0.18);
+    border-radius: 8px;
+}
+
+.square-inner {
+    position: absolute;
+    inset: 35px;
+    border: 3px solid rgba(104, 83, 57, 0.45);
+}
+
+/* 중앙 분수 */
+
+.town-fountain {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 125px;
+    height: 125px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #8bd8dc 0 25%, #5a9da5 26% 42%, #c3c9bd 43% 60%, #817e72 61%);
+    border: 8px solid #a99b80;
+    box-shadow:
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 0 12px rgba(255,255,255,0.5);
+}
+
+/* 건물 */
+
+.game-building {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid #594b3c;
+    border-radius: 8px;
+    background:
+        linear-gradient(135deg, #a9855d, #76563f);
+    box-shadow:
+        0 10px 0 #473a31,
+        0 14px 18px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+.game-building:hover {
+    filter: brightness(1.18);
+    transform: translateY(-3px);
+}
+
+.game-building::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 2px solid rgba(255,255,255,0.15);
+    pointer-events: none;
+}
+
+.building-roof {
+    position: absolute;
+    top: -22px;
+    left: -8px;
+    right: -8px;
+    height: 45%;
+    background: linear-gradient(135deg, #794c3d, #482f2a);
+    border: 5px solid #45312b;
+    border-radius: 7px 7px 2px 2px;
+    transform: perspective(120px) rotateX(8deg);
+}
+
+.building-label {
+    position: absolute;
+    bottom: -35px;
+    white-space: nowrap;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-shadow:
+        0 2px 4px black,
+        0 0 8px black;
+}
+
+/* 건물 위치 */
+
+.building-weapon {
+    left: 500px;
+    top: 480px;
+    width: 190px;
+    height: 145px;
+}
+
+.building-armor {
+    left: 1650px;
+    top: 470px;
+    width: 190px;
+    height: 145px;
+}
+
+.building-inn {
+    left: 380px;
+    top: 1110px;
+    width: 210px;
+    height: 160px;
+}
+
+.building-guild {
+    left: 1650px;
+    top: 1110px;
+    width: 240px;
+    height: 170px;
+}
+
+.building-blacksmith {
+    left: 300px;
+    top: 730px;
+    width: 180px;
+    height: 135px;
+}
+
+.building-potion {
+    left: 1900px;
+    top: 730px;
+    width: 175px;
+    height: 135px;
+}
+
+.building-church {
+    left: 1050px;
+    top: 180px;
+    width: 300px;
+    height: 230px;
+    background: linear-gradient(135deg, #a9adb3, #5e6876);
+    border-color: #444b56;
+}
+
+.building-church .building-roof {
+    background: linear-gradient(135deg, #59677a, #303c4e);
+    border-color: #303844;
+}
+
+/* 나무 */
+
+.game-tree {
+    position: absolute;
+    width: 65px;
+    height: 75px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%, #a6c77c, #4c864d 55%, #285337 100%);
+    box-shadow:
+        0 7px 0 #604a32,
+        0 9px 12px rgba(0,0,0,0.25);
+    border: 3px solid rgba(35, 75, 39, 0.5);
+}
+
+.game-tree::after {
+    content: "";
+    position: absolute;
+    left: 26px;
+    bottom: -12px;
+    width: 13px;
+    height: 23px;
+    background: #765338;
+    z-index: -1;
+}
+
+/* =========================================
+   NPC SPRITE SYSTEM
+========================================= */
+
+/* NPC */
+
+.game-npc {
+    position: absolute;
+    width: 64px;
+    height: 96px;
+    transform: translate(-50%, -100%);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.game-npc::before,
+.game-npc::after {
+    content: none !important;
+    display: none !important;
+}
+
+.npc-sprite {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 64px;
+    height: 96px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.npc-name {
+    position: absolute;
+    bottom: 96px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: rgba(10, 15, 20, 0.8);
+    font-size: 11px;
+    color: #fff;
+}
+
+/* 플레이어 */
+
+
+/* =========================================
+   PLAYER SPRITE
+========================================= */
+
+.game-player {
+    position: absolute;
+    width: 96px;
+    height: 144px;
+    z-index: 50;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: translate(-50%, -100%);
+    overflow: visible;
+}
+
+.game-player::before,
+.game-player::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* 플레이어 스프라이트 */
+.player-sprite {
+    position: absolute;
+
+    left: 0;
+    top: 35px;
+
+    width: 96px;
+    height: 144px;
+
+    background-repeat: no-repeat;
+    background-size: 400% 400%;
+    background-position: 0 0;
+
+    image-rendering: pixelated;
+    pointer-events: none;
+
+    outline: none !important;
+    transform: none !important;
+}
+
+.player-shadow {
+    position: absolute;
+    width: 55px;
+    height: 12px;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+
+/* HUD */
+
+.game-hud {
+    position: absolute;
+    z-index: 110;
+    left: 22px;
+    top: 82px;
+    width: 240px;
+    padding: 17px;
+    background: var(--game-panel);
+    border: 1px solid var(--game-border);
+    border-radius: 7px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.hud-title {
+    color: var(--game-gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hud-player-name {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.hud-level {
+    color: var(--game-muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.hud-bar {
+    height: 7px;
+    background: #28333d;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 7px;
+}
+
+.hud-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #4a9dce, #83d5f2);
+}
+
+/* 미니맵 */
+
+.game-minimap {
+    position: absolute;
+    z-index: 110;
+    right: 22px;
+    top: 82px;
+    width: 190px;
+    height: 145px;
+    background: rgba(10, 18, 24, 0.9);
+    border: 1px solid var(--game-border);
+    border-radius: 7px;
+    padding: 10px;
+}
+
+.minimap-title {
+    font-size: 10px;
+    color: var(--game-muted);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.minimap-map {
+    width: 100%;
+    height: 105px;
+    background: #65915a;
+    border: 2px solid #b99b70;
+    position: relative;
+    overflow: hidden;
+}
+
+.minimap-player {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    border: 2px solid #253849;
+    border-radius: 50%;
+}
+
+/* 상호작용 안내 */
+
+.game-interaction {
+    position: absolute;
+    z-index: 120;
+    left: 50%;
+    bottom: 35px;
+    transform: translateX(-50%);
+    min-width: 260px;
+    padding: 13px 22px;
+    background: rgba(10, 17, 24, 0.94);
+    border: 1px solid var(--game-border);
+    border-radius: 6px;
+    text-align: center;
+    font-size: 13px;
+    color: #e9edf0;
+}
+
+.game-interaction strong {
+    color: var(--game-gold);
+}
+
+/* 안내 메시지 */
+
+.game-toast {
+    position: absolute;
+    z-index: 200;
+    left: 50%;
+    top: 120px;
+    transform: translateX(-50%);
+    padding: 12px 22px;
+    background: rgba(9, 15, 22, 0.95);
+    border: 1px solid var(--game-gold);
+    border-radius: 5px;
+    color: white;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+}
+
+.game-toast.show {
+    opacity: 1;
+}
+
+/* 대화창 */
+
+.game-dialog {
+    position: absolute;
+    z-index: 300;
+    left: 50%;
+    bottom: 100px;
+    transform: translateX(-50%);
+    width: min(600px, 90%);
+    padding: 22px;
+    background: rgba(12, 19, 28, 0.97);
+    border: 1px solid rgba(217, 182, 111, 0.5);
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.game-dialog-name {
+    color: var(--game-gold);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.game-dialog-text {
+    line-height: 1.7;
+    font-size: 14px;
+    color: #e6ebef;
+}
+
+.game-dialog-close {
+    display: block;
+    margin: 18px 0 0 auto;
+    padding: 8px 20px;
+    color: white;
+    background: #34495c;
+    border: 1px solid #60778b;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* 조작 안내 */
+
+.game-controls {
+    position: absolute;
+    z-index: 110;
+    bottom: 20px;
+    left: 20px;
+    color: rgba(255,255,255,0.65);
+    font-size: 11px;
+    line-height: 1.8;
+    text-shadow: 0 2px 4px black;
+}
+
+/* 모바일 */
+
+@media (max-width: 700px) {
+    .game-topbar {
+        height: 54px;
+        padding: 0 12px;
+    }
+
+    .game-brand {
+        font-size: 14px;
+    }
+
+    .game-location {
+        display: none;
+    }
+
+    .world-viewport {
+        inset: 54px 0 0;
+    }
+
+    .game-hud {
+        left: 10px;
+        top: 65px;
+        width: 175px;
+        padding: 11px;
+    }
+
+    .game-minimap {
+        right: 10px;
+        top: 65px;
+        width: 135px;
+        height: 115px;
+    }
+
+    .minimap-map {
+        height: 75px;
+    }
+
+    .game-controls {
+        display: none;
+    }
+
+    .game-interaction {
+        bottom: 18px;
+        min-width: 220px;
+    }
+}
+
+/* =========================================
+   NPC DIALOG PORTRAIT
+========================================= */
+
+#dialogLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 300;
+    pointer-events: none;
+}
+
+.game-dialog-portrait-wrap {
+    position: absolute;
+
+    right: 20px;
+    bottom: 0;
+
+    width: 250px;
+    height: 340px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    pointer-events: none;
+    z-index: 301;
+}
+
+.game-dialog-portrait {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+
+    transform: translateY(-0px);
+}
+
+/* 대화창 */
+
+.game-dialog {
+    position: absolute;
+    left: 50%;
+    bottom: 15px;
+    transform: translateX(-50%);
+
+    width: min(850px, 90%);
+    min-height: 160px;
+
+    padding: 24px 30px;
+
+    background: rgba(10, 16, 27, 0.96);
+    border: 1px solid rgba(217, 182, 111, 0.6);
+    border-radius: 10px;
+
+    color: white;
+    z-index: 302;
+    pointer-events: auto;
+}
+
+
+/* =================================
+   ARDEN INN INTERIOR
+================================= */
+
+.inn-interior {
+    position: absolute;
+    width: 1000px;
+    height: 700px;
+    overflow: hidden;
+    background: #30251d;
+}
+
+.inn-floor {
+    position: absolute;
+    inset: 35px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #765438 0px,
+            #765438 95px,
+            #68472f 95px,
+            #68472f 100px
+        );
+    border: 8px solid #3b291e;
+}
+
+.inn-wall {
+    position: absolute;
+    background: #493326;
+    border: 4px solid #241a15;
+    z-index: 5;
+}
+
+.inn-wall.top,
+.inn-wall.bottom {
+    left: 0;
+    width: 100%;
+    height: 40px;
+}
+
+.inn-wall.top { top: 0; }
+.inn-wall.bottom { bottom: 0; }
+
+.inn-wall.left,
+.inn-wall.right {
+    top: 0;
+    width: 40px;
+    height: 100%;
+}
+
+.inn-wall.left { left: 0; }
+.inn-wall.right { right: 0; }
+
+.inn-counter {
+    position: absolute;
+    top: 115px;
+    left: 350px;
+    width: 300px;
+    height: 75px;
+    background: #51321f;
+    border: 5px solid #241810;
+    border-radius: 6px;
+    color: #e9c78d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    z-index: 6;
+}
+
+.inn-table {
+    position: absolute;
+    width: 110px;
+    height: 70px;
+    background: #70472c;
+    border: 5px solid #3b2518;
+    border-radius: 10px;
+    z-index: 4;
+}
+
+.inn-table::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px solid #a77a4d;
+}
+
+.table-one {
+    left: 160px;
+    top: 330px;
+}
+
+.table-two {
+    left: 445px;
+    top: 390px;
+}
+
+.table-three {
+    right: 150px;
+    top: 330px;
+}
+
+.inn-fireplace {
+    position: absolute;
+    top: 55px;
+    right: 90px;
+    width: 150px;
+    height: 105px;
+    background: #39231c;
+    border: 7px solid #211713;
+    color: #f1b36a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+}
+
+.inn-owner {
+    position: absolute;
+    left: 480px;
+    top: 220px;
+    color: white;
+    background: rgba(0,0,0,.65);
+    padding: 7px 14px;
+    border-radius: 5px;
+    z-index: 6;
+}
+
+.inn-exit {
+    position: absolute;
+    left: 450px;
+    bottom: 12px;
+    width: 100px;
+    height: 45px;
+    background: #241810;
+    border: 2px solid #c49a62;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 13px;
+    z-index: 7;
+}
+
+.inn-exit small {
+    color: #e7c38b;
+    font-size: 10px;
+}
+
+
+/* =================================
+   MOBILE TOUCH CONTROLS
+================================= */
+
+.mobile-controls {
+    display: none;
+    position: fixed;
+    inset: auto 0 25px 0;
+    padding: 0 25px;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 500;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.mobile-dpad,
+.mobile-actions {
+    pointer-events: auto;
+}
+
+.mobile-dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.mobile-middle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.mobile-key,
+.mobile-action {
+    border: 1px solid rgba(220, 195, 145, 0.65);
+    background: rgba(15, 25, 38, 0.85);
+    color: white;
+    border-radius: 14px;
+    font-weight: bold;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    backdrop-filter: blur(5px);
+}
+
+.mobile-key {
+    width: 57px;
+    height: 57px;
+    font-size: 22px;
+}
+
+.mobile-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.mobile-action {
+    width: 75px;
+    height: 65px;
+    font-size: 14px;
+}
+
+.mobile-action.interact {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    font-size: 25px;
+    background: rgba(115, 81, 43, 0.9);
+}
+
+.mobile-key.pressed,
+.mobile-action.pressed {
+    background: rgba(190, 145, 75, 0.95);
+    transform: scale(0.94);
+}
+
+/* 모바일 화면에서만 표시 */
+@media (max-width: 900px), (pointer: coarse) {
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    .game-controls {
+        display: none;
+    }
+
+    .game-hud {
+        transform: scale(0.8);
+        transform-origin: top left;
+    }
+
+    .game-minimap {
+        transform: scale(0.8);
+        transform-origin: top right;
+    }
+
+    .game-interaction {
+        bottom: 115px;
+    }
+
+    .game-dialog {
+        width: 94%;
+        bottom: 12px;
+        padding: 18px;
+    }
+
+    .game-dialog-portrait-wrap {
+        transform: scale(0.75);
+        transform-origin: bottom right;
+    }
+}
+
+/* 모바일 브라우저의 기본 터치 동작 방지 */
+.mobile-controls button {
+    outline: none;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   GYUNWORLD - ARDEN INN INTERIOR
+===================================== */
+
+.inn-interior {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #302016;
+    border: 12px solid #49301f;
+    box-sizing: border-box;
+}
+
+/* 나무 바닥 */
+.inn-floor {
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 58px,
+            rgba(30, 15, 8, 0.35) 59px,
+            rgba(30, 15, 8, 0.35) 62px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #9a6840 0px,
+            #9a6840 95px,
+            #855631 96px,
+            #855631 99px
+        );
+}
+
+/* 벽 */
+.inn-wall {
+    position: absolute;
+    background: #503321;
+    border: 5px solid #24170f;
+    box-shadow: inset 0 5px 0 rgba(255,255,255,0.08);
+    z-index: 5;
+}
+
+.inn-wall.top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+}
+
+.inn-wall.left {
+    top: 0;
+    left: 0;
+    width: 55px;
+    height: 100%;
+}
+
+.inn-wall.right {
+    top: 0;
+    right: 0;
+    width: 55px;
+    height: 100%;
+}
+
+.inn-wall.bottom {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+}
+
+/* 접수 카운터 */
+.inn-counter {
+    position: absolute;
+    top: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 340px;
+    height: 75px;
+    background: linear-gradient(#9a6338, #61391f);
+    border: 8px solid #382114;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f3d6a0;
+    font-weight: bold;
+    letter-spacing: 4px;
+    z-index: 8;
+}
+
+/* 벽난로 */
+.inn-fireplace {
+    position: absolute;
+    top: 90px;
+    left: 85px;
+    width: 130px;
+    height: 115px;
+    background: #40332d;
+    border: 9px solid #211914;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffb45d;
+    box-shadow: inset 0 -15px 25px rgba(255,90,0,0.3);
+    z-index: 7;
+}
+
+/* 테이블 */
+.inn-table {
+    position: absolute;
+    width: 110px;
+    height: 75px;
+    background: #704321;
+    border: 7px solid #402515;
+    border-radius: 12px;
+    box-shadow: 0 12px 0 rgba(0,0,0,0.2);
+    z-index: 6;
+}
+
+.inn-table::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #d5a76c;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.table-one {
+    left: 180px;
+    top: 300px;
+}
+
+.table-two {
+    right: 180px;
+    top: 300px;
+}
+
+.table-three {
+    left: 50%;
+    top: 470px;
+    transform: translateX(-50%);
+}
+
+/* 침대 */
+.inn-bed {
+    position: absolute;
+    width: 100px;
+    height: 150px;
+    background: #d8c5a1;
+    border: 8px solid #49301e;
+    border-radius: 8px;
+    box-shadow: inset 0 -35px 0 #8d3840;
+    z-index: 6;
+}
+
+.inn-bed::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    height: 35px;
+    background: #f4ead6;
+    border-radius: 5px;
+}
+
+.bed-one {
+    right: 90px;
+    top: 100px;
+}
+
+.bed-two {
+    right: 90px;
+    top: 320px;
+}
+
+/* 여관 NPC */
+
+.inn-npc {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    z-index: 15;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.inn-npc img {
+    display: block;
+    width: 100px !important;
+    height: 100px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+}
+
+.inn-npc span {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 1px 2px 3px black;
+}
+
+.inn-npc.owner {
+    top: 205px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.inn-npc.guest {
+    top: 390px;
+    left: 300px;
+}
+
+/* 출구 */
+.inn-exit {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 65px;
+    background: #382319;
+    border: 5px solid #1e140e;
+    color: #f5d4a0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    z-index: 9;
+}
+
+.inn-exit small {
+    font-size: 10px;
+    color: #d7b98e;
+}
+
+.game-hud.hidden {
+    display: none !important;
+}
+
+/* UI 숨기기 */
+.ui-hidden {
+    display: none !important;
+}
+
+/* 상단 UI 버튼 */
+.hud-toggle {
+    position: relative;
+    z-index: 1000;
+    padding: 9px 15px;
+    background: #24394b;
+    color: white;
+    border: 1px solid #66849b;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.topbar-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    position: relative;
+    z-index: 10000;
+    flex-shrink: 0;
+}
+
+.hud-toggle {
+    padding: 9px 15px;
+    background: #24394b;
+    color: white;
+    border: 1px solid #66849b;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    z-index: 10000;
+}
+
+/* 숨길 UI */
+.ui-hidden {
+    display: none !important;
+}
+
+.game-topbar {
+    position: absolute;
+    z-index: 10000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   INN - SLEEP FADE EFFECT
+========================================= */
+
+.inn-sleep-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transition: opacity 1.2s ease;
+}
+
+.inn-sleep-overlay.dark {
+    opacity: 1;
+}

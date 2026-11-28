@@ -1,0 +1,245 @@
+
+/* =========================================
+   GYUNWORLD - WEAPON SHOP STYLE
+========================================= */
+
+.weapon-shop-interior {
+    position: absolute;
+    width: 1000px;
+    height: 700px;
+    overflow: hidden;
+    background: #252c31;
+}
+
+.weapon-shop-floor {
+    position: absolute;
+    inset: 35px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 68px,
+            rgba(0,0,0,0.12) 69px,
+            rgba(0,0,0,0.12) 70px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #685744 0px,
+            #685744 68px,
+            #594936 69px,
+            #594936 70px
+        );
+    border: 5px solid #392f29;
+}
+
+.weapon-shop-wall {
+    position: absolute;
+    background: #42484d;
+    z-index: 2;
+}
+
+.weapon-shop-wall.top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 35px;
+}
+
+.weapon-shop-wall.bottom {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35px;
+}
+
+.weapon-shop-wall.left {
+    top: 0;
+    left: 0;
+    width: 35px;
+    height: 100%;
+}
+
+.weapon-shop-wall.right {
+    top: 0;
+    right: 0;
+    width: 35px;
+    height: 100%;
+}
+
+.weapon-display {
+    position: absolute;
+    width: 190px;
+    height: 90px;
+    background: #49382b;
+    border: 5px solid #261e19;
+    border-radius: 5px;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.25);
+    color: #e8d3a9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    z-index: 3;
+}
+
+.weapon-display.display-one {
+    top: 125px;
+    left: 90px;
+}
+
+.weapon-display.display-two {
+    top: 125px;
+    left: 405px;
+}
+
+.weapon-display.display-three {
+    top: 125px;
+    right: 90px;
+}
+
+.weapon-counter {
+    position: absolute;
+    top: 285px;
+    left: 365px;
+    width: 270px;
+    height: 65px;
+    background: #49382b;
+    border: 5px solid #261e19;
+    color: #f0d8a5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    letter-spacing: 3px;
+    z-index: 3;
+}
+
+.weapon-shop-npc.owner {
+    position: absolute;
+    top: 385px;
+    left: 465px;
+    z-index: 5;
+}
+
+.weapon-shop-exit {
+    position: absolute;
+    bottom: 35px;
+    left: 440px;
+    width: 120px;
+    height: 35px;
+    background: #30251e;
+    color: white;
+    text-align: center;
+    padding-top: 5px;
+    z-index: 3;
+}
+
+.weapon-shop-exit small {
+    display: block;
+    font-size: 10px;
+    color: #c8b99e;
+}
+
+/* 무기상 메뉴 */
+
+.weapon-menu-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.weapon-shop-dialog {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.weapon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.weapon-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+}
+
+.weapon-list-info {
+    min-width: 0;
+}
+
+.weapon-list-info strong {
+    display: block;
+    color: #f0d8a5;
+    margin-bottom: 5px;
+}
+
+.weapon-list-info p {
+    margin: 0 0 7px;
+    font-size: 12px;
+    color: #c5cbd0;
+}
+
+.weapon-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    font-size: 11px;
+    color: #e6c46c;
+}
+
+.weapon-list-item button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.weapon-owned-label {
+    color: #8fd7a1;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.weapon-empty {
+    padding: 25px;
+    text-align: center;
+    color: #c5cbd0;
+}
+
+@media (max-width: 600px) {
+    .weapon-list-item {
+        align-items: flex-start;
+    }
+
+    .weapon-list-info p {
+        max-width: 190px;
+    }
+}
+
+.weapon-shop-npc.owner {
+    position: absolute;
+    top: 385px;
+    left: 465px;
+    width: 200px;
+    height: 200px;
+    z-index: 5;
+}
+
+.weapon-shop-npc.owner img {
+    display: block;
+    width: 100px !important;
+    height: 100px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+}

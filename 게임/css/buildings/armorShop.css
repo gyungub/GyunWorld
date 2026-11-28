@@ -1,0 +1,240 @@
+
+/* =========================================
+   GYUNWORLD - ARMOR SHOP STYLE
+   Arden Capital / PRE-ALPHA 0.3
+========================================= */
+
+.armor-shop-interior {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #343b43;
+}
+
+.armor-shop-floor {
+    position: absolute;
+    inset: 0;
+    background-color: #555b60;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 70px 70px;
+}
+
+.armor-shop-wall {
+    position: absolute;
+    background: #242b32;
+    border: 3px solid #737b80;
+    z-index: 2;
+}
+
+.armor-shop-wall.top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+}
+
+.armor-shop-wall.bottom {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35px;
+}
+
+.armor-shop-wall.left {
+    top: 0;
+    left: 0;
+    width: 35px;
+    height: 100%;
+}
+
+.armor-shop-wall.right {
+    top: 0;
+    right: 0;
+    width: 35px;
+    height: 100%;
+}
+
+.armor-display {
+    position: absolute;
+    width: 145px;
+    height: 190px;
+    background: #424a52;
+    border: 4px solid #9a855f;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e9dfc9;
+    font-weight: bold;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.35);
+}
+
+.armor-display span {
+    background: rgba(0,0,0,0.45);
+    padding: 8px 14px;
+    border-radius: 5px;
+}
+
+.display-one {
+    left: 130px;
+    top: 120px;
+}
+
+.display-two {
+    left: 420px;
+    top: 120px;
+}
+
+.display-three {
+    right: 130px;
+    top: 120px;
+}
+
+.armor-counter {
+    position: absolute;
+    left: 340px;
+    bottom: 145px;
+    width: 320px;
+    height: 75px;
+    background: #493a2c;
+    border: 4px solid #b99b6a;
+    color: #f3dfb6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    z-index: 3;
+}
+
+.armor-shop-npc {
+    position: absolute;
+    left: 465px;
+    top: 385px;
+    width: 200px;
+    height: 200px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.armor-shop-npc span {
+    position: absolute;
+    top: -30px;
+    white-space: nowrap;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 2px 3px black;
+}
+
+.armor-shop-exit {
+    position: absolute;
+    left: 450px;
+    bottom: 25px;
+    width: 100px;
+    height: 50px;
+    background: #252a30;
+    border: 2px solid #b99b6a;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+}
+
+.armor-shop-exit small {
+    color: #e5c98e;
+    font-size: 11px;
+}
+
+/* 방어구 목록 */
+
+.armor-shop-dialog {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.armor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.armor-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(190,170,130,0.35);
+    border-radius: 8px;
+}
+
+.armor-list-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.armor-list-info strong {
+    color: #e8d4aa;
+    font-size: 16px;
+}
+
+.armor-list-info p {
+    margin: 5px 0;
+    color: #c3c6ca;
+    font-size: 12px;
+}
+
+.armor-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #d5bd8d;
+    font-size: 12px;
+}
+
+.armor-list-item button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.armor-empty {
+    padding: 25px;
+    text-align: center;
+    color: #c3c6ca;
+}
+
+.armor-shop-npc.owner {
+    position: absolute;
+    top: 385px;
+    left: 550px;
+    width: 200px;
+    height: 200px;
+    z-index: 5;
+}
+
+.armor-shop-npc.owner img {
+    display: block;
+    width: 100px !important;
+    height: 100px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+}

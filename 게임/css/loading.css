@@ -1,0 +1,376 @@
+/* ==============================
+   GYUNWORLD LOADING SCREEN
+============================== */
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 42%,
+            rgba(35, 55, 130, 0.42),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            #111b49,
+            #050713 70%
+        );
+
+    color: white;
+}
+
+.loading-screen.active {
+    display: flex;
+    animation: loadingFadeIn 0.8s ease;
+}
+
+@keyframes loadingFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* 별빛 배경 */
+
+.loading-stars {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(2px 2px at 15% 20%, #ffffff 70%, transparent),
+        radial-gradient(2px 2px at 80% 30%, #829cff 70%, transparent),
+        radial-gradient(3px 3px at 65% 75%, #ffffff 70%, transparent),
+        radial-gradient(2px 2px at 30% 85%, #718dff 70%, transparent),
+        radial-gradient(2px 2px at 90% 85%, #ffffff 70%, transparent),
+        radial-gradient(1px 1px at 45% 15%, #ffffff 70%, transparent);
+
+    background-size: 350px 350px;
+
+    opacity: 0.7;
+
+    animation: starMove 35s linear infinite;
+}
+
+@keyframes starMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-350px);
+    }
+}
+
+
+/* 로딩 콘텐츠 */
+
+.loading-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(780px, 88%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* 로고 */
+
+.loading-logo {
+    width: 100%;
+    max-width: 720px;
+
+    margin-bottom: 18px;
+
+    animation: logoAppear 1.2s ease;
+}
+
+.loading-logo img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 18px rgba(87, 120, 255, 0.35));
+}
+
+@keyframes logoAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* 부제목 */
+
+.loading-subtitle {
+    color: #91aaff;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 7px;
+
+    margin-bottom: 35px;
+}
+
+
+/* 상태 */
+
+.loading-status {
+    color: #c9d5ff;
+
+    font-size: 13px;
+
+    margin-bottom: 13px;
+
+    letter-spacing: 1px;
+}
+
+
+/* 진행 바 */
+
+.loading-bar-container {
+    width: 100%;
+    height: 5px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.loading-bar {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #526eff,
+        #a9c6ff,
+        #ffffff
+    );
+
+    box-shadow: 0 0 15px #648aff;
+
+    border-radius: 20px;
+
+    transition: width 0.15s linear;
+}
+
+
+/* 진행률 */
+
+.loading-progress {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 12px;
+
+    color: #8b9bc9;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+/* TIP */
+
+.loading-tip {
+    width: 100%;
+
+    margin-top: 55px;
+
+    padding: 22px 25px;
+
+    box-sizing: border-box;
+
+    text-align: left;
+
+    background: rgba(15, 24, 58, 0.72);
+
+    border: 1px solid rgba(124, 151, 255, 0.2);
+
+    border-radius: 12px;
+
+    backdrop-filter: blur(12px);
+}
+
+.tip-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    color: #9db5ff;
+
+    font-size: 12px;
+    font-weight: 900;
+
+    letter-spacing: 3px;
+}
+
+.tip-heading div {
+    flex: 1;
+    height: 1px;
+
+    background: rgba(145, 170, 255, 0.3);
+}
+
+.loading-tip p {
+    color: #e1e7ff;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* 하단 */
+
+.loading-footer {
+    position: absolute;
+    bottom: 25px;
+
+    color: rgba(160, 177, 230, 0.5);
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* ==============================
+   GAME SCREEN
+============================== */
+
+.game-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 10000;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #18274d,
+            #050713 75%
+        );
+
+    color: white;
+}
+
+.game-screen.active {
+    display: flex;
+}
+
+.game-placeholder {
+    width: min(600px, 85%);
+    text-align: center;
+}
+
+.game-placeholder-logo {
+    color: #9bb2ff;
+
+    font-size: 13px;
+    font-weight: 900;
+
+    letter-spacing: 7px;
+
+    margin-bottom: 30px;
+}
+
+.game-placeholder h1 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.game-placeholder p {
+    color: #9ba9d0;
+    font-size: 14px;
+}
+
+.game-placeholder button {
+    margin-top: 35px;
+
+    padding: 14px 28px;
+
+    color: white;
+
+    background: #344b9b;
+
+    border: 1px solid #718eff;
+    border-radius: 7px;
+
+    cursor: pointer;
+}
+
+.game-placeholder button:hover {
+    background: #4965c4;
+}
+
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+
+    .loading-logo {
+        max-width: 100%;
+    }
+
+    .loading-subtitle {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .loading-tip {
+        margin-top: 35px;
+        padding: 17px;
+    }
+
+    .loading-tip p {
+        font-size: 12px;
+    }
+
+    .game-placeholder h1 {
+        font-size: 23px;
+    }
+}

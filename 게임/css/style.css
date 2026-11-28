@@ -1,0 +1,470 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #172a43, #070a12 75%);
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.topbar {
+    height: 70px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff18;
+}
+
+.brand {
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 15px;
+}
+
+.version {
+    color: #7893b1;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.main-container {
+    min-height: calc(100vh - 110px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 35px 20px;
+}
+
+.profile {
+    position: absolute;
+    top: 35px;
+    left: 6%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    background: #101c2cdd;
+    border: 1px solid #6685a644;
+}
+
+.profile-avatar {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #83bfff;
+    color: #9bd5ff;
+    font-size: 25px;
+}
+
+.profile-info small {
+    color: #8da6c2;
+    font-size: 9px;
+}
+
+.profile-info h3 {
+    margin: 4px 0;
+}
+
+.profile-info p {
+    color: #718aa8;
+    font-size: 8px;
+}
+
+.profile button {
+    background: transparent;
+    border: 1px solid #49627d;
+    color: #b9d8f5;
+    padding: 8px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* ==============================
+   TITLE SCREEN
+============================== */
+
+.title-screen {
+    text-align: center;
+    position: relative;
+}
+
+.logo {
+    position: relative;
+    isolation: isolate;
+    margin-bottom: 25px;
+    padding-top: 10px;
+}
+
+/* 거대한 빛의 후광 */
+
+.logo::before {
+    content: "";
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    left: 50%;
+    top: 42%;
+
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(65, 155, 255, 0.22),
+            rgba(87, 75, 200, 0.13) 35%,
+            transparent 70%
+        );
+
+    filter: blur(18px);
+    z-index: -3;
+
+    animation: logoGlow 5s ease-in-out infinite;
+}
+
+/* 외곽 마법진 */
+
+.logo::after {
+    content: "";
+    position: absolute;
+
+    width: 390px;
+    height: 390px;
+
+    left: 50%;
+    top: 42%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+    border: 1px solid rgba(115, 190, 255, 0.3);
+
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            transparent 0deg 9deg,
+            rgba(125, 190, 255, 0.35) 9.2deg 9.5deg,
+            transparent 9.7deg 18deg
+        );
+
+    mask-image:
+        radial-gradient(
+            circle,
+            transparent 0 43%,
+            black 44% 45%,
+            transparent 46% 53%,
+            black 54% 55%,
+            transparent 56% 63%,
+            black 64% 65%,
+            transparent 66%
+        );
+
+    z-index: -2;
+
+    animation: magicCircleRotate 45s linear infinite;
+}
+
+/* 두 번째 마법진 */
+
+.logo-symbol::before {
+    content: "";
+    position: absolute;
+
+    width: 290px;
+    height: 290px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    border: 1px dashed rgba(143, 195, 255, 0.35);
+
+    box-shadow:
+        0 0 25px rgba(75, 155, 255, 0.1),
+        inset 0 0 25px rgba(75, 155, 255, 0.08);
+
+    animation: magicCircleReverse 35s linear infinite;
+    pointer-events: none;
+}
+
+/* 로고 심볼 */
+
+.logo-symbol {
+    width: 90px;
+    height: 90px;
+
+    margin: 0 auto 15px;
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+    z-index: 2;
+
+    border: 1px solid #80c8ff;
+    color: #d1efff;
+
+    font-size: 55px;
+
+    background:
+        radial-gradient(circle, #31577d, #19314d 70%);
+
+    box-shadow:
+        0 0 20px rgba(90, 180, 255, 0.5),
+        0 0 55px rgba(70, 145, 255, 0.4),
+        0 0 100px rgba(100, 80, 220, 0.2),
+        inset 0 0 30px rgba(120, 200, 255, 0.25);
+
+    animation: symbolFloat 4s ease-in-out infinite;
+}
+
+/* 로고 글자 */
+
+.logo h1 {
+    position: relative;
+    z-index: 3;
+
+    font-size: 55px;
+    letter-spacing: 8px;
+
+    color: #f0f7ff;
+
+    text-shadow:
+        0 0 10px rgba(150, 210, 255, 0.4),
+        0 0 25px rgba(80, 155, 255, 0.35),
+        0 0 55px rgba(80, 130, 255, 0.2),
+        0 5px 25px #000;
+}
+
+.logo p {
+    position: relative;
+    z-index: 3;
+
+    color: #8bb8df;
+    letter-spacing: 7px;
+    font-size: 10px;
+    margin-top: 10px;
+
+    text-shadow: 0 0 15px #65baff;
+}
+
+/* ==============================
+   PARTICLES
+============================== */
+
+.title-screen::before,
+.title-screen::after {
+    content: "✦";
+    position: absolute;
+
+    color: #a9dcff;
+    font-size: 17px;
+
+    text-shadow:
+        0 0 10px #75caff,
+        0 0 25px #4b9cff;
+
+    pointer-events: none;
+
+    animation: particleFloat 5s ease-in-out infinite;
+}
+
+.title-screen::before {
+    top: 15%;
+    left: -65px;
+}
+
+.title-screen::after {
+    top: 38%;
+    right: -65px;
+
+    animation-delay: 2s;
+}
+
+/* ==============================
+   SUBTITLE
+============================== */
+
+.subtitle {
+    color: #93a7bf;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+/* ==============================
+   MENU
+============================== */
+
+.menu {
+    width: 330px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: auto;
+}
+
+.menu button {
+    height: 68px;
+    background: #142238dd;
+    border: 1px solid #45617e;
+    color: white;
+    text-align: left;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu button:hover {
+    background: #254466;
+    border-color: #83caff;
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 20px rgba(80, 160, 255, 0.15);
+}
+
+.menu strong,
+.menu span {
+    display: block;
+}
+
+.menu strong {
+    font-size: 14px;
+}
+
+.menu span {
+    font-size: 9px;
+    color: #8daecc;
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    text-align: center;
+    color: #65758c;
+    font-size: 10px;
+    padding: 15px;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes magicCircleRotate {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes magicCircleReverse {
+    from {
+        rotate: 360deg;
+    }
+
+    to {
+        rotate: 0deg;
+    }
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        opacity: 0.65;
+        scale: 0.95;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1.08;
+    }
+}
+
+@keyframes symbolFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        translate: 0 0;
+        opacity: 0.5;
+    }
+
+    50% {
+        translate: 0 -18px;
+        opacity: 1;
+    }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 650px) {
+
+    .profile {
+        position: static;
+        margin-bottom: 35px;
+        flex-wrap: wrap;
+    }
+
+    .logo h1 {
+        font-size: 39px;
+    }
+
+    .logo::before {
+        width: 330px;
+        height: 330px;
+    }
+
+    .logo::after {
+        width: 290px;
+        height: 290px;
+    }
+
+    .logo-symbol::before {
+        width: 230px;
+        height: 230px;
+    }
+
+    .title-screen::before {
+        left: -15px;
+    }
+
+    .title-screen::after {
+        right: -15px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+    }
+}

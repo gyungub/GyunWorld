@@ -1,0 +1,196 @@
+
+/* =========================================
+   GYUNWORLD - INVENTORY UI
+   Arden Capital / PRE-ALPHA 0.1
+========================================= */
+
+.inventory-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 8, 14, 0.82);
+    backdrop-filter: blur(7px);
+}
+
+.inventory-window {
+    width: min(720px, 100%);
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #e9f0f5;
+    background: linear-gradient(145deg, #192b38, #101a24);
+    border: 1px solid #647d8d;
+    border-radius: 12px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.65);
+}
+
+.inventory-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 26px;
+    background: linear-gradient(100deg, #263e4e, #182936);
+    border-bottom: 1px solid #526979;
+}
+
+.inventory-header small {
+    color: #9bb6c7;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+.inventory-header h2 {
+    margin: 5px 0 0;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.inventory-header button {
+    width: 38px;
+    height: 38px;
+    color: #dce8ef;
+    background: #304858;
+    border: 1px solid #607989;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.inventory-status {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 26px;
+    color: #c4d4de;
+    background: rgba(0, 0, 0, 0.18);
+    border-bottom: 1px solid #344b5a;
+    font-size: 13px;
+}
+
+.inventory-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 16px 22px 0;
+}
+
+.inventory-tabs button {
+    flex: 1;
+    padding: 12px;
+    color: #b8c9d4;
+    background: #1c303e;
+    border: 1px solid #425b6b;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.inventory-tabs button:hover {
+    background: #2c4658;
+}
+
+.inventory-tabs button.selected {
+    color: #ffffff;
+    background: #38586c;
+    border-color: #8caaba;
+    border-bottom-color: #38586c;
+}
+
+.inventory-content {
+    min-height: 280px;
+    max-height: 430px;
+    overflow-y: auto;
+    padding: 18px 22px;
+    background: rgba(5, 12, 18, 0.25);
+}
+
+.inventory-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px;
+    margin-bottom: 10px;
+    background: linear-gradient(110deg, #263d4c, #1c2e3a);
+    border: 1px solid #405969;
+    border-radius: 7px;
+}
+
+.inventory-item strong {
+    display: block;
+    color: #f0f5f8;
+    font-size: 15px;
+}
+
+.inventory-item p {
+    margin: 7px 0 0;
+    color: #a9bdc9;
+    font-size: 12px;
+}
+
+.inventory-item button {
+    min-width: 75px;
+    padding: 9px 13px;
+    color: #eaf4fa;
+    background: #3b6379;
+    border: 1px solid #7196a9;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.inventory-item button:hover:not(:disabled) {
+    background: #527f97;
+}
+
+.inventory-item button:disabled {
+    color: #9eabb2;
+    background: #35434b;
+    border-color: #53616a;
+    cursor: default;
+}
+
+.inventory-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    color: #8fa4b1;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.inventory-footer {
+    padding: 13px 22px;
+    color: #8299a7;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid #344b5a;
+    text-align: center;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .inventory-overlay {
+        padding: 10px;
+    }
+
+    .inventory-window {
+        max-height: 90vh;
+    }
+
+    .inventory-header {
+        padding: 17px;
+    }
+
+    .inventory-content {
+        padding: 12px;
+    }
+
+    .inventory-item {
+        padding: 12px;
+    }
+}
