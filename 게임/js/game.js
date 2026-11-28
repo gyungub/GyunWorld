@@ -388,8 +388,29 @@ const GyunGame = {
             }
             syncFullscreenLabel();
         });
-        document.addEventListener("fullscreenchange", syncFullscreenLabel);
+        const refreshGameViewport = () => {
+            const viewport = document.getElementById("worldViewport");
+            if (viewport) {
+                viewport.style.width = "100%";
+                viewport.style.height = "calc(100% - 62px)";
+            }
+            requestAnimationFrame(() => {
+                if (typeof GyunAbyss !== "undefined" && GyunAbyss.active) {
+                    GyunAbyss.camera();
+                } else if (typeof GyunGame.updateCamera === "function") {
+                    GyunGame.updateCamera();
+                }
+                if (typeof GyunGame.renderPlayer === "function") GyunGame.renderPlayer();
+                if (typeof GyunGame.updateMinimap === "function") GyunGame.updateMinimap();
+            });
+        };
+        document.addEventListener("fullscreenchange", () => {
+            syncFullscreenLabel();
+            refreshGameViewport();
+        });
+        window.addEventListener("resize", refreshGameViewport, { passive: true });
         syncFullscreenLabel();
+        refreshGameViewport();
 
         const hudToggle = document.getElementById("hudToggle");
 
