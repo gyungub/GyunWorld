@@ -1,13 +1,13 @@
 /* GYUNWORLD · SOUTHERN ABYSS EXPLORATION REGION */
 window.GyunAbyss = {
-  active:false,mode:"hub",branch:null,width:1900,height:1500,previous:{x:1200,y:1650},toastTimer:null,
+  active:false,mode:"hub",branch:null,width:2400,height:1800,previous:{x:1200,y:1650},toastTimer:null,
   enter(){
     if(this.active)return;
     const map=document.getElementById("worldMap"),player=document.getElementById("player");
     if(!map||!player){GyunGame.showToast("심연 지역을 불러오지 못했습니다.");return;}
     this.previous={x:GyunGame.player.x,y:GyunGame.player.y};player.remove();this.active=true;this.mode="hub";this.branch=null;
     GyunGame.dialogOpen=false;GyunGame.keys={};GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;
-    GyunGame.player.x=950;GyunGame.player.y=1330;GyunGame.player.direction="up";GyunGame.player.moving=false;
+    GyunGame.player.x=1200;GyunGame.player.y=1650;GyunGame.player.direction="up";GyunGame.player.moving=false;
     this.renderHub();document.getElementById("abyssPlayerLayer")?.appendChild(player);
     const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · ASHEN REFUGE";
     this.camera();GyunGame.renderPlayer();GyunGame.updateMinimap();this.showToast("남부 심연에 도착했습니다. 북쪽길은 수도로 돌아가는 길입니다.");
@@ -72,7 +72,7 @@ window.GyunAbyss = {
     GyunGame.camera.y=Math.max(0,Math.min(this.height-viewport.clientHeight,GyunGame.player.y-viewport.clientHeight/2));
     map.style.left=-GyunGame.camera.x+"px";map.style.top=-GyunGame.camera.y+"px";map.style.transform="none";
   },
-  returnHub(){this.mode="hub";this.branch=null;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=950;GyunGame.player.y=1300;this.renderHub();document.getElementById("abyssPlayerLayer")?.appendChild(document.getElementById("player"));const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · ASHEN REFUGE";this.camera();GyunGame.renderPlayer();},
+  returnHub(){this.mode="hub";this.branch=null;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=1200;GyunGame.player.y=1600;this.renderHub();document.getElementById("abyssPlayerLayer")?.appendChild(document.getElementById("player"));const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · ASHEN REFUGE";this.camera();GyunGame.renderPlayer();},
   leave(){
     if(!this.active)return;const map=document.getElementById("worldMap"),player=document.getElementById("player");if(player)player.remove();this.active=false;this.branch=null;this.mode="hub";GyunGame.mapWidth=2400;GyunGame.mapHeight=1800;
     map.innerHTML='<div class="ground-decoration one"></div><div class="ground-decoration two"></div><div class="world-road horizontal"></div><div class="world-road vertical"></div><div class="world-road cross"></div><div class="town-square"><div class="square-inner"></div><div class="town-fountain"></div></div><div id="treeLayer"></div><div id="buildingLayer"></div><div id="npcLayer"></div><div id="playerLayer"></div>';
