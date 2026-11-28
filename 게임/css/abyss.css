@@ -29,3 +29,6 @@
 
 .abyss-south-gate{position:absolute;left:1100px;top:1610px;z-index:25;width:230px;padding:15px 12px;text-align:center;border:3px solid #b99bd0;border-radius:8px;background:linear-gradient(145deg,#40304e,#17131f);color:#fff0ff;box-shadow:0 0 26px #b18ac055,0 7px 0 #0b0910;pointer-events:none}
 .abyss-south-gate strong{display:block;font-size:18px;letter-spacing:2px}.abyss-south-gate small{display:block;margin-top:6px;color:#d4bce6;font-size:11px}
+
+.abyss-world-exit{position:absolute;right:18px;top:132px;z-index:70;padding:9px 13px;background:#241d31;border:1px solid #b99bd0;border-radius:6px;color:#f4eaff;font-weight:800;cursor:pointer}
+@media(max-width:700px){.abyss-world-exit{top:122px;right:10px;padding:8px 10px;font-size:11px}}
