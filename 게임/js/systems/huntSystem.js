@@ -137,6 +137,13 @@ window.GyunHunt = {
         GyunGame.dialogOpen = false;
         GyunGame.keys = {};
         if (typeof GyunGame.updateHUD === "function") GyunGame.updateHUD();
+        this.updateWorldHud();
+    },
+
+    updateWorldHud() {
+        if (!this.profile) return;
+        const levelLabel = document.querySelector(".hud-level");
+        if (levelLabel) levelLabel.textContent = "HUNTER Lv." + this.profile.level + " · " + this.profile.selectedTitle;
     },
 
     ensureOverlay() {
@@ -714,6 +721,7 @@ window.GyunHunt = {
         GyunGame.player.hp = Math.min(GyunGame.player.maxHp || this.player.maxHp, Math.ceil(this.player.hp));
         this.unlockZones();
         this.saveProfile();
+        this.updateWorldHud();
         this.showResult(true, result);
     },
 
@@ -732,6 +740,7 @@ window.GyunHunt = {
         this.profile.streak = 0;
         GyunGame.player.hp = 1;
         this.saveProfile();
+        this.updateWorldHud();
         this.showResult(false, null, reason);
     },
 
