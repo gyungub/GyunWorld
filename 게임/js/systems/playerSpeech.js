@@ -288,7 +288,7 @@
       onerror:portrait.onerror
     };
     portrait.onerror = () => { portrait.style.display = "none"; };
-    portrait.src = "../../캐릭터/완성본/주인공.png";
+    portrait.src = "../../캐릭터/완성본/주인공_투명배경.png";
     portrait.alt = "주인공";
     portrait.classList.add("gyun-protagonist-active");
     portrait.style.display = "block";
