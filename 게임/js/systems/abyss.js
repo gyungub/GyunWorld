@@ -72,7 +72,7 @@ window.GyunAbyss = {
     if(!this.active)return;
     if(this.mode==="hideout"){GyunAbyssHideout.update();return;}
     const p=GyunGame.player;let dx=0,dy=0;
-    if(GyunGame.keys.w||GyunGame.keys.arrowup)dy--;if(GyunGame.keys.s||GyunGame.keys.arrowdown)dy++;if(GyunGame.keys.a||GyunGame.keys.arrowleft)dx--;if(GyunGame.keys.d||GyunGame.keys.arrowright)dx++;
+    if(!GyunGame.dialogOpen){if(GyunGame.keys.w||GyunGame.keys.arrowup)dy--;if(GyunGame.keys.s||GyunGame.keys.arrowdown)dy++;if(GyunGame.keys.a||GyunGame.keys.arrowleft)dx--;if(GyunGame.keys.d||GyunGame.keys.arrowright)dx++;}
     p.moving=!!(dx||dy);if(p.moving){const n=Math.hypot(dx,dy);dx/=n;dy/=n;p.direction=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");const speed=GyunGame.keys.shift?p.runSpeed:p.speed,dt=Math.min(GyunGame.deltaTime||16.67,50)/16.67;const nx=p.x+dx*speed*dt,ny=p.y+dy*speed*dt;if(!this.blocked(nx,p.y))p.x=nx;if(!this.blocked(p.x,ny))p.y=ny;}
     p.x=Math.max(35,Math.min(this.width-35,p.x));p.y=Math.max(35,Math.min(this.height-35,p.y));
     if(this.mode==="hub"&&p.y<150&&p.x>790&&p.x<1110){p.y=150;}
@@ -108,8 +108,8 @@ window.GyunAbyss = {
 };
 if(typeof GyunGame!=="undefined"){
   const baseUpdate=GyunGame.update.bind(GyunGame),baseInteract=GyunGame.interact.bind(GyunGame),basePrompt=GyunGame.updateInteraction.bind(GyunGame);
-  GyunGame.update=function(){if(GyunAbyss.active){if(!this.dialogOpen)GyunAbyss.update();return;}baseUpdate();};
-  GyunGame.interact=function(){if(GyunAbyss.active){if(!this.dialogOpen)GyunAbyss.interact();return;}if(this.player.y>=1600&&this.player.x>=850&&this.player.x<=1550){GyunAbyss.enter();return;}baseInteract();};
+  GyunGame.update=function(){if(GyunAbyss.active){GyunAbyss.update();return;}baseUpdate();};
+  GyunGame.interact=function(){if(this.dialogOpen)return;if(GyunAbyss.active){GyunAbyss.interact();return;}if(this.player.y>=1600&&this.player.x>=850&&this.player.x<=1550){GyunAbyss.enter();return;}baseInteract();};
   GyunGame.updateInteraction=function(){if(GyunAbyss.active)return;basePrompt();const p=this.player;let gate=document.querySelector(".abyss-south-gate");if(p.y>=1600&&p.x>=850&&p.x<=1550){if(!gate){gate=document.createElement("div");gate.className="abyss-south-gate";gate.innerHTML="<strong>남부 심연</strong><small>E 키를 눌러 진입</small>";document.getElementById("worldMap")?.appendChild(gate);}const ui=document.getElementById("interaction");if(ui)ui.innerHTML="<strong>E</strong> 키를 눌러 남부 심연으로 진입";}else gate?.remove();};
   const oldClose=GyunGame.closeDialog.bind(GyunGame);GyunGame.closeDialog=function(){if(GyunAbyss.active){const layer=document.getElementById("dialogLayer");if(layer)layer.innerHTML="";this.dialogOpen=false;this.keys={};return;}oldClose();};
 }
