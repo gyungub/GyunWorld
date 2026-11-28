@@ -798,21 +798,6 @@
                 animation: gyunPortraitEnter .45s ease-out;
             }
 
-            #gyunDialogue .dialogue-player-portrait {
-                position: absolute;
-                left: 2%;
-                bottom: 145px;
-                width: min(440px, 35vw);
-                height: min(690px, 78vh);
-                object-fit: contain;
-                object-position: bottom center;
-                display: block;
-                z-index: 1;
-                pointer-events: none;
-                background: transparent;
-                animation: gyunPortraitEnter .45s ease-out;
-            }
-
             #gyunDialogue .dialogue-panel {
                 position: relative;
                 z-index: 3;
@@ -997,12 +982,6 @@
 
         overlay.innerHTML = `
             <div class="dialogue-stage">
-
-                <img
-                    class="dialogue-player-portrait"
-                    src="../../캐릭터/완성본/주인공.png"
-                    alt="주인공"
-                >
 
                 <img
                     class="dialogue-portrait"
