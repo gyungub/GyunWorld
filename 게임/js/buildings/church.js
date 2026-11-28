@@ -239,13 +239,25 @@ const GyunChurch = {
             Number(saved.exp) || 0
         );
 
-        const rank = Math.max(
+        const savedRank = Math.max(
             0,
             Math.min(
                 this.ranks.length - 1,
                 Number(saved.rank) || 0
             )
         );
+
+        // 저장된 EXP가 계급보다 앞서 있다면 로드 시 승급 상태를 복구
+        const rankFromExp = this.ranks.reduce(
+            (currentRank, rankInfo, index) =>
+                exp >= rankInfo.requiredExp
+                    ? index
+                    : currentRank,
+            0
+        );
+
+        // 관리자가 부여한 계급 등 기존의 더 높은 계급은 강제로 낮추지 않음
+        const rank = Math.max(savedRank, rankFromExp);
 
         return {
             joined: Boolean(saved.joined),
