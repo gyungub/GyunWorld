@@ -316,11 +316,144 @@
         let saved = {};
 
         try {
-            saved = JSON.parse(
+            const parsed = JSON.parse(
                 localStorage.getItem("gyun_church_data") || "{}"
             );
+
+            if (
+                parsed &&
+                typeof parsed === "object" &&
+                !Array.isArray(parsed)
+            ) {
+                saved = parsed;
+            }
         } catch (error) {
             console.error("균교 시스템 데이터 로드 실패:", error);
+        }
+
+        const rawQuests =
+            saved.quests &&
+            typeof saved.quests === "object" &&
+            !Array.isArray(saved.quests)
+                ? saved.quests
+                : {};
+
+        const today = new Date();
+        const localToday = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+
+        const hasModernQuestData = [
+            "active",
+            "completed",
+            "claimed",
+            "cycles",
+            "dailyDate"
+        ].some(key =>
+            Object.prototype.hasOwnProperty.call(rawQuests, key)
+        );
+
+        const questData = {
+            active:
+                rawQuests.active &&
+                typeof rawQuests.active === "object" &&
+                !Array.isArray(rawQuests.active)
+                    ? { ...rawQuests.active }
+                    : {},
+
+            completed:
+                Array.isArray(rawQuests.completed)
+                    ? [...new Set(rawQuests.completed.filter(
+                        value => typeof value === "string"
+                    ))]
+                    : [],
+
+            claimed:
+                Array.isArray(rawQuests.claimed)
+                    ? [...new Set(rawQuests.claimed.filter(
+                        value => typeof value === "string"
+                    ))]
+                    : [],
+
+            cycles:
+                rawQuests.cycles &&
+                typeof rawQuests.cycles === "object" &&
+                !Array.isArray(rawQuests.cycles)
+                    ? { ...rawQuests.cycles }
+                    : {},
+
+            dailyDate:
+                typeof rawQuests.dailyDate === "string" &&
+                rawQuests.dailyDate
+                    ? rawQuests.dailyDate
+                    : localToday
+        };
+
+        // 구버전 GyunQuest 저장 형식의 진행도를 신형 퀘스트 구조로 이전
+        if (!hasModernQuestData) {
+            for (const [questId, oldState] of Object.entries(rawQuests)) {
+                if (
+                    !oldState ||
+                    typeof oldState !== "object" ||
+                    Array.isArray(oldState)
+                ) {
+                    continue;
+                }
+
+                const definition = QUESTS.find(
+                    quest => quest.id === questId
+                );
+
+                if (!definition) continue;
+
+                const target = Math.max(
+                    1,
+                    Number(definition.objective?.count) || 1
+                );
+
+                const progress = Math.max(
+                    0,
+                    Math.min(
+                        target,
+                        Number(oldState.progress) || 0
+                    )
+                );
+
+                if (oldState.claimed) {
+                    if (definition.type === "daily") {
+                        questData.claimed.push(
+                            `${questId}:${questData.dailyDate}`
+                        );
+                    } else if (definition.type === "repeat") {
+                        questData.claimed.push(`${questId}:0`);
+                        questData.cycles[questId] = Math.max(
+                            1,
+                            Number(questData.cycles[questId]) || 0
+                        );
+                    } else {
+                        questData.completed.push(questId);
+                    }
+
+                    continue;
+                }
+
+                if (oldState.accepted || oldState.completed) {
+                    questData.active[questId] = {
+                        progress: oldState.completed ? target : progress,
+                        acceptedAt: Number(oldState.acceptedAt) || Date.now()
+                    };
+                }
+            }
+
+            questData.completed = [
+                ...new Set(questData.completed)
+            ];
+
+            questData.claimed = [
+                ...new Set(questData.claimed)
+            ];
         }
 
         return {
@@ -330,49 +463,40 @@
 
             npcRelations:
                 saved.npcRelations &&
-                typeof saved.npcRelations === "object"
+                typeof saved.npcRelations === "object" &&
+                !Array.isArray(saved.npcRelations)
                     ? saved.npcRelations
                     : {},
 
             dialogueHistory:
                 Array.isArray(saved.dialogueHistory)
-                    ? saved.dialogueHistory
+                    ? saved.dialogueHistory.filter(entry =>
+                        entry &&
+                        typeof entry === "object" &&
+                        typeof entry.npcId === "string"
+                    ).slice(-300)
                     : [],
 
             visitedNPCs:
                 Array.isArray(saved.visitedNPCs)
-                    ? saved.visitedNPCs
+                    ? [...new Set(saved.visitedNPCs.filter(
+                        value => typeof value === "string"
+                    ))]
                     : [],
 
             unlockedDialogues:
                 Array.isArray(saved.unlockedDialogues)
-                    ? saved.unlockedDialogues
+                    ? [...new Set(saved.unlockedDialogues.filter(
+                        value => typeof value === "string"
+                    ))]
                     : [],
 
             quests: {
-                active:
-                    saved.quests?.active &&
-                    typeof saved.quests.active === "object"
-                        ? saved.quests.active
-                        : {},
-
-                completed:
-                    Array.isArray(saved.quests?.completed)
-                        ? saved.quests.completed
-                        : [],
-
-                claimed:
-                    Array.isArray(saved.quests?.claimed)
-                        ? saved.quests.claimed
-                        : [],
-
-                cycles:
-                    saved.quests?.cycles &&
-                    typeof saved.quests.cycles === "object"
-                        ? saved.quests.cycles
-                        : {},
-
-                dailyDate: saved.quests?.dailyDate || ""
+                ...questData,
+                active: questData.active,
+                completed: questData.completed,
+                claimed: questData.claimed,
+                cycles: questData.cycles
             }
         };
     };
@@ -846,16 +970,23 @@
 
         overlay.style.display = "flex";
         this.dialogueOpen = true;
+
+        if (window.GyunGame) {
+            GyunGame.dialogOpen = true;
+            GyunGame.keys = {};
+        }
     };
 
     C.closeDialogue = function () {
-        if (!this.dialogueOverlay) return;
+        if (this.dialogueOverlay) {
+            this.dialogueOverlay.style.display = "none";
+        }
 
-        this.dialogueOverlay.style.display = "none";
         this.dialogueOpen = false;
         this.dialogueNPC = null;
 
         if (window.GyunGame) {
+            GyunGame.dialogOpen = false;
             GyunGame.keys = {};
         }
     };
@@ -898,8 +1029,16 @@
         return names[type] || "일반";
     };
 
+    C.getLocalDateKey = function (date = new Date()) {
+        return [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+    };
+
     C.refreshDailyQuests = function () {
-        const today = new Date().toLocaleDateString("en-CA");
+        const today = this.getLocalDateKey();
 
         if (this.data.quests.dailyDate === today) return;
 
@@ -1009,6 +1148,12 @@
     C.trackQuest = function (eventType, target, amount = 1) {
         if (!this.data.joined) return;
 
+        const safeAmount = Number(amount);
+
+        if (!Number.isFinite(safeAmount) || safeAmount <= 0) {
+            return;
+        }
+
         this.refreshDailyQuests();
 
         let changed = false;
@@ -1033,7 +1178,7 @@
 
             progress.progress = Math.min(
                 objective.count,
-                progress.progress + amount
+                progress.progress + safeAmount
             );
 
             changed = true;
@@ -1061,6 +1206,8 @@
 
     C.completeQuest = function (questId) {
         if (!this.data.joined) return false;
+
+        this.refreshDailyQuests();
 
         const quest = QUESTS.find(item => item.id === questId);
 
