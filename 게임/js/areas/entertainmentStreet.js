@@ -6,11 +6,11 @@ const GyunEntertainmentStreet = {
     previousPosition: { x: 1200, y: 900 },
     previousMapSize: { width: 2400, height: 1800 },
     spots: [
-        { id: "ring", name: "고리 던지기", x: 370, y: 350, radius: 145 },
-        { id: "quiz", name: "거리 퀴즈", x: 690, y: 300, radius: 145 },
-        { id: "snack", name: "간식 노점", x: 1080, y: 360, radius: 145 },
+        { id: "ring", name: "고리 던지기", x: 370, y: 350, radius: 185 },
+        { id: "quiz", name: "거리 퀴즈", x: 690, y: 300, radius: 185 },
+        { id: "snack", name: "간식 노점", x: 1080, y: 360, radius: 185 },
         { id: "stage", name: "리듬 무대", x: 1320, y: 300, radius: 155 },
-        { id: "photo", name: "기념 사진관", x: 480, y: 650, radius: 145 },
+        { id: "photo", name: "기념 사진관", x: 480, y: 650, radius: 185 },
         { id: "guide", name: "거리 안내원", x: 900, y: 610, radius: 145 },
         { id: "musician", name: "거리 공연자", x: 1190, y: 650, radius: 145 },
         { id: "exit", name: "아르덴 수도로 돌아가기", x: 800, y: 875, radius: 115 }
@@ -342,6 +342,21 @@ const GyunEntertainmentStreet = {
 };
 
 if (typeof GyunGame !== "undefined") {
+    const originalCreateMap = GyunGame.createMap.bind(GyunGame);
+    GyunGame.createMap = function () {
+        originalCreateMap();
+        const layer = document.getElementById("buildingLayer");
+        if (layer && !document.getElementById("entertainmentGateSign")) {
+            const sign = document.createElement("div");
+            sign.id = "entertainmentGateSign";
+            sign.className = "entertainment-gate-sign";
+            sign.innerHTML = "<strong>오락의 거리</strong><small>북쪽 길 · E</small>";
+            sign.style.left = "1850px";
+            sign.style.top = "35px";
+            layer.appendChild(sign);
+        }
+    };
+
     const originalInteract = GyunGame.interact.bind(GyunGame);
     const originalUpdate = GyunGame.update.bind(GyunGame);
     const originalUpdateInteraction = GyunGame.updateInteraction.bind(GyunGame);
@@ -352,7 +367,7 @@ if (typeof GyunGame !== "undefined") {
             return;
         }
         const p = this.player;
-        if (p.y <= 105 && p.x >= 1030 && p.x <= 1370) {
+        if (p.y <= 105 && p.x >= 1820 && p.x <= 2180) {
             GyunEntertainmentStreet.enter();
             return;
         }
