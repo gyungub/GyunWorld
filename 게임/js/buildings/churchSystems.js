@@ -1040,6 +1040,22 @@
         }
 
         if (portraitSrc) {
+            portrait.onerror = () => {
+                portrait.onerror = null;
+
+                // 전용 초상화 파일이 비어 있거나 없으면 기존 교황 스프라이트로 대체
+                if (
+                    npcId === "pope" &&
+                    !portrait.src.endsWith("/characters/npc/pope.png")
+                ) {
+                    portrait.src = "../characters/npc/pope.png";
+                    return;
+                }
+
+                portrait.style.display = "none";
+                overlay.classList.remove("has-portrait");
+            };
+
             portrait.src = portraitSrc.startsWith("../")
                 ? portraitSrc
                 : "../" + portraitSrc;
