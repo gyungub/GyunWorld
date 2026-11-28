@@ -213,7 +213,8 @@
         {
             id: "history_research",
             name: "역사 조사",
-            type: "general",
+            type: "rank",
+            requiredRank: 3,
             npc: "historian",
             description: "역사 기록실에서 자료를 조사하세요.",
             objective: {
@@ -231,7 +232,7 @@
             id: "scripture_study",
             name: "성서 연구",
             type: "rank",
-            requiredRank: 2,
+            requiredRank: 3,
             npc: "scripture_keeper",
             description: "성서 보관실에서 문헌을 연구하세요.",
             objective: {
@@ -302,7 +303,7 @@
             id: "visit_library",
             name: "지식의 공간",
             type: "general",
-            npc: "librarian",
+            npc: "registrar",
             description: "대도서관에 입장해 문헌의 공간을 둘러보세요.",
             objective: {
                 type: "visit",
@@ -320,7 +321,7 @@
             name: "상층부 탐방",
             type: "rank",
             requiredRank: 5,
-            npc: "council_secretary",
+            npc: "counselor",
             description: "평의회 집무실에 입장하세요.",
             objective: {
                 type: "visit",
@@ -337,7 +338,7 @@
             id: "pope_audience",
             name: "최고 지도자의 부름",
             type: "special",
-            npc: "pope",
+            npc: "pope_attendant",
             requiredRank: 7,
             description: "교황과 대화하세요.",
             objective: {
