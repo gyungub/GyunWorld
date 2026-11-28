@@ -31,7 +31,7 @@ window.GyunAbyss = {
   },
   enterBranch(id){
     const branch=GyunAbyssData.branches.find(b=>b.id===id);if(!branch)return;
-    this.branch=branch;if(id==="rebel_hideout"){this.mode="hideout";this.width=GyunAbyssHideoutData.width;this.height=GyunAbyssHideoutData.height;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=1500;GyunGame.player.y=420;GyunAbyssHideout.render();const loc=document.querySelector(".game-location");if(loc)loc.textContent="ANTI-GYUN · UNDERGROUND HEADQUARTERS";this.camera();GyunGame.renderPlayer();this.showToast("반균파 지하 본부에 진입했습니다.");return;}this.mode="branch";this.width=2400;this.height=1800;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=950;GyunGame.player.y=1280;
+    this.branch=branch;if(id==="rebel_hideout"){this.mode="hideout";this.width=GyunAbyssHideoutData.width;this.height=GyunAbyssHideoutData.height;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=1115;GyunGame.player.y=700;GyunAbyssHideout.render();const loc=document.querySelector(".game-location");if(loc)loc.textContent="ANTI-GYUN · UNDERGROUND HEADQUARTERS";this.camera();GyunGame.renderPlayer();this.showToast("반균파 지하 본부에 진입했습니다.");return;}this.mode="branch";this.width=2400;this.height=1800;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=950;GyunGame.player.y=1280;
     const map=document.getElementById("worldMap"),player=document.getElementById("player");
     // 지형 교체 과정에서 주인공 요소가 삭제되지 않도록 먼저 분리한다.
     player?.remove();
