@@ -522,6 +522,49 @@
             ];
         }
 
+        // 저장 파일이 일부 손상되었더라도 퀘스트 진행도가 NaN이나 범위를 벗어나지 않도록 정규화
+        for (const [questId, activeQuest] of Object.entries(
+            questData.active
+        )) {
+            const definition = QUESTS.find(
+                quest => quest.id === questId
+            );
+
+            if (
+                !definition ||
+                !activeQuest ||
+                typeof activeQuest !== "object" ||
+                Array.isArray(activeQuest)
+            ) {
+                delete questData.active[questId];
+                continue;
+            }
+
+            const target = Math.max(
+                1,
+                Number(definition.objective?.count) || 1
+            );
+
+            questData.active[questId] = {
+                progress: Math.max(
+                    0,
+                    Math.min(
+                        target,
+                        Number(activeQuest.progress) || 0
+                    )
+                ),
+                acceptedAt:
+                    Number(activeQuest.acceptedAt) || Date.now()
+            };
+        }
+
+        questData.cycles = Object.fromEntries(
+            Object.entries(questData.cycles).map(([id, value]) => [
+                id,
+                Math.max(0, Math.floor(Number(value) || 0))
+            ])
+        );
+
         return {
             ...base,
 
