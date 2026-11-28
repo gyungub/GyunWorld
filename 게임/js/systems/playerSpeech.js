@@ -14,13 +14,19 @@
       button.closest("#dialogLayer, #gyunDialogue");
   }
 
-  function getLine(button, speaker) {
+  function objectParticle(word) {
+    const last = word.charCodeAt(word.length - 1);
+    const hasFinal = last >= 0xAC00 && last <= 0xD7A3 && (last - 0xAC00) % 28 !== 0;
+    return hasFinal ? "을" : "를";
+  }
+
+  function getLine(button) {
     const label = String(button.textContent || "").replace(/\s+/g," ").trim();
     const context = button.closest(".weapon-list-item, .armor-list-item, .potion-shop-item, .west-product, .shop-item");
     const itemName = context?.querySelector("strong")?.textContent?.trim();
     const target = itemName || label.replace(/\s*[·|].*$/,"").trim();
 
-    if (/구매|구입|사기/.test(label)) return target && target !== "구매" ? target + "을 구매하고 싶습니다." : "이 물건을 구매하고 싶습니다.";
+    if (/구매|구입|사기/.test(label)) return target && target !== "구매" ? target + objectParticle(target) + " 구매하고 싶습니다." : "이 물건을 구매하고 싶습니다.";
     if (/치료|회복/.test(label)) return "몸 상태가 좋지 않습니다. 치료를 부탁드립니다.";
     if (/숙박|휴식|잠자기/.test(label)) return "잠시 쉬어 가고 싶습니다. 이용할 수 있을까요?";
     if (/퀘스트|의뢰/.test(label) && /수락|맡|도전|시작/.test(label)) return "그 의뢰를 맡겠습니다. 자세한 내용을 알려주시겠습니까?";
@@ -35,6 +41,12 @@
     if (/만나러|만나고 싶/.test(label)) return "잠시 만나 뵙고 싶습니다.";
     if (/대화|이야기|질문|설명|정보/.test(label)) return "저기, 몇 가지 여쭤보고 싶은 게 있습니다.";
     if (/보상|정산/.test(label)) return "받을 수 있는 보상을 확인하고 싶습니다.";
+    if (/무기 구경/.test(label)) return "무기를 보여 주시겠습니까?";
+    if (/방어구 구경/.test(label)) return "방어구를 보여 주시겠습니까?";
+    if (/보유 무기/.test(label)) return "제가 가진 무기 목록을 확인하고 싶습니다.";
+    if (/보유 방어구/.test(label)) return "제가 가진 방어구를 확인하고 장착하고 싶습니다.";
+    if (/가방 확인/.test(label)) return "가방에 무엇이 있는지 확인하고 싶습니다.";
+    if (/현재 상황/.test(label)) return "현재 상황을 설명해 주시겠습니까?";
     if (/강화|제작|수리/.test(label)) return "장비를 맡기고 싶습니다. 작업을 부탁드립니다.";
     if (/소원 빌기/.test(label)) return "동전을 던지고 소원을 빌어 보겠습니다.";
     if (/수확|돌보기|채집/.test(label)) return "제가 직접 해 보겠습니다. 방법을 알려 주세요.";
@@ -136,7 +148,7 @@
     const textNode = root.querySelector(".game-dialog-text, .dialogue-text");
     if (!nameNode || !textNode) return;
 
-    const line = getLine(button, nameNode.textContent.trim());
+    const line = getLine(button);
     const oldName = nameNode.textContent;
     const oldText = textNode.innerHTML;
     const hidden = [...root.querySelectorAll("button")].map(node => ({
