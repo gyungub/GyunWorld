@@ -78,3 +78,39 @@
 .entertainment-gate-sign { position:absolute; width:190px; padding:12px 14px; display:flex; flex-direction:column; align-items:center; gap:5px; color:#fff4d8; background:linear-gradient(180deg,#9b7044,#68472f); border:4px solid #e7c78e; border-radius:7px; text-align:center; box-shadow:0 5px 0 rgba(0,0,0,.22); z-index:12; pointer-events:none; }
 .entertainment-gate-sign strong { font-size:16px; letter-spacing:2px; }
 .entertainment-gate-sign small { color:#f7dca8; font-size:10px; }
+
+
+/* 수도 중앙 대로에서 북쪽 출구로 이어지는 오락의 거리 연결로 */
+.entertainment-north-road {
+    position: absolute;
+    left: 1360px;
+    top: 0;
+    width: 140px;
+    height: 900px;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 3px, transparent 3px 82px),
+        linear-gradient(90deg, #92754f 0 5px, #b99b70 5px 135px, #92754f 135px);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.12), 0 0 12px rgba(0,0,0,.12);
+}
+.entertainment-north-gate {
+    position: absolute;
+    width: 250px;
+    height: 74px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #fff4d8;
+    background: linear-gradient(180deg, #a77a49, #68472f);
+    border: 5px solid #e7c78e;
+    border-radius: 8px 8px 3px 3px;
+    box-shadow: 0 5px 0 rgba(0,0,0,.24);
+    text-align: center;
+    pointer-events: none;
+}
+.entertainment-north-gate strong { font-size: 17px; letter-spacing: 3px; }
+.entertainment-north-gate small { color: #f7dca8; font-size: 10px; }
