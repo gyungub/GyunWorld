@@ -43,3 +43,21 @@
 .hunt-field-select-footer{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.hunt-field-select-footer button{padding:11px 18px;border-radius:8px;border:1px solid #c5ad75;background:#a17b42;color:#17160f;font-weight:900;cursor:pointer}
 .hunt-field-toast{position:absolute;z-index:50;left:50%;top:125px;transform:translateX(-50%);padding:9px 16px;border-radius:20px;background:#101a1beF;border:1px solid #c8ad75;color:#fff0c9;pointer-events:none}
 @media(max-width:760px){.hunt-field-title strong{font-size:24px}.hunt-field-hud{left:6px;right:6px;bottom:6px;flex-wrap:wrap}.hunt-field-vitals{width:190px}.hunt-field-log{display:none}.hunt-field-actions button{padding:9px}.hunt-field-zone-grid{grid-template-columns:1fr}}
+
+/* Biome palettes for the eight eastern hunting territories. */
+.hunt-zone-greenfield{background:radial-gradient(ellipse at 50% 42%,#78965a 0,#456b49 48%,#263e34 100%)}
+.hunt-zone-ash_ruins{background:radial-gradient(ellipse at 50% 45%,#776e61 0,#484b43 48%,#242a29 100%)}
+.hunt-zone-crystal_cave{background:radial-gradient(ellipse at 50% 45%,#397b8c 0,#244e63 48%,#172a3b 100%)}
+.hunt-zone-mire{background:radial-gradient(ellipse at 50% 45%,#65794b 0,#344b3d 48%,#1b302d 100%)}
+.hunt-zone-red_canyon{background:radial-gradient(ellipse at 50% 45%,#a65e3e 0,#653e35 48%,#2d2828 100%)}
+.hunt-zone-hollow_forest{background:radial-gradient(ellipse at 50% 45%,#51476f 0,#302d4b 48%,#171d2b 100%)}
+.hunt-zone-sealed_depths{background:radial-gradient(ellipse at 50% 45%,#65517b 0,#39324f 48%,#1d202e 100%)}
+.hunt-zone-rift_nexus{background:radial-gradient(ellipse at 50% 45%,#784b83 0,#423253 48%,#171d2b 100%)}
+.hunt-zone-crystal_cave .hunt-field-tree{background:radial-gradient(circle at 35% 30%,#a1f4ff,#387e9c 55%,#1c3548 100%);border-color:#72cce2}
+.hunt-zone-red_canyon .hunt-field-tree{background:radial-gradient(circle at 35% 30%,#d58a5c,#8d4939 55%,#442b2a 100%);border-color:#a95c45}
+.hunt-zone-hollow_forest .hunt-field-tree{background:radial-gradient(circle at 35% 30%,#8976ad,#4d426e 55%,#29263e 100%);border-color:#75639b}
+.hunt-zone-rift_nexus .hunt-field-tree{background:radial-gradient(circle at 35% 30%,#d08ad1,#754d8a 55%,#392a4b 100%);border-color:#bd7ac4}
+.hunt-zone-mire .hunt-field-path{background:#5b6242;border-color:#87916a}
+.hunt-zone-red_canyon .hunt-field-path{background:#87513c;border-color:#c17b56}
+.hunt-zone-crystal_cave .hunt-field-path{background:#397284;border-color:#82c5d2}
+.hunt-zone-sealed_depths .hunt-field-path,.hunt-zone-rift_nexus .hunt-field-path{background:#51465e;border-color:#a48cb8}
