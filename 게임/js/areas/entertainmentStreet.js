@@ -342,35 +342,6 @@ const GyunEntertainmentStreet = {
 };
 
 if (typeof GyunGame !== "undefined") {
-    const originalCreateMap = GyunGame.createMap.bind(GyunGame);
-    GyunGame.createMap = function () {
-        originalCreateMap();
-
-        const map = document.getElementById("worldMap");
-        const treeLayer = document.getElementById("treeLayer");
-        const buildingLayer = document.getElementById("buildingLayer");
-
-        // 수도 중앙 대로에서 북쪽 출구까지 이어지는 길
-        if (map && !document.getElementById("entertainmentNorthRoad")) {
-            const road = document.createElement("div");
-            road.id = "entertainmentNorthRoad";
-            road.className = "entertainment-north-road";
-            if (treeLayer) map.insertBefore(road, treeLayer);
-            else map.appendChild(road);
-        }
-
-        // 북쪽 대로 끝에 설치되는 오락의 거리 입구
-        if (buildingLayer && !document.getElementById("entertainmentNorthGate")) {
-            const gate = document.createElement("div");
-            gate.id = "entertainmentNorthGate";
-            gate.className = "entertainment-north-gate";
-            gate.innerHTML = "<strong>오락의 거리</strong><small>북쪽 대로 · E</small>";
-            gate.style.left = "1325px";
-            gate.style.top = "18px";
-            buildingLayer.appendChild(gate);
-        }
-    };
-
     const originalInteract = GyunGame.interact.bind(GyunGame);
     const originalUpdate = GyunGame.update.bind(GyunGame);
     const originalUpdateInteraction = GyunGame.updateInteraction.bind(GyunGame);
@@ -381,7 +352,7 @@ if (typeof GyunGame !== "undefined") {
             return;
         }
         const p = this.player;
-        if (p.y <= 115 && p.x >= 1300 && p.x <= 1550) {
+        if (p.y <= 90 && p.x >= 1125 && p.x <= 1275) {
             GyunEntertainmentStreet.enter();
             return;
         }
@@ -403,7 +374,7 @@ if (typeof GyunGame !== "undefined") {
         }
         const p = this.player;
         const interaction = document.getElementById("interaction");
-        if (interaction && p.y <= 115 && p.x >= 1300 && p.x <= 1550) {
+        if (interaction && p.y <= 90 && p.x >= 1125 && p.x <= 1275) {
             interaction.innerHTML = '<strong>E</strong> 키를 눌러 오락의 거리로 이동';
             return;
         }
