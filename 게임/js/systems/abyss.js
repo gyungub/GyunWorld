@@ -45,6 +45,7 @@ window.GyunAbyss = {
     return nearest;
   },
   interact(){
+    if(this.mode==="hideout"){GyunAbyssHideout.interact();return;}
     if(this.mode==="branch"){const el=this.getNearby();if(el?.dataset.abyssSpot)this.inspectSpot(el.dataset.abyssSpot,el);else this.showToast("주변의 흔적을 조사하거나 거점으로 돌아가세요.");return;}
     const el=this.getNearby();if(!el){this.showToast("주변에 상호작용할 대상이 없습니다.");return;}
     if(el.id==="abyssNorthGate"){this.leave();return;}
@@ -54,6 +55,7 @@ window.GyunAbyss = {
   },
   update(){
     if(!this.active)return;
+    if(this.mode==="hideout"){GyunAbyssHideout.update();return;}
     const p=GyunGame.player;let dx=0,dy=0;
     if(GyunGame.keys.w||GyunGame.keys.arrowup)dy--;if(GyunGame.keys.s||GyunGame.keys.arrowdown)dy++;if(GyunGame.keys.a||GyunGame.keys.arrowleft)dx--;if(GyunGame.keys.d||GyunGame.keys.arrowright)dx++;
     p.moving=!!(dx||dy);if(p.moving){const n=Math.hypot(dx,dy);dx/=n;dy/=n;p.direction=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");const speed=GyunGame.keys.shift?p.runSpeed:p.speed,dt=Math.min(GyunGame.deltaTime||16.67,50)/16.67;const nx=p.x+dx*speed*dt,ny=p.y+dy*speed*dt;if(!this.blocked(nx,p.y))p.x=nx;if(!this.blocked(p.x,ny))p.y=ny;}
