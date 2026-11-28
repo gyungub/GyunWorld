@@ -186,15 +186,15 @@ window.GyunHunt = {
         const daily = this.profile.daily;
         overlay.innerHTML =
             '<div class="hunt-shell">' +
-                '<header class="hunt-header"><div><small>ARDEN CAPITAL · ADVENTURERS GUILD</small><h1>사냥터 출정 관리소</h1><p>위험을 선택하고, 전리품을 챙겨 돌아오십시오.</p></div><button class="hunt-close" data-action="close">✕</button></header>' +
+                '<header class="hunt-header"><div><small>EASTERN FRONTIER · HUNT RECORDS</small><h1>사냥 기록실</h1><p>위험을 선택하고, 전리품을 챙겨 돌아오십시오.</p></div><button class="hunt-close" data-action="close">✕</button></header>' +
                 '<div class="hunt-profile-strip"><div><small>HUNTER PROFILE</small><strong>Lv.' + level + ' ' + this.escape(this.profile.selectedTitle) + '</strong><span>EXP ' + this.profile.exp.toLocaleString("ko-KR") + ' / ' + expNeed.toLocaleString("ko-KR") + '</span><div class="hunt-exp-track"><i style="width:' + Math.min(100, this.profile.exp / expNeed * 100) + '%"></i></div></div>' +
                 '<div class="hunt-stat"><small>토벌</small><b>' + this.profile.totalKills + '</b></div><div class="hunt-stat"><small>완수</small><b>' + this.profile.totalClears + '</b></div><div class="hunt-stat"><small>G</small><b>' + GyunGame.coins.toLocaleString("ko-KR") + '</b></div></div>' +
                 '<div class="hunt-lobby-grid"><section class="hunt-panel hunt-zone-panel"><div class="hunt-section-heading"><div><small>01 / LOCATION</small><h2>사냥터 선택</h2></div><span>총 ' + GyunHuntData.zones.length + '개 지역</span></div><div class="hunt-zone-list">' + zones + '</div></section>' +
                 '<section class="hunt-panel hunt-options-panel"><div class="hunt-section-heading"><div><small>02 / THREAT LEVEL</small><h2>난이도 선택</h2></div><span>총 8단계</span></div><div class="hunt-difficulty-grid">' + difficulties + '</div>' +
                 '<div class="hunt-selected-zone" style="--zone-color:' + zone.color + '"><span>' + zone.icon + '</span><div><small>SELECTED HUNTING GROUND</small><strong>' + this.escape(zone.name) + '</strong><p>' + this.escape(zone.description) + '</p><div class="hunt-feature-tags">' + zone.features.map(function (feature) { return '<i>' + self.escape(feature) + '</i>'; }).join("") + '</div></div></div>' +
                 '<div class="hunt-daily"><strong>오늘의 사냥 기록</strong><span>처치 ' + daily.kills + ' / 20</span><span>완수 ' + daily.clears + ' / 3</span><div class="hunt-daily-track"><i style="width:' + Math.min(100, daily.kills / 20 * 100) + '%"></i></div></div>' +
-                '<div class="hunt-mode-buttons"><button class="hunt-primary" data-mode="expedition">3개 구역 원정 시작</button><button class="hunt-secondary" data-mode="hunt">5연속 토벌</button><button class="hunt-boss" data-mode="boss">보스 단독 도전</button></div>' +
-                '<p class="hunt-mode-note">원정은 마지막 구역에 지역 보스가 등장합니다. 연속 토벌은 보상과 위험이 증가하며, 보스 도전은 즉시 보스전에 진입합니다.</p></section></div>' +
+                '<div class="hunt-mode-buttons"><button class="hunt-primary" data-mode="expedition">3개 구역 사냥 시작</button><button class="hunt-secondary" data-mode="hunt">5연속 토벌</button><button class="hunt-boss" data-mode="boss">보스 단독 도전</button></div>' +
+                '<p class="hunt-mode-note">지역 사냥은 마지막 구역에 지역 보스가 등장합니다. 연속 토벌은 보상과 위험이 증가하며, 보스 도전은 즉시 보스전에 진입합니다.</p></section></div>' +
                 '<footer class="hunt-footer"><span>WASD 이동 중에도 출정 메뉴를 열 수 있습니다.</span><button data-action="perks">사냥꾼 특성 (' + this.profile.skillPoints + ')</button><button data-action="codex">몬스터 도감</button><button data-action="materials">재료 보관함</button><button data-action="achievements">업적</button></footer>' +
             '</div>';
         overlay.onclick = function (event) {
