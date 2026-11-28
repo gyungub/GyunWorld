@@ -1619,7 +1619,7 @@
             registrar: {
                 label: "신도 등록 안내",
                 message: this.data.joined
-                    ? `현재 등록 상태: 완료\\n계급: ${this.getRankName()}\\n보유 EXP: ${this.data.exp}`
+                    ? `현재 등록 상태: 완료\n계급: ${this.getRankName()}\n보유 EXP: ${this.data.exp}`
                     : "아직 균교 신도로 등록되지 않았습니다. 접수실에서 가입할 수 있습니다."
             },
             counselor: {
