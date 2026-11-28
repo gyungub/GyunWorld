@@ -600,11 +600,17 @@
     };
 
     C.changeRelationship = function (npcId, amount) {
+        const change = Number(amount);
+
+        if (!Number.isFinite(change)) {
+            return this.getRelationship(npcId);
+        }
+
         const oldValue = this.getRelationship(npcId);
 
         this.data.npcRelations[npcId] = Math.max(
             0,
-            Math.min(100, oldValue + Number(amount || 0))
+            Math.min(100, oldValue + change)
         );
 
         this.save();
@@ -1096,7 +1102,7 @@
 
         this.data.quests.dailyDate = today;
 
-        for (const [id, quest] of Object.entries(
+        for (const [id] of Object.entries(
             this.data.quests.active
         )) {
             const definition = QUESTS.find(item => item.id === id);
@@ -1105,6 +1111,18 @@
                 delete this.data.quests.active[id];
             }
         }
+
+        // 지난 날짜의 일일 퀘스트 보상 기록은 현재 날짜 기록으로 대체
+        this.data.quests.claimed =
+            this.data.quests.claimed.filter(key => {
+                const dailyQuest = QUESTS.find(quest =>
+                    quest.type === "daily" &&
+                    key.startsWith(quest.id + ":")
+                );
+
+                return !dailyQuest ||
+                    key === `${dailyQuest.id}:${today}`;
+            });
 
         this.save();
     };
@@ -1123,7 +1141,7 @@
     };
 
     C.canAcceptQuest = function (quest) {
-        if (!this.data.joined) return false;
+        if (!this.data.joined || !quest) return false;
 
         this.refreshDailyQuests();
 
@@ -1228,9 +1246,21 @@
                 continue;
             }
 
+            const currentProgress = Math.max(
+                0,
+                Math.min(
+                    objective.count,
+                    Number(progress.progress) || 0
+                )
+            );
+
+            if (currentProgress >= objective.count) {
+                continue;
+            }
+
             progress.progress = Math.min(
                 objective.count,
-                progress.progress + safeAmount
+                currentProgress + safeAmount
             );
 
             changed = true;
@@ -1244,7 +1274,15 @@
 
         if (!active) return "미수락";
 
-        return `${active.progress}/${quest.objective.count}`;
+        const progress = Math.max(
+            0,
+            Math.min(
+                quest.objective.count,
+                Number(active.progress) || 0
+            )
+        );
+
+        return `${progress}/${quest.objective.count}`;
     };
 
     C.isQuestComplete = function (questId) {
@@ -1253,7 +1291,10 @@
 
         if (!quest || !active) return false;
 
-        return active.progress >= quest.objective.count;
+        return (
+            Math.max(0, Number(active.progress) || 0) >=
+            quest.objective.count
+        );
     };
 
     C.completeQuest = function (questId) {
