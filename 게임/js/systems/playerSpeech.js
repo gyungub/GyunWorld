@@ -13,7 +13,7 @@
     bypassButton: null
   };
 
-  const closeLabels = /^(닫기|확인|취소|대화 종료|작별 인사|그만하기|끝내기|종료|나가기|메뉴로 돌아가기|돌아가기|이전)$/;
+  const closeLabels = /^(닫기|확인|취소|대화 종료|대화 마치기|작별 인사|그만하기|그만|끝내기|종료|나가기|메뉴로 돌아가기|돌아가기|이전)$/;
 
   function getSpeaker(button) {
     const root = button.closest("#gyunDialogue, #dialogLayer");
@@ -26,8 +26,10 @@
     const value = String(label || "").replace(/\s+/g, " ").trim();
     if (/구매|구입|사기/.test(value)) {
       const item = value.replace(/\s*[·|].*$/, "").trim();
+      const last = item.charCodeAt(item.length - 1);
+      const hasFinal = last >= 0xAC00 && last <= 0xD7A3 && (last - 0xAC00) % 28 !== 0;
       return item && item !== value
-        ? speaker + ", " + item + "을(를) 구매하고 싶습니다."
+        ? item + (hasFinal ? "을" : "를") + " 구매하고 싶습니다."
         : "이 물건을 구매하고 싶습니다. 가격을 알려주시겠어요?";
     }
     if (/치료|회복/.test(value)) return "몸 상태가 좋지 않습니다. 치료를 부탁드립니다.";
@@ -39,6 +41,9 @@
     if (/기도|예배/.test(value)) return "기도를 드리고 싶습니다. 어떻게 하면 될까요?";
     if (/기록|문서|자료|책|열람/.test(value)) return "관련 기록을 확인하고 싶습니다. 보여 주실 수 있나요?";
     if (/지도|보고서|상황/.test(value)) return "관련 내용을 확인하고 싶습니다. 설명해 주시겠습니까?";
+    if (/이야기 더 듣기|이야기 계속/.test(value)) return "이야기를 조금 더 들려주시겠습니까?";
+    if (/이야기 나누기|와 이야기/.test(value)) return "저와 이야기를 나눠 주시겠습니까?";
+    if (/만나러|만나고 싶/.test(value)) return "잠시 만나 뵙고 싶습니다.";
     if (/대화|이야기|질문|설명|정보/.test(value)) return "저기, 몇 가지 여쭤보고 싶은 게 있습니다.";
     if (/보상|정산/.test(value)) return "받을 수 있는 보상을 확인하고 싶습니다.";
     if (/강화|제작|수리/.test(value)) return "장비를 맡기고 싶습니다. 작업을 부탁드립니다.";
