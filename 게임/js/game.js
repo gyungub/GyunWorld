@@ -612,6 +612,8 @@ const GyunGame = {
                 return;
             }
 
+            if (this.dialogOpen) return;
+
             this.keys[key] = true;
         });
 
@@ -670,7 +672,6 @@ mobileButtons.forEach(button => {
     },
 
     update() {
-        if (this.dialogOpen) return;
         if (typeof GyunWestDistrict !== "undefined" && GyunWestDistrict.active) {
             GyunWestDistrict.update();
             return;
