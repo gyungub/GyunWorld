@@ -77,8 +77,8 @@ window.GyunWestDistrict = {
         this.active = true;
         GyunGame.mapWidth = this.width;
         GyunGame.mapHeight = this.height;
-        GyunGame.player.x = 1780;
-        GyunGame.player.y = 720;
+        GyunGame.player.x = 950;
+        GyunGame.player.y = 820;
         GyunGame.player.direction = "left";
         GyunGame.player.moving = false;
 
@@ -103,8 +103,10 @@ window.GyunWestDistrict = {
             '<div id="westPlayerLayer"></div></div>'
         ].join("");
 
+        map.style.position="absolute";
         map.style.width=this.width+"px";
         map.style.height=this.height+"px";
+        map.style.overflow="hidden";
         map.style.left="0px";
         map.style.top="0px";
         GyunWestNPCs.render();
