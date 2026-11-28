@@ -3,11 +3,16 @@ window.GyunAbyssHideout = {
   active:false,
   render(){
     const map=document.getElementById("worldMap"),data=GyunAbyssHideoutData;
-    map.innerHTML='<div class="abyss-hideout"><div class="hideout-floor"></div><div class="hideout-wall outer"></div><div class="hideout-corridor horizontal"></div><div class="hideout-corridor vertical"></div><div class="hideout-corridor upper"></div><div class="hideout-corridor lower"></div><div class="hideout-banner">ANTI-GYUN RESISTANCE · UNDERGROUND HEADQUARTERS</div><header class="hideout-header"><small>NO FLAGS · NO GODS · NO CHAINS</small><strong>반균파 지하 본부</strong><span>숨겨진 거점 · 남부 심연 지하 방어구역</span></header><button class="hideout-return" id="hideoutReturn">↑ 잔불 거점으로 돌아가기</button><div class="hideout-sign north">NORTH ACCESS · MAIN ENTRANCE</div><div class="hideout-sign south">LOWER LEVEL · RESIDENTIAL WING</div>'+data.rooms.map(r=>'<button class="hideout-room '+r.id+'" data-hideout-room="'+r.id+'" style="left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px"><b>'+r.name+'</b><small>'+r.tag+'</small><span>'+r.desc+'</span></button>').join("")+'<div class="hideout-console"></div><div class="hideout-lamp l1"></div><div class="hideout-lamp l2"></div><div class="hideout-lamp l3"></div><div class="hideout-lamp l4"></div><div class="hideout-lamp l5"></div><div class="hideout-lamp l6"></div><div class="hideout-npc-layer" id="hideoutNpcLayer"></div><div id="abyssPlayerLayer"></div><div class="hideout-interact-hint">대원들과 대화하고 각 시설을 조사해 보세요 · E</div></div>';
+    map.innerHTML='<div class="abyss-hideout"><div class="hideout-floor"></div><div class="hideout-wall outer"></div><div class="hideout-corridor horizontal"></div><div class="hideout-corridor vertical"></div><div class="hideout-corridor upper"></div><div class="hideout-corridor lower"></div>'+data.rooms.map(r=>'<button class="hideout-room '+r.id+'" data-hideout-room="'+r.id+'" style="left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px"><b>'+r.name+'</b><small>'+r.tag+'</small><span>'+r.desc+'</span></button>').join("")+'<div class="hideout-console"></div><div class="hideout-lamp l1"></div><div class="hideout-lamp l2"></div><div class="hideout-lamp l3"></div><div class="hideout-lamp l4"></div><div class="hideout-lamp l5"></div><div class="hideout-lamp l6"></div><div class="hideout-npc-layer" id="hideoutNpcLayer"></div><div id="abyssPlayerLayer"></div></div>';
     map.style.width=data.width+"px";map.style.height=data.height+"px";map.style.overflow="hidden";
     const layer=document.getElementById("hideoutNpcLayer");
     layer.innerHTML=data.npcs.map(n=>'<div class="hideout-npc '+n.id+'" data-hideout-npc="'+n.id+'" style="left:'+n.x+'px;top:'+n.y+'px"><i></i><b>'+n.name+'</b><small>'+n.role+'</small></div>').join("");
     document.getElementById("abyssPlayerLayer").appendChild(document.getElementById("player"));
+    const screen=document.getElementById("gameScreen")?.querySelector(".game-client")||document.getElementById("gameScreen");
+    document.getElementById("hideoutScreenUI")?.remove();
+    const ui=document.createElement("div");ui.id="hideoutScreenUI";ui.className="hideout-screen-ui";
+    ui.innerHTML='<div class="hideout-screen-title"><small>ANTI-GYUN RESISTANCE</small><strong>반균파 지하 본부</strong></div><button type="button" id="hideoutReturn">↑ 잔불 거점으로</button><div class="hideout-screen-hint" id="hideoutScreenHint">대원들과 대화하고 각 시설을 조사해 보세요 · E</div>';
+    screen.appendChild(ui);
     document.getElementById("hideoutReturn").onclick=()=>GyunAbyss.returnHub();
     map.querySelectorAll("[data-hideout-room]").forEach(el=>el.onclick=()=>this.openRoom(el.dataset.hideoutRoom));
     this.active=true;
@@ -52,6 +57,6 @@ window.GyunAbyssHideout = {
     p.moving=!!(dx||dy);
     if(p.moving){const n=Math.hypot(dx,dy);dx/=n;dy/=n;p.direction=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");const dt=Math.min(GyunGame.deltaTime||16.67,50)/16.67,speed=GyunGame.keys.shift?p.runSpeed:p.speed;p.x=Math.max(300,Math.min(2700,p.x+dx*speed*dt));p.y=Math.max(300,Math.min(1950,p.y+dy*speed*dt));}
     GyunAbyss.camera();GyunGame.renderPlayer();GyunGame.updateMinimap();
-    const hint=document.querySelector(".hideout-interact-hint"),target=this.nearby();if(hint)hint.textContent=target?"E · "+(target.dataset.hideoutNpc?GyunAbyssHideoutData.npcs.find(n=>n.id===target.dataset.hideoutNpc)?.name:GyunAbyssHideoutData.rooms.find(r=>r.id===target.dataset.hideoutRoom)?.name)+" 상호작용":"대원들과 대화하고 각 시설을 조사해 보세요 · E";
+    const hint=document.getElementById("hideoutScreenHint"),target=this.nearby();if(hint)hint.textContent=target?"E · "+(target.dataset.hideoutNpc?GyunAbyssHideoutData.npcs.find(n=>n.id===target.dataset.hideoutNpc)?.name:GyunAbyssHideoutData.rooms.find(r=>r.id===target.dataset.hideoutRoom)?.name)+" 상호작용":"대원들과 대화하고 각 시설을 조사해 보세요 · E";
   }
 };
