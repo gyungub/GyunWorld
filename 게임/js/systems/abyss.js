@@ -1,56 +1,97 @@
-/* =========================================
-   GYUNWORLD - SOUTHERN ABYSS
-   Independent branching dungeon / real-time combat
-========================================= */
+/* GYUNWORLD · SOUTHERN ABYSS EXPLORATION REGION */
 window.GyunAbyss = {
- active:false, mode:"hub", branch:null, enemies:[], unlocked:["black_ravine"], cleared:[], previous:{x:1200,y:1650}, lastAttack:0,lastSkill:0,dodgeUntil:0,toastTimer:null,lastAlive:-1,
- get data(){return window.GyunAbyssData;},
- load(){try{const s=JSON.parse(localStorage.getItem("gyun_abyss_progress")||"{}");this.unlocked=Array.from(new Set(["black_ravine",...(s.unlocked||[])]));this.cleared=s.cleared||[];}catch(e){}},
- save(){localStorage.setItem("gyun_abyss_progress",JSON.stringify({unlocked:this.unlocked,cleared:this.cleared}));},
- enter(){
-  if(this.active)return;const map=document.getElementById("worldMap"),player=document.getElementById("player");if(!map||!player)return;
-  this.load();this.previous={x:GyunGame.player.x,y:GyunGame.player.y};this.active=true;GyunGame.dialogOpen=false;GyunGame.keys={};player.remove();
-  this.mode="hub";this.branch=null;GyunGame.mapWidth=1900;GyunGame.mapHeight=1500;GyunGame.player.x=950;GyunGame.player.y=750;GyunGame.player.moving=false;
-  this.renderHub();this.mountPlayer();const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · THE HUB";GyunGame.updateCamera();GyunGame.renderPlayer();GyunGame.updateMinimap();this.toast("남부 심연에 진입했습니다. 네 갈래의 관문을 조사하세요.");
- },
- mountPlayer(){const p=document.getElementById("player");const layer=document.getElementById("abyssPlayerLayer");if(p&&layer)layer.appendChild(p);},
- renderHub(){
-  const map=document.getElementById("worldMap");map.innerHTML='<div class="abyss-field"><div class="abyss-title"><small>THE SOUTHERN ABYSS</small><strong>심연 분기 거점</strong><span>네 갈래의 길이 심연의 심장으로 이어진다</span></div><div class="abyss-hub-ring"></div><div class="abyss-hub-core"><div><strong>심연의 심장</strong><small>분기 거점</small></div></div>'+this.data.branches.map((b,i)=>'<div class="abyss-gate '+["north","west","east","south"][i]+' '+(this.unlocked.includes(b.id)?"":"locked")+'" data-branch="'+b.id+'"><strong>'+b.name+'</strong><small>'+b.subtitle+'</small><em>'+(this.unlocked.includes(b.id)?"E · 진입 가능":"선행 구역 보스 격파 필요")+'</em></div>').join("")+'<div id="abyssPlayerLayer"></div><button class="abyss-top-exit" id="abyssLeaveWorld">남쪽 경계로 귀환</button><div class="abyss-vignette"></div></div>';
-  this.mode="hub";this.branch=null;this.enemies=[];this.mountPlayer();map.style.width=this.mapWidth+"px";map.style.height=this.mapHeight+"px";this.bindGateClicks();const leave=document.getElementById("abyssLeaveWorld");if(leave)leave.onclick=()=>this.leave();
- },
- bindGateClicks(){const root=document.querySelector(".abyss-field");if(!root)return;root.querySelectorAll("[data-branch]").forEach(el=>el.addEventListener("click",()=>{const b=this.data.branches.find(x=>x.id===el.dataset.branch);if(b)this.enterBranch(b);}));},
- enterBranch(branch){
-  if(!this.unlocked.includes(branch.id)){this.toast("아직 봉인된 길입니다. 이전 구역의 보스를 먼저 쓰러뜨리세요.");return;}
-  this.branch=branch;this.mode="branch";this.enemies=[];GyunGame.mapWidth=2200;GyunGame.mapHeight=1600;GyunGame.player.x=1100;GyunGame.player.y=1320;GyunGame.player.direction="up";
-  const map=document.getElementById("worldMap");const rocks=[[180,250],[430,430],[760,220],[1800,260],[1980,720],[350,1250],[1850,1300],[900,1450],[1450,520],[700,900],[1550,1000]];
-  map.innerHTML='<div class="abyss-field"><div class="abyss-branch-ground" style="--branch-color:'+branch.color+'"></div><div class="abyss-title"><small>ABYSS BRANCH · RECOMMENDED LV.'+branch.level+'</small><strong>'+branch.name+'</strong><span>'+branch.description+'</span></div><div class="abyss-path"></div>'+rocks.map(r=>'<i class="abyss-rock" style="left:'+r[0]+'px;top:'+r[1]+'px"></i>').join("")+'<div class="abyss-mob-layer" id="abyssMobLayer"></div><div id="abyssPlayerLayer"></div><button class="abyss-top-exit" id="abyssBackHub">거점으로 귀환</button><button class="abyss-world-exit" id="abyssLeaveWorld">남쪽 경계로 귀환</button><div class="abyss-hud" id="abyssHud"></div><div class="abyss-controls"><button data-abyss-action="attack">⚔ 일반 공격<span>J · 단일 대상</span></button><button data-abyss-action="skill">✦ 심연 강타<span>K · 범위 공격</span></button><button data-abyss-action="dodge">➤ 회피<span>L · 회피</span></button></div><div class="abyss-vignette"></div></div>';
-  this.mountPlayer();document.getElementById("abyssBackHub").onclick=()=>this.returnHub();document.getElementById("abyssLeaveWorld").onclick=()=>this.leave();document.querySelectorAll("[data-abyss-action]").forEach(b=>b.onclick=()=>this.action(b.dataset.abyssAction));
-  const points=[[430,480],[850,720],[1450,480],[1740,1000],[650,1120],[1250,1200]];for(let i=0;i<6;i++)this.spawn(branch.monsters[i%branch.monsters.length],points[i][0],points[i][1],false);
-  this.spawn(branch.boss,1770,320,true);this.renderMobs();this.lastAlive=this.enemies.length;const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · "+branch.name.toUpperCase();GyunGame.updateCamera();GyunGame.renderPlayer();this.updateHud();this.toast(branch.name+"에 진입했습니다. 보스를 찾아 토벌하세요.");
- },
- spawn(base,x,y,boss){this.enemies.push({...base,x,y,homeX:x,homeY:y,maxHp:base.hp,hp:base.hp,boss:!!boss,alive:true,nextAttack:0});},
- renderMobs(){const layer=document.getElementById("abyssMobLayer");if(!layer)return;layer.innerHTML=this.enemies.filter(e=>e.alive).map((e)=>'<div class="abyss-mob '+(e.boss?"boss":"")+'" data-mob="'+this.enemies.indexOf(e)+'" style="left:'+e.x+'px;top:'+e.y+'px;--mob-color:'+e.color+'"><div class="abyss-mob-glyph">'+e.glyph+'</div><span class="abyss-mob-name">'+e.name+'</span><div class="abyss-mob-hp"><i style="width:'+(e.hp/e.maxHp*100)+'%"></i></div></div>').join("");},
- updateHud(){const h=document.getElementById("abyssHud");if(h)h.innerHTML='<strong>심연 전투 기록</strong><small>HP '+Math.floor(GyunGame.player.hp)+' / '+GyunGame.player.maxHp+'</small><small>공격력 '+(GyunGame.player.attack||0)+' · 생존 적 '+this.enemies.filter(e=>e.alive).length+'</small><small>보스 처치 시 다음 분기 개방</small>';},
- action(type){if(!this.active||this.mode!=="branch")return;const now=performance.now();if(type==="attack"){if(now-this.lastAttack<480)return;this.lastAttack=now;this.hit(1,155,false);}if(type==="skill"){if(now-this.lastSkill<3200)return;this.lastSkill=now;this.hit(1.9,260,true);}if(type==="dodge"){if(now<this.dodgeUntil)return;this.dodgeUntil=now+1200;this.toast("회피 자세를 취했습니다.");}},
- hit(mult,range,area){const p=GyunGame.player;const facing={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[p.direction]||[0,1];const targets=this.enemies.filter(e=>{if(!e.alive)return false;const d=Math.hypot(e.x-p.x,e.y-p.y);return d<=range&&(area||((e.x-p.x)*facing[0]+(e.y-p.y)*facing[1])/(d||1)>-.15);}).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));const hit=area?targets.slice(0,4):targets.slice(0,1);if(!hit.length){this.toast("공격 범위에 적이 없습니다.");return;}hit.forEach(e=>{const crit=Math.random()<.14;const damage=Math.max(1,Math.floor((p.attack||80)*mult*(.9+Math.random()*.2)*(crit?1.65:1)-e.def));e.hp=Math.max(0,e.hp-damage);const el=document.querySelector('[data-mob="'+this.enemies.indexOf(e)+'"]');if(el){el.classList.add("hit");setTimeout(()=>el.classList.remove("hit"),190);}this.floatDamage(e.x,e.y,damage);if(e.hp<=0)this.kill(e);});this.renderMobs();this.lastAlive=this.enemies.filter(e=>e.alive).length;this.updateHud();},
- floatDamage(x,y,n){const layer=document.getElementById("worldMap");if(!layer)return;const el=document.createElement("div");el.className="abyss-hit-number";el.textContent="-"+n;el.style.left=x+"px";el.style.top=y+"px";layer.appendChild(el);setTimeout(()=>el.remove(),850);},
- kill(e){e.alive=false;GyunGame.addCoins(e.coins||0);const xp=Number(localStorage.getItem("gyun_abyss_exp")||0)+(Number(e.exp)||0);localStorage.setItem("gyun_abyss_exp",String(xp));let mats={};try{mats=JSON.parse(localStorage.getItem("gyun_abyss_materials")||"{}");}catch(err){}mats[e.drop]=(mats[e.drop]||0)+1;localStorage.setItem("gyun_abyss_materials",JSON.stringify(mats));this.toast(e.name+" 처치! "+e.drop+" 획득 · 경험치 "+e.exp+" · G "+e.coins);
-  if(e.boss){if(!this.cleared.includes(this.branch.id))this.cleared.push(this.branch.id);const i=this.data.branches.findIndex(b=>b.id===this.branch.id);const next=this.data.branches[i+1];if(next&&!this.unlocked.includes(next.id))this.unlocked.push(next.id);this.save();this.toast("보스 격파! 다음 분기 관문이 개방되었습니다.");}
-  this.updateHud();},
- tick(){if(!this.active)return;this.frameCount=(this.frameCount||0)+1;if(this.mode==="hub"){this.tickHub();return;}const p=GyunGame.player;let dx=0,dy=0;if(GyunGame.keys.w||GyunGame.keys.arrowup)dy--;if(GyunGame.keys.s||GyunGame.keys.arrowdown)dy++;if(GyunGame.keys.a||GyunGame.keys.arrowleft)dx--;if(GyunGame.keys.d||GyunGame.keys.arrowright)dx++;p.moving=!!(dx||dy);if(p.moving){const n=Math.hypot(dx,dy);dx/=n;dy/=n;p.direction=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");const speed=GyunGame.keys.shift?p.runSpeed:p.speed;const dt=Math.min(GyunGame.deltaTime||16.67,50)/16.67;p.x+=dx*speed*dt;p.y+=dy*speed*dt;}p.x=Math.max(45,Math.min(2155,p.x));p.y=Math.max(90,Math.min(1510,p.y));if(GyunGame.keys.j)this.action("attack");if(GyunGame.keys.k)this.action("skill");if(GyunGame.keys.l)this.action("dodge");
-  const now=performance.now();this.enemies.forEach(e=>{if(!e.alive)return;const d=Math.hypot(p.x-e.x,p.y-e.y);if(d<470){if(d>80){e.x+=(p.x-e.x)/d*(e.boss?1.35:1.05);e.y+=(p.y-e.y)/d*(e.boss?1.35:1.05);}else if(now-e.nextAttack>=(e.boss?1150:1600)){e.nextAttack=now;if(now>this.dodgeUntil){const dmg=Math.max(1,e.atk-Math.floor((p.defense||0)*.35));p.hp=Math.max(0,p.hp-dmg);this.toast(e.name+"의 공격! HP -"+dmg);}else this.toast("회피 성공!");}}});
-  const alive=this.enemies.filter(e=>e.alive).length;if(alive!==this.lastAlive||this.frameCount%8===0){this.lastAlive=alive;this.renderMobs();}if(p.hp<=0){p.hp=Math.max(1,Math.floor(p.maxHp*.4));p.x=1100;p.y=1320;this.toast("전투 불능! 구역 입구에서 다시 일어났습니다.");}GyunGame.updateCamera();GyunGame.renderPlayer();this.updateHud();},
- tickHub(){const p=GyunGame.player;let dx=0,dy=0;if(GyunGame.keys.w||GyunGame.keys.arrowup)dy--;if(GyunGame.keys.s||GyunGame.keys.arrowdown)dy++;if(GyunGame.keys.a||GyunGame.keys.arrowleft)dx--;if(GyunGame.keys.d||GyunGame.keys.arrowright)dx++;p.moving=!!(dx||dy);if(p.moving){const n=Math.hypot(dx,dy);dx/=n;dy/=n;p.direction=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");const speed=GyunGame.keys.shift?p.runSpeed:p.speed;const dt=Math.min(GyunGame.deltaTime||16.67,50)/16.67;p.x+=dx*speed*dt;p.y+=dy*speed*dt;}p.x=Math.max(50,Math.min(1850,p.x));p.y=Math.max(80,Math.min(1420,p.y));GyunGame.updateCamera();GyunGame.renderPlayer();},
- interact(){if(!this.active)return;if(this.mode==="hub"){const p=GyunGame.player;let nearest=null,dist=185;document.querySelectorAll("[data-branch]").forEach(el=>{const r=el.getBoundingClientRect(),v=document.getElementById("worldViewport").getBoundingClientRect();const x=r.left-v.left+GyunGame.camera.x+r.width/2,y=r.top-v.top+GyunGame.camera.y+r.height/2,d=Math.hypot(p.x-x,p.y-y);if(d<dist){dist=d;nearest=el;}});if(nearest){const b=this.data.branches.find(x=>x.id===nearest.dataset.branch);this.enterBranch(b);}else this.toast("가까이 있는 관문으로 이동해 E를 누르세요.");return;}if(GyunGame.player.y>1450&&GyunGame.player.x>850&&GyunGame.player.x<1350){this.returnHub();return;}this.toast("관문 또는 귀환 표식 가까이에서 E를 누르세요.");},
- returnHub(){if(!this.active)return;this.mode="hub";GyunGame.mapWidth=1900;GyunGame.mapHeight=1500;GyunGame.player.x=950;GyunGame.player.y=750;this.renderHub();GyunGame.updateCamera();GyunGame.renderPlayer();const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · THE HUB";},
- leave(){if(!this.active)return;const map=document.getElementById("worldMap"),player=document.getElementById("player");this.active=false;this.branch=null;this.enemies=[];GyunGame.mapWidth=2400;GyunGame.mapHeight=1800;map.innerHTML='<div class="ground-decoration one"></div><div class="ground-decoration two"></div><div class="world-road horizontal"></div><div class="world-road vertical"></div><div class="world-road cross"></div><div class="town-square"><div class="square-inner"></div><div class="town-fountain"></div></div><div id="treeLayer"></div><div id="buildingLayer"></div><div id="npcLayer"></div><div id="playerLayer"></div>';map.style.width="2400px";map.style.height="1800px";map.style.left="0px";map.style.top="0px";GyunGame.createMap();GyunGame.createNPCs();GyunGame.createTrees();GyunGame.player.x=this.previous.x;GyunGame.player.y=1540;GyunGame.player.moving=false;document.getElementById("playerLayer").appendChild(player);GyunGame.updateCamera();GyunGame.renderPlayer();GyunGame.updateMinimap();const loc=document.querySelector(".game-location");if(loc)loc.textContent="ARDEN CAPITAL";this.toast("남부 경계로 돌아왔습니다.");},
- toast(msg){const field=document.querySelector(".abyss-field");if(!field)return;let el=field.querySelector(".abyss-toast");if(!el){el=document.createElement("div");el.className="abyss-toast";field.appendChild(el);}el.textContent=msg;clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>el?.remove(),2200);}
+  active:false,mode:"hub",branch:null,width:1900,height:1500,previous:{x:1200,y:1650},toastTimer:null,
+  enter(){
+    if(this.active)return;
+    const map=document.getElementById("worldMap"),player=document.getElementById("player");
+    if(!map||!player){GyunGame.showToast("심연 지역을 불러오지 못했습니다.");return;}
+    this.previous={x:GyunGame.player.x,y:GyunGame.player.y};player.remove();this.active=true;this.mode="hub";this.branch=null;
+    GyunGame.dialogOpen=false;GyunGame.keys={};GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;
+    GyunGame.player.x=950;GyunGame.player.y=1330;GyunGame.player.direction="up";GyunGame.player.moving=false;
+    this.renderHub();document.getElementById("abyssPlayerLayer")?.appendChild(player);
+    const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · ASHEN REFUGE";
+    this.camera();GyunGame.renderPlayer();GyunGame.updateMinimap();this.showToast("남부 심연에 도착했습니다. 북쪽길은 수도로 돌아가는 길입니다.");
+  },
+  renderHub(){
+    const map=document.getElementById("worldMap");
+    map.innerHTML='<div class="abyss-region"><div class="abyss-skyline"></div><header class="abyss-header"><small>THE SOUTHERN ABYSS · SAFE REFUGE</small><strong>남부 심연 · 잔불 거점</strong><span>무너진 길 끝에 남겨진 작은 마을, 그리고 세 갈래의 낡은 길</span></header><div class="abyss-road north"></div><div class="abyss-road main"></div><div class="abyss-road cross"></div><div class="abyss-square"><div class="abyss-brazier"></div></div>'+GyunAbyssData.buildings.map(b=>'<div class="abyss-building '+b.kind+'" data-abyss-building="'+b.id+'" style="left:'+b.x+'px;top:'+b.y+'px;width:'+b.w+'px;height:'+b.h+'px"><b>'+b.name+'</b><small>'+b.label+'</small></div>').join("")+'<div class="abyss-npc-layer" id="abyssNpcLayer"></div><button class="abyss-north-gate" id="abyssNorthGate"><b>북쪽길 · 아르덴 귀환</b><small>THE WAY BACK · E</small></button><button class="abyss-branch-gate west" data-abyss-branch="ashen_quarter"><b>잿빛 거주구</b><small>ABANDONED QUARTER</small></button><button class="abyss-branch-gate east" data-abyss-branch="sunken_chapel"><b>가라앉은 예배당</b><small>SUNKEN CHAPEL</small></button><button class="abyss-branch-gate south" data-abyss-branch="rebel_hideout"><b>반균파 은신처</b><small>HIDDEN ROUTE</small></button><div id="abyssPlayerLayer"></div></div>';
+    map.style.position="absolute";map.style.width=this.width+"px";map.style.height=this.height+"px";map.style.overflow="hidden";
+    GyunAbyssNPCs.render(document.getElementById("abyssNpcLayer"));
+    document.getElementById("abyssNorthGate").onclick=()=>this.leave();
+    map.querySelectorAll("[data-abyss-branch]").forEach(el=>el.onclick=()=>this.enterBranch(el.dataset.abyssBranch));
+    map.querySelectorAll("[data-abyss-building]").forEach(el=>el.onclick=()=>{const b=GyunAbyssData.buildings.find(x=>x.id===el.dataset.abyssBuilding);if(b)GyunAbyssActivities.interact(b);});
+  },
+  enterBranch(id){
+    const branch=GyunAbyssData.branches.find(b=>b.id===id);if(!branch)return;
+    this.branch=branch;this.mode="branch";GyunGame.player.x=950;GyunGame.player.y=1280;
+    const map=document.getElementById("worldMap");
+    map.innerHTML='<div class="abyss-branch-map" style="--branch-glow:'+branch.color+';--branch-accent:'+branch.accent+'"><div class="branch-path"></div><header class="abyss-header"><small>'+branch.tag+'</small><strong>'+branch.name+'</strong><span>'+branch.description+'</span></header><button class="branch-return" id="abyssBranchReturn">← 잔불 거점으로</button><div class="branch-landmark" style="left:700px;top:410px">'+branch.subtitle+'</div>'+branch.spots.map(s=>'<button class="abyss-search-point" data-abyss-spot="'+s.id+'" style="left:'+s.x+'px;top:'+s.y+'px">'+s.name+' · 조사</button>').join("")+'<div id="abyssPlayerLayer"></div></div>';
+    document.getElementById("abyssPlayerLayer").appendChild(document.getElementById("player"));
+    document.getElementById("abyssBranchReturn").onclick=()=>this.returnHub();
+    map.querySelectorAll("[data-abyss-spot]").forEach(el=>el.onclick=()=>this.inspectSpot(el.dataset.abyssSpot,el));
+    const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · "+branch.name.toUpperCase();
+    this.camera();GyunGame.renderPlayer();this.showToast(branch.name+"에 도착했습니다. 주변을 조사해 보세요.");
+  },
+  inspectSpot(id,el){
+    const s=this.branch.spots.find(x=>x.id===id);if(!s)return;
+    const key="gyun_abyss_found_"+id;if(localStorage.getItem(key)){this.showToast("이미 조사한 장소입니다.");return;}
+    localStorage.setItem(key,"1");el.classList.add("found");GyunGame.addCoins(120);
+    this.showPanel(s.name,"오래된 흔적을 발견했습니다. 기록을 정리해 보니 쓸 만한 정보와 G 120을 얻었습니다.",[{label:"확인",run:()=>{}}]);
+  },
+  getNearby(){
+    const p=GyunGame.player;let nearest=null,best=150;
+    const nodes=[...document.querySelectorAll("[data-abyss-npc],[data-abyss-building],[data-abyss-branch],[data-abyss-spot],#abyssNorthGate")];
+    for(const el of nodes){const r=el.getBoundingClientRect(),v=document.getElementById("worldViewport").getBoundingClientRect();const x=r.left-v.left+GyunGame.camera.x+r.width/2,y=r.top-v.top+GyunGame.camera.y+r.height/2,d=Math.hypot(p.x-x,p.y-y);if(d<best){best=d;nearest=el;}}
+    return nearest;
+  },
+  interact(){
+    if(this.mode==="branch"){const el=this.getNearby();if(el?.dataset.abyssSpot)this.inspectSpot(el.dataset.abyssSpot,el);else this.showToast("주변의 흔적을 조사하거나 거점으로 돌아가세요.");return;}
+    const el=this.getNearby();if(!el){this.showToast("주변에 상호작용할 대상이 없습니다.");return;}
+    if(el.id==="abyssNorthGate"){this.leave();return;}
+    if(el.dataset.abyssNpc){const npc=GyunAbyssData.npcs.find(n=>n.id===el.dataset.abyssNpc);if(npc)GyunAbyssNPCs.talk(npc);return;}
+    if(el.dataset.abyssBuilding){const b=GyunAbyssData.buildings.find(x=>x.id===el.dataset.abyssBuilding);if(b)GyunAbyssActivities.interact(b);return;}
+    if(el.dataset.abyssBranch)this.enterBranch(el.dataset.abyssBranch);
+  },
+  update(){
+    if(!this.active)return;
+    const p=GyunGame.player;let dx=0,dy=0;
+    if(GyunGame.keys.w||GyunGame.keys.arrowup)dy--;if(GyunGame.keys.s||GyunGame.keys.arrowdown)dy++;if(GyunGame.keys.a||GyunGame.keys.arrowleft)dx--;if(GyunGame.keys.d||GyunGame.keys.arrowright)dx++;
+    p.moving=!!(dx||dy);if(p.moving){const n=Math.hypot(dx,dy);dx/=n;dy/=n;p.direction=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");const speed=GyunGame.keys.shift?p.runSpeed:p.speed,dt=Math.min(GyunGame.deltaTime||16.67,50)/16.67;const nx=p.x+dx*speed*dt,ny=p.y+dy*speed*dt;if(!this.blocked(nx,p.y))p.x=nx;if(!this.blocked(p.x,ny))p.y=ny;}
+    p.x=Math.max(35,Math.min(this.width-35,p.x));p.y=Math.max(35,Math.min(this.height-35,p.y));
+    if(this.mode==="hub"&&p.y<150&&p.x>790&&p.x<1110){p.y=150;}
+    this.camera();GyunGame.renderPlayer();GyunGame.updateMinimap();
+    const el=document.getElementById("interaction");if(el){const target=this.getNearby();el.innerHTML=target?'<strong>E</strong> 키를 눌러 상호작용':'심연 거점을 둘러보세요. 북쪽길은 수도 귀환로입니다.';}
+  },
+  blocked(x,y){
+    if(this.mode!=="hub")return false;
+    return GyunAbyssData.buildings.some(b=>x+20>b.x&&x-20<b.x+b.w&&y+20>b.y&&y-20<b.y+b.h);
+  },
+  camera(){
+    const viewport=document.getElementById("worldViewport"),map=document.getElementById("worldMap");if(!viewport||!map)return;
+    GyunGame.camera.x=Math.max(0,Math.min(this.width-viewport.clientWidth,GyunGame.player.x-viewport.clientWidth/2));
+    GyunGame.camera.y=Math.max(0,Math.min(this.height-viewport.clientHeight,GyunGame.player.y-viewport.clientHeight/2));
+    map.style.left=-GyunGame.camera.x+"px";map.style.top=-GyunGame.camera.y+"px";map.style.transform="none";
+  },
+  returnHub(){this.mode="hub";this.branch=null;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=950;GyunGame.player.y=1300;this.renderHub();document.getElementById("abyssPlayerLayer")?.appendChild(document.getElementById("player"));const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · ASHEN REFUGE";this.camera();GyunGame.renderPlayer();},
+  leave(){
+    if(!this.active)return;const map=document.getElementById("worldMap"),player=document.getElementById("player");if(player)player.remove();this.active=false;this.branch=null;this.mode="hub";GyunGame.mapWidth=2400;GyunGame.mapHeight=1800;
+    map.innerHTML='<div class="ground-decoration one"></div><div class="ground-decoration two"></div><div class="world-road horizontal"></div><div class="world-road vertical"></div><div class="world-road cross"></div><div class="town-square"><div class="square-inner"></div><div class="town-fountain"></div></div><div id="treeLayer"></div><div id="buildingLayer"></div><div id="npcLayer"></div><div id="playerLayer"></div>';
+    map.style.width="2400px";map.style.height="1800px";map.style.left="0px";map.style.top="0px";GyunGame.createMap();GyunGame.createNPCs();GyunGame.createTrees();
+    GyunGame.player.x=this.previous.x;GyunGame.player.y=1540;GyunGame.player.moving=false;document.getElementById("playerLayer").appendChild(player);
+    const loc=document.querySelector(".game-location");if(loc)loc.textContent="ARDEN CAPITAL";GyunGame.updateCamera();GyunGame.renderPlayer();GyunGame.updateMinimap();GyunGame.showToast("아르덴 남부 경계로 돌아왔습니다.");
+  },
+  showPanel(title,message,actions){
+    const layer=document.getElementById("dialogLayer");if(!layer)return;GyunGame.dialogOpen=true;GyunGame.keys={};
+    layer.innerHTML='<div class="game-dialog west-dialog"><div class="game-dialog-name"></div><div class="game-dialog-text"></div><div class="abyss-panel-actions"></div></div>';
+    layer.querySelector(".game-dialog-name").textContent=title;layer.querySelector(".game-dialog-text").textContent=message;
+    const wrap=layer.querySelector(".abyss-panel-actions");actions.forEach(a=>{const b=document.createElement("button");b.className="game-dialog-close";b.textContent=a.label;b.onclick=()=>{layer.innerHTML="";GyunGame.dialogOpen=false;a.run();};wrap.appendChild(b);});
+  },
+  showToast(message){GyunGame.showToast(message);}
 };
 if(typeof GyunGame!=="undefined"){
- const oldUpdate=GyunGame.update.bind(GyunGame),oldInteract=GyunGame.interact.bind(GyunGame),oldPrompt=GyunGame.updateInteraction.bind(GyunGame);
- GyunGame.update=function(){if(GyunAbyss.active){GyunAbyss.tick();return;}oldUpdate();};
- GyunGame.interact=function(){if(GyunAbyss.active){GyunAbyss.interact();return;}const p=this.player;if(p.y>=1600&&p.x>=850&&p.x<=1550){GyunAbyss.enter();return;}oldInteract();};
- GyunGame.updateInteraction=function(){if(GyunAbyss.active)return;oldPrompt();const p=this.player;let gate=document.querySelector(".abyss-south-gate");if(p.y>=1600&&p.x>=850&&p.x<=1550){if(!gate){gate=document.createElement("div");gate.className="abyss-south-gate";gate.innerHTML="<strong>남부 심연</strong><small>E 키를 눌러 진입</small>";document.getElementById("worldMap")?.appendChild(gate);}const ui=document.getElementById("interaction");if(ui)ui.innerHTML="<strong>E</strong> 키를 눌러 남부 심연으로 진입";}else gate?.remove();};
- document.addEventListener("keydown",e=>{if(!GyunAbyss.active)return;const k=e.key.toLowerCase();if(["j","k","l"].includes(k)){GyunGame.keys[k]=true;e.preventDefault();}},{passive:false});
- document.addEventListener("keyup",e=>{const k=e.key.toLowerCase();if(["j","k","l"].includes(k))GyunGame.keys[k]=false;});
+  const baseUpdate=GyunGame.update.bind(GyunGame),baseInteract=GyunGame.interact.bind(GyunGame),basePrompt=GyunGame.updateInteraction.bind(GyunGame);
+  GyunGame.update=function(){if(GyunAbyss.active){if(!this.dialogOpen)GyunAbyss.update();return;}baseUpdate();};
+  GyunGame.interact=function(){if(GyunAbyss.active){if(!this.dialogOpen)GyunAbyss.interact();return;}if(this.player.y>=1600&&this.player.x>=850&&this.player.x<=1550){GyunAbyss.enter();return;}baseInteract();};
+  GyunGame.updateInteraction=function(){if(GyunAbyss.active)return;basePrompt();const p=this.player;let gate=document.querySelector(".abyss-south-gate");if(p.y>=1600&&p.x>=850&&p.x<=1550){if(!gate){gate=document.createElement("div");gate.className="abyss-south-gate";gate.innerHTML="<strong>남부 심연</strong><small>E 키를 눌러 진입</small>";document.getElementById("worldMap")?.appendChild(gate);}const ui=document.getElementById("interaction");if(ui)ui.innerHTML="<strong>E</strong> 키를 눌러 남부 심연으로 진입";}else gate?.remove();};
+  const oldClose=GyunGame.closeDialog.bind(GyunGame);GyunGame.closeDialog=function(){if(GyunAbyss.active){const layer=document.getElementById("dialogLayer");if(layer)layer.innerHTML="";this.dialogOpen=false;this.keys={};return;}oldClose();};
 }
