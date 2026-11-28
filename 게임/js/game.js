@@ -915,10 +915,12 @@ mobileButtons.forEach(button => {
 
         if (!interaction) return;
 
+        // 서쪽 입구: 서쪽 경계의 나무 충돌 판정 때문에
+        // 기존 x <= 105 조건보다 안쪽에서 상호작용할 수 있도록 범위를 확장.
         if (
-            this.player.x <= 105 &&
-            this.player.y >= 820 &&
-            this.player.y <= 1030
+            this.player.x <= 175 &&
+            this.player.y >= 760 &&
+            this.player.y <= 1100
         ) {
             interaction.innerHTML = "<strong>E</strong> 키를 눌러 시민·상업 지구로 이동";
             return;
@@ -941,12 +943,18 @@ mobileButtons.forEach(button => {
             GyunWestDistrict.interact();
             return;
         }
+        // 서쪽 입구: 서쪽 경계의 나무 충돌 판정 때문에
+        // 기존 x <= 105 조건보다 안쪽에서 상호작용할 수 있도록 범위를 확장.
         if (
-            this.player.x <= 105 &&
-            this.player.y >= 820 &&
-            this.player.y <= 1030
+            this.player.x <= 175 &&
+            this.player.y >= 760 &&
+            this.player.y <= 1100
         ) {
-            GyunWestDistrict.enter();
+            if (typeof GyunWestDistrict !== "undefined") {
+                GyunWestDistrict.enter();
+            } else {
+                this.showToast("시민·상업 지구 파일을 불러오지 못했습니다.");
+            }
             return;
         }
 
