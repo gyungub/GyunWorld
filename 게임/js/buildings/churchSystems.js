@@ -1276,11 +1276,21 @@
         const relation = this.getRelationship(npcId);
         const relationRank = this.getRelationshipRank(npcId);
 
-        const options = [];
+        const options = [
+            {
+                label: "퀘스트 확인",
+                action: () => this.openQuestMenu(npcId)
+            },
+            {
+                label: "대화 기록 확인",
+                action: () => this.showDialogueHistory(npcId)
+            }
+        ];
 
         // 접수 담당자: 현재 대화 시스템에서 신도 가입 기능 연결
         if (npcId === "receptionist") {
             if (!this.data.joined) {
+                options.length = 0;
                 options.push({
                     label: "균교 신도로 가입하기",
                     action: () => {
@@ -1354,19 +1364,6 @@
                     )
                 });
             }
-        }
-
-        if (this.data.joined) {
-            options.push(
-                {
-                    label: "퀘스트 확인",
-                    action: () => this.openQuestMenu(npcId)
-                },
-                {
-                    label: "대화 기록 확인",
-                    action: () => this.showDialogueHistory(npcId)
-                }
-            );
         }
 
         if (
