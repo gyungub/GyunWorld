@@ -128,11 +128,11 @@
             portrait: {
                 src: "characters/npc/portraits/pope.png",
 
-                width: 430,
-                height: 520,
+                width: 520,
+                height: 690,
 
                 positionX: 0,
-                positionY: 120
+                positionY: 190
             }
         }
     };
@@ -776,24 +776,48 @@
             }
 
             /* 캐릭터 일러스트 */
+            #gyunDialogue .dialogue-stage {
+                width: 100%;
+                max-width: 1500px;
+                height: min(820px, 94vh);
+                overflow: visible;
+            }
+
             #gyunDialogue .dialogue-portrait {
                 position: absolute;
-                right: 55px;
-                bottom: 155px;
-
-                width: 430px;
-                height: 520px;
-
+                right: 2%;
+                bottom: 145px;
+                width: min(440px, 35vw);
+                height: min(690px, 78vh);
                 object-fit: contain;
                 object-position: bottom center;
-
                 display: none;
                 z-index: 1;
                 pointer-events: none;
-
-                filter: drop-shadow(0 8px 24px rgba(0,0,0,.55));
-
+                filter: drop-shadow(0 8px 24px rgba(0,0,0,.35));
                 animation: gyunPortraitEnter .45s ease-out;
+            }
+
+            #gyunDialogue .dialogue-player-portrait {
+                position: absolute;
+                left: 2%;
+                bottom: 145px;
+                width: min(440px, 35vw);
+                height: min(690px, 78vh);
+                object-fit: contain;
+                object-position: bottom center;
+                display: block;
+                z-index: 1;
+                pointer-events: none;
+                background: transparent;
+                animation: gyunPortraitEnter .45s ease-out;
+            }
+
+            #gyunDialogue .dialogue-panel {
+                position: relative;
+                z-index: 3;
+                width: min(850px, 72%);
+                margin: 0 auto;
             }
 
             @keyframes gyunPortraitEnter {
@@ -973,6 +997,12 @@
 
         overlay.innerHTML = `
             <div class="dialogue-stage">
+
+                <img
+                    class="dialogue-player-portrait"
+                    src="../../캐릭터/완성본/주인공.png"
+                    alt="주인공"
+                >
 
                 <img
                     class="dialogue-portrait"
