@@ -50,3 +50,18 @@
 .hideout-interact-hint{position:absolute;z-index:25;left:50%;bottom:50px;transform:translateX(-50%);padding:12px 24px;background:#101821ed;border:1px solid #8c7777;color:#eee;white-space:nowrap}
 .abyss-hideout .abyss-panel-actions{position:relative;z-index:110}
 @media(max-width:700px){.hideout-header strong{font-size:28px}.hideout-room b{font-size:18px}.hideout-room span{display:none}}
+
+/* SCREEN-ANCHORED HIDEOUT UI */
+.hideout-screen-ui{position:absolute;inset:62px 0 0;z-index:180;pointer-events:none}
+.hideout-screen-title{position:absolute;top:18px;left:50%;transform:translateX(-50%);text-align:center;padding:9px 20px;background:linear-gradient(180deg,#101923ef,#101923a8);border:1px solid #87939b66;box-shadow:0 6px 18px #0006;white-space:nowrap}
+.hideout-screen-title small{display:block;color:#c59a96;font-size:9px;letter-spacing:3px;font-weight:900}
+.hideout-screen-title strong{display:block;margin-top:4px;color:#f0e8e5;font-size:18px;letter-spacing:3px}
+#hideoutReturn{position:absolute;top:18px;right:22px;pointer-events:auto;padding:12px 18px;border:1px solid #bd9995;background:#1b2028f2;color:#f1e6df;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 5px 18px #0008}
+#hideoutReturn:hover{background:#44343b}
+.hideout-screen-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 20px;background:#101821ed;border:1px solid #8c7777;color:#eee;white-space:nowrap;text-align:center;box-shadow:0 5px 18px #0008}
+.hideout-npc{width:130px;height:90px;transform:translate(-50%,-100%);filter:drop-shadow(0 5px 5px #000b)}
+.hideout-npc i{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:38px;height:55px}
+.hideout-npc b{position:absolute;left:50%;bottom:calc(100% + 28px);transform:translateX(-50%);white-space:nowrap;padding:4px 9px;background:#101821f5;border:1px solid #d0b0a2;color:#fff;font-size:12px;font-weight:900;text-shadow:0 1px 3px #000;box-shadow:0 3px 9px #0009}
+.hideout-npc small{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;padding:2px 6px;background:#202a33ee;color:#e5c6b8;font-size:9px;text-shadow:0 2px 4px #000}
+.hideout-npc-layer{z-index:25}
+@media(max-width:700px){.hideout-screen-title{left:12px;transform:none;top:12px;padding:7px 10px}.hideout-screen-title strong{font-size:14px}.hideout-screen-title small{font-size:8px}#hideoutReturn{top:12px;right:10px;padding:9px 11px;font-size:11px}.hideout-screen-hint{bottom:12px;font-size:11px;white-space:normal;width:max-content}.hideout-npc b{font-size:10px}}
