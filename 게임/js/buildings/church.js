@@ -777,12 +777,32 @@ const GyunChurch = {
 
             if (!roomId) return;
 
+            const room = this.rooms.find(
+                item => item.id === roomId
+            );
+
+            if (!room) return;
+
             const unlocked = this.canEnter(roomId);
 
             door.classList.toggle(
                 "locked",
                 !unlocked
             );
+
+            let requirement = door.querySelector("small");
+
+            if (!unlocked) {
+                if (!requirement) {
+                    requirement = document.createElement("small");
+                    door.appendChild(requirement);
+                }
+
+                requirement.textContent =
+                    this.ranks[room.rank]?.name || "권한 필요";
+            } else if (requirement) {
+                requirement.remove();
+            }
         });
     },
 
