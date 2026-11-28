@@ -1511,7 +1511,7 @@
             this.data.cooldowns?.[actionId] || 0
         );
 
-        originalPerformActivity(actionId);
+        const result = originalPerformActivity(actionId);
 
         const afterExp = Number(this.data.exp) || 0;
         const afterCooldown = Number(
@@ -1524,6 +1524,8 @@
         ) {
             this.trackQuest("activity", actionId, 1);
         }
+
+        return result;
     };
 
     const originalOpenRoom = C.openRoom.bind(C);
