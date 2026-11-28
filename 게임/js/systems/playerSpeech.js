@@ -135,9 +135,9 @@
         margin:0 auto!important;
       }
       #gyunDialogue .dialogue-portrait.gyun-protagonist-active {
-        display:block!important; position:absolute!important; right:8px!important;
-        bottom:145px!important; width:min(380px,44vw)!important;
-        height:min(470px,62vh)!important; object-fit:contain!important;
+        display:block!important; position:absolute!important; left:2%!important; right:auto!important;
+        bottom:145px!important; width:min(440px,35vw)!important;
+        height:min(690px,78vh)!important; object-fit:contain!important;
         object-position:bottom center!important; z-index:1!important;
         pointer-events:none!important; background:transparent!important;
         background-color:transparent!important; filter:none!important;
@@ -147,9 +147,9 @@
       }
       #dialogLayer .game-dialog {overflow:visible!important}
       #dialogLayer .gyun-protagonist-portrait {
-        position:absolute!important; right:8px!important;
+        position:absolute!important; left:2%!important; right:auto!important;
         bottom:calc(100% - 10px)!important;
-        width:min(360px,42vw)!important; height:min(450px,60vh)!important;
+        width:min(440px,35vw)!important; height:min(690px,78vh)!important;
         object-fit:contain!important; object-position:bottom center!important;
         z-index:1!important; pointer-events:none!important;
         background:transparent!important; background-color:transparent!important;
