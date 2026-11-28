@@ -75,11 +75,6 @@
     .entertainment-dialog .game-dialog-close { min-width:90px; padding:8px 12px; }
 }
 
-.entertainment-gate-sign { position:absolute; width:190px; padding:12px 14px; display:flex; flex-direction:column; align-items:center; gap:5px; color:#fff4d8; background:linear-gradient(180deg,#9b7044,#68472f); border:4px solid #e7c78e; border-radius:7px; text-align:center; box-shadow:0 5px 0 rgba(0,0,0,.22); z-index:12; pointer-events:none; }
-.entertainment-gate-sign strong { font-size:16px; letter-spacing:2px; }
-.entertainment-gate-sign small { color:#f7dca8; font-size:10px; }
-
-
 /* 수도 중앙 대로에서 북쪽 출구로 이어지는 오락의 거리 연결로 */
 .entertainment-north-road {
     position: absolute;
