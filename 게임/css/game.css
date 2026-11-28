@@ -1411,3 +1411,99 @@
 .inn-sleep-overlay.dark {
     opacity: 1;
 }
+
+/* =========================================
+   ARDEN WEST DISTRICT / CIVIL LIFE CONTENTS
+========================================= */
+.west-district {
+    position:absolute; inset:0; width:1900px; height:1400px; overflow:hidden;
+    color:#fff8e9; font-family:Arial,sans-serif; image-rendering:pixelated;
+    background:
+      radial-gradient(ellipse at 48% 48%,rgba(255,244,204,.34),transparent 42%),
+      repeating-linear-gradient(0deg,transparent 0 59px,rgba(44,88,49,.08) 60px),
+      repeating-linear-gradient(90deg,transparent 0 59px,rgba(44,88,49,.08) 60px),
+      linear-gradient(145deg,#a7c77f,#7da66c 58%,#648e62);
+}
+.west-skyline {
+    position:absolute; inset:0 0 auto; height:185px; opacity:.72;
+    background:
+      linear-gradient(90deg,transparent 0 3%,#c89e6c 3% 10%,transparent 10% 13%,#e0bc83 13% 21%,transparent 21% 25%,#bd8f65 25% 33%,transparent 33% 38%,#d9b47b 38% 47%,transparent 47% 51%,#bf9168 51% 60%,transparent 60% 65%,#dfbb82 65% 75%,transparent 75% 80%,#c99c6c 80% 89%,transparent 89%);
+    clip-path:polygon(0 100%,0 36%,7% 36%,7% 8%,14% 8%,14% 100%,20% 100%,20% 26%,28% 26%,28% 100%,34% 100%,34% 13%,43% 13%,43% 100%,49% 100%,49% 32%,58% 32%,58% 100%,65% 100%,65% 5%,74% 5%,74% 100%,80% 100%,80% 28%,88% 28%,88% 100%,94% 100%,94% 18%,100% 18%,100% 100%);
+}
+.west-banner {
+    position:absolute; left:660px; top:45px; width:580px; text-align:center;
+    color:#62472e; font-size:13px; font-weight:900; letter-spacing:5px;
+    text-shadow:0 2px 0 rgba(255,255,255,.55);
+}
+.west-road { position:absolute; background:#c9ad82; border:8px solid #9b805e; box-shadow:inset 0 0 0 4px rgba(255,255,255,.16),0 6px 12px rgba(44,54,35,.18); }
+.west-road-main { left:0; top:650px; width:1900px; height:150px; }
+.west-road-cross { left:850px; top:150px; width:170px; height:1100px; }
+.west-building {
+    position:absolute; width:280px; height:170px; display:flex; flex-direction:column;
+    justify-content:flex-end; align-items:center; padding-bottom:18px; box-sizing:border-box;
+    border:7px solid #684d38; border-radius:8px;
+    background:linear-gradient(180deg,#e6c58e 0 22%,#b97e51 23% 100%);
+    box-shadow:0 12px 0 rgba(68,55,38,.22),0 15px 20px rgba(40,55,35,.2);
+    color:#fff7e6; text-shadow:0 2px 3px #3e3024; z-index:3;
+}
+.west-building::before {
+    content:""; position:absolute; left:-12px; right:-12px; top:-32px; height:48px;
+    border:6px solid #684d38; border-radius:9px 9px 2px 2px;
+    background:repeating-linear-gradient(90deg,#e8d19d 0 38px,#a94f42 38px 76px);
+    box-shadow:0 5px 0 rgba(0,0,0,.12);
+}
+.west-building b { font-size:22px; letter-spacing:2px; }
+.west-building small { margin-top:5px; color:#f3d8a9; font-size:10px; letter-spacing:4px; }
+.west-market { left:230px; top:260px; }
+.west-cafe { left:630px; top:260px; background:linear-gradient(180deg,#e8d8ad 0 22%,#a66c55 23% 100%); }
+.west-library { left:1365px; top:260px; background:linear-gradient(180deg,#d9c49d 0 22%,#687d83 23% 100%); }
+.west-garden { left:215px; top:955px; background:linear-gradient(180deg,#e7d6a0 0 22%,#638d58 23% 100%); }
+.west-tailor { left:630px; top:955px; background:linear-gradient(180deg,#e7c9a2 0 22%,#9a6680 23% 100%); }
+.west-atelier { left:1070px; top:955px; background:linear-gradient(180deg,#e8d3a7 0 22%,#777a9c 23% 100%); }
+.west-square {
+    position:absolute; left:820px; top:480px; width:370px; height:430px;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5px;
+    padding-bottom:22px; box-sizing:border-box; border:10px solid #d5c49d; border-radius:22px;
+    background:repeating-linear-gradient(45deg,#d9c9a7 0 32px,#cbb994 33px 64px);
+    box-shadow:0 9px 0 rgba(61,66,42,.18); color:#6d5134; text-align:center; z-index:2;
+}
+.west-square b { font-size:22px; letter-spacing:4px; }
+.west-square small { font-size:11px; }
+.west-fountain {
+    width:115px; height:115px; margin-bottom:auto; margin-top:35px; border:12px solid #e6d8b6;
+    border-radius:50%; background:radial-gradient(circle,#b5edf0 0 28%,#62b7c0 30% 55%,#a98f6c 57%);
+    box-shadow:0 7px 0 rgba(53,66,47,.22),inset 0 0 0 5px #6e9b9b;
+}
+.west-notice {
+    position:absolute; left:1190px; top:485px; width:145px; padding:17px 10px;
+    border:5px solid #684c32; border-radius:6px; background:#d5b77e; color:#543b28;
+    font-size:13px; font-weight:bold; text-align:center; box-shadow:0 6px 0 rgba(0,0,0,.18); z-index:4;
+}
+.west-npc-layer { position:absolute; inset:0; z-index:12; pointer-events:none; }
+.west-npc {
+    position:absolute; width:88px; height:112px; transform:translate(-50%,-100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+}
+.west-npc img { width:66px; height:86px; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 4px 2px rgba(0,0,0,.32)); }
+.west-npc span {
+    white-space:nowrap; padding:4px 7px; border-radius:4px; background:rgba(27,34,31,.86);
+    color:#fff; font-size:10px; text-shadow:none; border:1px solid rgba(255,255,255,.15);
+}
+.west-exit {
+    position:absolute; right:16px; top:675px; width:150px; height:75px; display:flex;
+    flex-direction:column; justify-content:center; align-items:center; gap:5px;
+    border:5px solid #e3c994; border-radius:8px; background:#72563b; color:#fff2d5;
+    text-shadow:0 1px 2px #332; z-index:10;
+}
+.west-exit b { font-size:15px; }
+.west-exit small { color:#f1d69e; font-size:10px; }
+.west-dialog .west-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.west-dialog .game-dialog-close { margin:0; min-width:115px; }
+@media (max-width:700px) {
+    .west-banner { left:520px; width:500px; font-size:10px; }
+    .west-building { transform:scale(.84); transform-origin:top left; }
+    .west-square { transform:scale(.86); transform-origin:top left; }
+    .west-notice,.west-npc,.west-exit { transform:scale(.86); transform-origin:top left; }
+    .west-dialog .west-actions { gap:6px; }
+    .west-dialog .game-dialog-close { min-width:90px; padding:8px 10px; }
+}
