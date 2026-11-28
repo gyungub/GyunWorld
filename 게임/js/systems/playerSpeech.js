@@ -134,8 +134,20 @@
       #dialogLayer .west-actions,
       #gyunDialogue .dialogue-panel > * {position:relative;z-index:2}
       #gyunDialogue .dialogue-job,
-      #gyunDialogue .dialogue-divider,
-      #gyunDialogue .dialogue-footer {display:none!important}
+      #gyunDialogue .dialogue-divider {display:none!important}
+      #gyunDialogue .dialogue-footer {
+        display:flex!important; align-items:center; justify-content:space-between;
+        gap:12px; margin-top:14px; padding-top:10px;
+        border-top:1px solid rgba(130,170,205,.2);
+        color:rgba(190,210,228,.55); font-size:10px;
+      }
+      #gyunDialogue .dialogue-close {
+        display:inline-flex!important; position:relative; z-index:5;
+        min-height:34px; padding:7px 14px!important;
+        color:#e8f3fb!important; background:rgba(55,83,108,.62)!important;
+        border:1px solid rgba(132,177,210,.48)!important;
+        border-radius:6px!important; cursor:pointer;
+      }
       #gyunDialogue .dialogue-options {
         display:flex!important; flex-wrap:wrap; gap:5px!important;
         grid-template-columns:none!important;
@@ -160,6 +172,60 @@
     document.head.appendChild(style);
   }
 
+  function restorePending() {
+    const p = state.pending;
+    if (!p) return;
+    p.continueButton?.remove();
+    p.nameNode.textContent = p.oldName;
+    p.textNode.innerHTML = p.oldText;
+    const ps = p.portraitState;
+    if (ps) {
+      if (ps.created) ps.node.remove();
+      else {
+        if (ps.src === null) ps.node.removeAttribute("src");
+        else ps.node.setAttribute("src", ps.src);
+        ps.node.style.display = ps.display;
+        ps.node.onerror = ps.onerror;
+        if (!ps.hadActiveClass) ps.node.classList.remove("gyun-protagonist-active");
+      }
+    }
+    p.hidden.forEach(({node,display,disabled}) => {
+      if (node.isConnected) { node.style.display = display; node.disabled = disabled; }
+    });
+    state.pending = null;
+  }
+
+  function closeActiveDialogue() {
+    restorePending();
+    const churchOverlay = document.getElementById("gyunDialogue");
+    const churchVisible = churchOverlay &&
+      getComputedStyle(churchOverlay).display !== "none";
+    if (churchVisible && window.GyunChurch?.closeDialogue) {
+      window.GyunChurch.closeDialogue();
+      return;
+    }
+    if (window.GyunGame?.closeDialog) {
+      window.GyunGame.closeDialog();
+      return;
+    }
+    const layer = document.getElementById("dialogLayer");
+    if (layer) layer.replaceChildren();
+    if (window.GyunGame) window.GyunGame.dialogOpen = false;
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const churchOverlay = document.getElementById("gyunDialogue");
+    const churchVisible = churchOverlay &&
+      getComputedStyle(churchOverlay).display !== "none";
+    const normalLayer = document.getElementById("dialogLayer");
+    const normalVisible = normalLayer?.childElementCount > 0;
+    if (!state.pending && !churchVisible && !normalVisible) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    closeActiveDialogue();
+  }, true);
+
   function startSpeech(button) {
     if (!button?.isConnected || state.pending) return;
     const root = rootFor(button);
@@ -171,9 +237,9 @@
     const line = getLine(button);
     const oldName = nameNode.textContent;
     const oldText = textNode.innerHTML;
-    const hidden = [...root.querySelectorAll("button")].map(node => ({
-      node, display:node.style.display, disabled:node.disabled
-    }));
+    const hidden = [...root.querySelectorAll("button")]
+      .filter(node => !node.matches(".dialogue-close, .game-dialog-close, #dialogClose"))
+      .map(node => ({node, display:node.style.display, disabled:node.disabled}));
 
     // 주인공 대사일 때만 전용 일러스트를 표시하고, 원래 NPC 초상화는 복구한다.
     const churchOverlay = root.closest("#gyunDialogue");
@@ -215,24 +281,7 @@
     continueButton.addEventListener("click", () => {
       const p = state.pending;
       if (!p) return;
-      p.continueButton.remove();
-      p.nameNode.textContent = p.oldName;
-      p.textNode.innerHTML = p.oldText;
-      const ps = p.portraitState;
-      if (ps) {
-        if (ps.created) ps.node.remove();
-        else {
-          if (ps.src === null) ps.node.removeAttribute("src");
-          else ps.node.setAttribute("src", ps.src);
-          ps.node.style.display = ps.display;
-          ps.node.onerror = ps.onerror;
-          if (!ps.hadActiveClass) ps.node.classList.remove("gyun-protagonist-active");
-        }
-      }
-      p.hidden.forEach(({node,display,disabled}) => {
-        if (node.isConnected) { node.style.display = display; node.disabled = disabled; }
-      });
-      state.pending = null;
+      restorePending();
       if (!p.button.isConnected) return;
       state.bypassButton = p.button;
       p.button.click();
@@ -245,6 +294,10 @@
     if (state.bypassButton === button) { state.bypassButton = null; return; }
     if (state.pending) {
       if (state.pending.continueButton === button) return;
+      if (button.matches(".dialogue-close, .game-dialog-close, #dialogClose")) {
+        restorePending();
+        return;
+      }
       if (state.pending.root.contains(button)) {
         event.preventDefault(); event.stopImmediatePropagation();
       }
