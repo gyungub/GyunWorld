@@ -13,9 +13,17 @@ window.GyunAbyss = {
     this.camera();GyunGame.renderPlayer();GyunGame.updateMinimap();this.showToast("남부 심연에 도착했습니다. 북쪽길은 수도로 돌아가는 길입니다.");
   },
   renderHub(){
-    const map=document.getElementById("worldMap");
+    const map=document.getElementById("worldMap"),player=document.getElementById("player");
+    // 맵을 다시 그리기 전에 주인공 DOM을 보존한다.
+    player?.remove();
     map.innerHTML='<div class="abyss-region"><div class="abyss-skyline"></div><header class="abyss-header"><small>THE SOUTHERN ABYSS · SAFE REFUGE</small><strong>남부 심연 · 잔불 거점</strong><span>무너진 길 끝에 남겨진 작은 마을, 그리고 세 갈래의 낡은 길</span></header><div class="abyss-road north"></div><div class="abyss-road main"></div><div class="abyss-road cross"></div><div class="abyss-square"><div class="abyss-brazier"></div></div>'+GyunAbyssData.buildings.map(b=>'<div class="abyss-building '+b.kind+'" data-abyss-building="'+b.id+'" style="left:'+b.x+'px;top:'+b.y+'px;width:'+b.w+'px;height:'+b.h+'px"><b>'+b.name+'</b><small>'+b.label+'</small></div>').join("")+'<div class="abyss-npc-layer" id="abyssNpcLayer"></div><button class="abyss-north-gate" id="abyssNorthGate"><b>북쪽길 · 아르덴 귀환</b><small>THE WAY BACK · E</small></button><button class="abyss-branch-gate west" data-abyss-branch="ashen_quarter"><b>잿빛 거주구</b><small>ABANDONED QUARTER</small></button><button class="abyss-branch-gate east" data-abyss-branch="sunken_chapel"><b>가라앉은 예배당</b><small>SUNKEN CHAPEL</small></button><button class="abyss-branch-gate south" data-abyss-branch="rebel_hideout"><b>반균파 은신처</b><small>HIDDEN ROUTE</small></button><div id="abyssPlayerLayer"></div></div>';
     map.style.position="absolute";map.style.width=this.width+"px";map.style.height=this.height+"px";map.style.overflow="hidden";
+    const playerLayer=document.getElementById("abyssPlayerLayer");
+    if(player&&playerLayer){
+      playerLayer.style.cssText="position:absolute;inset:0;z-index:60;pointer-events:none";
+      player.style.zIndex="70";player.style.display="block";player.style.visibility="visible";player.style.opacity="1";
+      playerLayer.appendChild(player);
+    }
     GyunAbyssNPCs.render(document.getElementById("abyssNpcLayer"));
     document.getElementById("abyssNorthGate").onclick=()=>this.leave();
     map.querySelectorAll("[data-abyss-branch]").forEach(el=>el.onclick=()=>this.enterBranch(el.dataset.abyssBranch));
@@ -24,9 +32,16 @@ window.GyunAbyss = {
   enterBranch(id){
     const branch=GyunAbyssData.branches.find(b=>b.id===id);if(!branch)return;
     this.branch=branch;if(id==="rebel_hideout"){this.mode="hideout";this.width=GyunAbyssHideoutData.width;this.height=GyunAbyssHideoutData.height;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=1500;GyunGame.player.y=420;GyunAbyssHideout.render();const loc=document.querySelector(".game-location");if(loc)loc.textContent="ANTI-GYUN · UNDERGROUND HEADQUARTERS";this.camera();GyunGame.renderPlayer();this.showToast("반균파 지하 본부에 진입했습니다.");return;}this.mode="branch";this.width=2400;this.height=1800;GyunGame.mapWidth=this.width;GyunGame.mapHeight=this.height;GyunGame.player.x=950;GyunGame.player.y=1280;
-    const map=document.getElementById("worldMap");
+    const map=document.getElementById("worldMap"),player=document.getElementById("player");
+    // 지형 교체 과정에서 주인공 요소가 삭제되지 않도록 먼저 분리한다.
+    player?.remove();
     map.innerHTML='<div class="abyss-branch-map" style="--branch-glow:'+branch.color+';--branch-accent:'+branch.accent+'"><div class="branch-path"></div><header class="abyss-header"><small>'+branch.tag+'</small><strong>'+branch.name+'</strong><span>'+branch.description+'</span></header><button class="branch-return" id="abyssBranchReturn">← 잔불 거점으로</button><div class="branch-landmark" style="left:700px;top:410px">'+branch.subtitle+'</div>'+branch.spots.map(s=>'<button class="abyss-search-point" data-abyss-spot="'+s.id+'" style="left:'+s.x+'px;top:'+s.y+'px">'+s.name+' · 조사</button>').join("")+'<div id="abyssPlayerLayer"></div></div>';
-    document.getElementById("abyssPlayerLayer").appendChild(document.getElementById("player"));
+    const playerLayer=document.getElementById("abyssPlayerLayer");
+    if(player&&playerLayer){
+      playerLayer.style.cssText="position:absolute;inset:0;z-index:60;pointer-events:none";
+      player.style.zIndex="70";player.style.display="block";player.style.visibility="visible";player.style.opacity="1";
+      playerLayer.appendChild(player);
+    }
     document.getElementById("abyssBranchReturn").onclick=()=>this.returnHub();
     map.querySelectorAll("[data-abyss-spot]").forEach(el=>el.onclick=()=>this.inspectSpot(el.dataset.abyssSpot,el));
     const loc=document.querySelector(".game-location");if(loc)loc.textContent="SOUTHERN ABYSS · "+branch.name.toUpperCase();
