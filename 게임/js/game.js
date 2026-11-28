@@ -1447,7 +1447,7 @@ const GyunWestDistrict = {
         for (const spot of this.spots) {
             const d = Math.hypot(p.x - spot.x, p.y - spot.y);
             if (d <= spot.radius && d < distance) {
-                nearest = spot;
+                nearest = { ...spot, distance: d };
                 distance = d;
             }
         }
@@ -1460,7 +1460,7 @@ const GyunWestDistrict = {
         for (const npc of this.npcs) {
             const d = Math.hypot(p.x - npc.x, p.y - npc.y);
             if (d < distance) {
-                nearest = npc;
+                nearest = { ...npc, distance: d };
                 distance = d;
             }
         }
@@ -1471,10 +1471,10 @@ const GyunWestDistrict = {
         if (!interaction) return;
         const spot = this.getNearbySpot();
         const npc = this.getNearbyNpc();
-        if (spot && (!npc || spot.radius < 125)) {
-            interaction.innerHTML = "<strong>E</strong> 키를 눌러 " + spot.name + " 이용";
-        } else if (npc) {
+        if (npc && (!spot || npc.distance < spot.distance)) {
             interaction.innerHTML = "<strong>E</strong> 키를 눌러 " + npc.name + "과 대화";
+        } else if (spot) {
+            interaction.innerHTML = "<strong>E</strong> 키를 눌러 " + spot.name + " 이용";
         } else {
             interaction.textContent = "시민·상업 지구를 자유롭게 둘러보세요.";
         }
@@ -1516,7 +1516,7 @@ const GyunWestDistrict = {
     interact() {
         const spot = this.getNearbySpot();
         const npc = this.getNearbyNpc();
-        if (!spot && npc) {
+        if (npc && (!spot || npc.distance < spot.distance)) {
             this.talkToNpc(npc);
             return;
         }
@@ -1640,7 +1640,7 @@ const GyunWestDistrict = {
         const places = ["햇살 찻집", "공동 정원", "아르덴 기록관"];
         const target = places[Math.floor(Math.random() * places.length)];
         const options = places.slice().sort(() => Math.random() - 0.5);
-        this.showPanel("배달 의뢰", "토마가 봉투를 건넸어요. 이 편지를 어디로 배달해야 할까요?", options.map(place => ({
+        this.showPanel("배달 의뢰", "봉투에 적힌 수취처는 '" + target + "'입니다. 알맞은 장소를 골라 배달해 주세요.", options.map(place => ({
             label: place,
             run: () => {
                 if (place === target) {
@@ -1723,7 +1723,7 @@ const GyunWestDistrict = {
             this.message("공연 종료", "세 번 중 " + score + "번 박자를 맞혔어요. 다음 공연도 기대할게요!");
             return;
         }
-        this.showPanel("거리 공연", "연주자의 박자를 따라 해 보세요! (" + (round + 1) + "/3)", pattern.map((sound, i) => ({
+        this.showPanel("거리 공연", "이번 박자는 '" + pattern[order[round]] + "'입니다. 같은 소리를 선택하세요! (" + (round + 1) + "/3)", pattern.map((sound, i) => ({
             label: sound,
             run: () => this.musicRound(round + 1, score + (i === order[round] ? 1 : 0), pattern, order)
         })));
