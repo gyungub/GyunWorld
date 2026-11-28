@@ -29,11 +29,11 @@ window.GyunHuntField = {
   const p=GyunGame.player;p.x=1150;p.y=1320;p.hp=Math.max(1,Number(p.hp)||100);p.moving=false;
   const trees=[[180,280],[430,430],[720,260],[900,560],[1500,260],[1810,430],[2080,260],[300,1200],[600,1430],[1600,1390],[1980,1200],[2200,900],[250,820],[1900,700]];
   const ruins=[[350,650],[1450,600],[700,1080],[1770,1030],[1120,250]];
-  map.innerHTML='<div class="hunt-field"><div class="hunt-field-title"><small>EASTERN FRONTIER / HUNTING TERRITORY</small><strong>'+zone.name+'</strong></div><div class="hunt-field-path h"></div><div class="hunt-field-path v"></div>'+trees.map(t=>'<i class="hunt-field-tree" style="left:'+t[0]+'px;top:'+t[1]+'px"></i>').join("")+ruins.map(t=>'<i class="hunt-field-ruin" style="left:'+t[0]+'px;top:'+t[1]+'px"></i>').join("")+'<div id="huntMobLayer"></div><div id="huntFieldPlayerLayer"></div><div class="hunt-field-top"><button data-field="map">지역 변경</button><button data-field="leave">수도 귀환</button></div><div class="hunt-field-hud"><div class="hunt-field-vitals" id="huntVitals"></div><div class="hunt-field-actions"><button data-fight="attack">⚔ 공격<span>J · 가까운 적</span></button><button data-fight="skill">✦ 강타<span>K · 범위 공격</span></button><button data-fight="dodge">➤ 회피<span>L · 짧은 무적</span></button><button data-fight="potion">♥ 물약<span>회복</span></button></div><div class="hunt-field-log" id="huntLog"></div></div></div>';
+  map.innerHTML='<div class="hunt-field hunt-zone-'+zone.id+'"><div class="hunt-field-title"><small>EASTERN FRONTIER / HUNTING TERRITORY</small><strong>'+zone.name+'</strong></div><div class="hunt-field-path h"></div><div class="hunt-field-path v"></div>'+trees.map(t=>'<i class="hunt-field-tree" style="left:'+t[0]+'px;top:'+t[1]+'px"></i>').join("")+ruins.map(t=>'<i class="hunt-field-ruin" style="left:'+t[0]+'px;top:'+t[1]+'px"></i>').join("")+'<div id="huntMobLayer"></div><div id="huntFieldPlayerLayer"></div><div class="hunt-field-top"><button data-field="map">지역 변경</button><button data-field="leave">수도 귀환</button></div><div class="hunt-field-hud"><div class="hunt-field-vitals" id="huntVitals"></div><div class="hunt-field-actions"><button data-fight="attack">⚔ 공격<span>J · 가까운 적</span></button><button data-fight="skill">✦ 강타<span>K · 범위 공격</span></button><button data-fight="dodge">➤ 회피<span>L · 짧은 무적</span></button><button data-fight="potion">♥ 물약<span>회복</span></button></div><div class="hunt-field-log" id="huntLog"></div></div></div>';
   document.getElementById("huntFieldPlayerLayer").appendChild(player);
   const layer=document.getElementById("huntMobLayer");
   const ids=zone.monsterIds;
-  for(let i=0;i<9;i++)this.spawn(ids[i%ids.length],350+(i%3)*690,430+Math.floor(i/3)*360,false);
+  for(let i=0;i<12;i++)this.spawn(ids[i%ids.length],300+(i%4)*560,420+Math.floor(i/4)*380,false);
   this.spawn(zone.bossId,1850,430,true);
   const root=document.querySelector(".hunt-field");root.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.fight)this.action(b.dataset.fight);if(b.dataset.field==="map")this.openZoneSelect();if(b.dataset.field==="leave")this.leave();});
   this.renderEnemies();this.renderHud();GyunGame.updateCamera();GyunGame.renderPlayer();this.addLog(zone.name+"에 진입했다. 주변의 적을 찾아라.");
@@ -41,7 +41,7 @@ window.GyunHuntField = {
  spawn(id,x,y,boss){
   const base=this.data.monsters.find(m=>m.id===id);if(!base)return;
   const scale=this.difficulty.scale;
-  this.enemies.push({id:base.id,name:base.name,glyph:base.glyph,color:base.color,boss:!!boss,hp:Math.floor(base.hp*scale),maxHp:Math.floor(base.hp*scale),atk:Math.floor(base.atk*scale),def:Math.floor(base.def*scale),exp:base.exp,coins:base.coins,element:base.element,drop:base.drop||[],x,y,alive:true,attackAt:0,respawnAt:0,aggro:false});
+  this.enemies.push({id:base.id,name:base.name,glyph:base.glyph,color:base.color,boss:!!boss,hp:Math.floor(base.hp*scale),maxHp:Math.floor(base.hp*scale),atk:Math.floor(base.atk*scale),def:Math.floor(base.def*scale),exp:base.exp,coins:base.coins,element:base.element,drop:base.drop||[],x,y,homeX:x,homeY:y,alive:true,attackAt:0,respawnAt:0,aggro:false});
  },
  renderEnemies(){
   const layer=document.getElementById("huntMobLayer");if(!layer)return;
@@ -64,13 +64,14 @@ window.GyunHuntField = {
   this.renderEnemies();this.renderHud();
  },
  hitNearest(mult,range,area){
-  const p=GyunGame.player;const targets=this.enemies.filter(e=>e.alive&&Math.hypot(e.x-p.x,e.y-p.y)<=range).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));
+  const p=GyunGame.player;const facing={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[p.direction]||[0,1];
+  const targets=this.enemies.filter(e=>{if(!e.alive)return false;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);if(d>range)return false;if(!area&&d>0&&(dx*facing[0]+dy*facing[1])/d<-.15)return false;return true;}).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));
   if(!targets.length){this.addLog("사정거리 안에 몬스터가 없다.");return;}
   const selected=area?targets.slice(0,4):targets.slice(0,1);
   selected.forEach(e=>{const crit=Math.random()<.12;const raw=(22+(this.profile?.level||1)*13)*mult*(.88+Math.random()*.24)*(crit?1.7:1);const dmg=Math.max(1,Math.floor(raw-e.def));e.hp=Math.max(0,e.hp-dmg);this.addLog((crit?"치명타! ":"")+e.name+"에게 "+dmg+" 피해.");if(e.hp<=0)this.kill(e);});
  },
  kill(e){
-  e.alive=false;const p=this.profile||{};const reward=this.difficulty.reward;
+  e.alive=false;e.respawnAt=e.boss?0:performance.now()+9000;const p=this.profile||{};const reward=this.difficulty.reward;
   if(window.GyunHunt){GyunHunt.profile=p;GyunHunt.addExperience(Math.floor(e.exp*reward));p.totalKills++;p.daily.kills++;p.bestiary[e.id]=(p.bestiary[e.id]||0)+1;if(!p.materials[e.drop[0]])p.materials[e.drop[0]]=0;p.materials[e.drop[0]]++;GyunHunt.saveProfile();}
   GyunGame.addCoins(Math.floor(e.coins*reward));this.addLog(e.name+" 처치! 경험치와 G, 재료 획득.");
   if(e.boss){if(window.GyunHunt){p.totalClears++;p.daily.clears++;if(!p.unlockedZones.includes(this.zone.id))p.unlockedZones.push(this.zone.id);const next=this.data.zones[this.data.zones.findIndex(z=>z.id===this.zone.id)+1];if(next&&!p.unlockedZones.includes(next.id))p.unlockedZones.push(next.id);GyunHunt.saveProfile();}this.addLog("지역 보스 토벌 성공! 다음 사냥터가 열릴 수 있다.");}
@@ -79,10 +80,10 @@ window.GyunHuntField = {
  tick(){
   if(!this.active||!this.zone)return;const p=GyunGame.player,now=performance.now();let dx=0,dy=0;
   if(GyunGame.keys.w||GyunGame.keys.arrowup)dy--;if(GyunGame.keys.s||GyunGame.keys.arrowdown)dy++;if(GyunGame.keys.a||GyunGame.keys.arrowleft)dx--;if(GyunGame.keys.d||GyunGame.keys.arrowright)dx++;
-  p.moving=!!(dx||dy);if(p.moving){const n=Math.hypot(dx,dy);dx/=n;dy/=n;const speed=GyunGame.keys.shift?p.runSpeed:p.speed;const delta=Math.min(GyunGame.deltaTime||16.67,50)/16.67;p.x+=dx*speed*delta;p.y+=dy*speed*delta;}
+  p.moving=!!(dx||dy);if(p.moving){const n=Math.hypot(dx,dy);dx/=n;dy/=n;if(Math.abs(dx)>Math.abs(dy))p.direction=dx>0?'right':'left';else p.direction=dy>0?'down':'up';const speed=GyunGame.keys.shift?p.runSpeed:p.speed;const delta=Math.min(GyunGame.deltaTime||16.67,50)/16.67;p.x+=dx*speed*delta;p.y+=dy*speed*delta;}
   p.x=Math.max(60,Math.min(2240,p.x));p.y=Math.max(100,Math.min(1600,p.y));
   if(GyunGame.keys.j)this.action("attack");if(GyunGame.keys.k)this.action("skill");if(GyunGame.keys.l)this.action("dodge");
-  this.enemies.forEach(e=>{if(!e.alive)return;const d=Math.hypot(p.x-e.x,p.y-e.y);if(d<430){e.aggro=true;if(d>68){e.x+=(p.x-e.x)/d*1.15;e.y+=(p.y-e.y)/d*1.15;}else if(now-e.attackAt>1500){e.attackAt=now;if(now>this.dodgeUntil){const dmg=Math.max(1,Math.floor(e.atk-(p.defense||0)*.35));p.hp=Math.max(0,(p.hp||p.maxHp||100)-dmg);this.addLog(e.name+"의 공격! "+dmg+" 피해.");}else this.addLog("회피 성공!");}}});
+  this.enemies.forEach(e=>{if(!e.alive){if(!e.boss&&e.respawnAt&&now>=e.respawnAt){e.alive=true;e.hp=e.maxHp;e.x=e.homeX;e.y=e.homeY;e.respawnAt=0;this.addLog(e.name+'이(가) 다시 나타났다.');}return;}const d=Math.hypot(p.x-e.x,p.y-e.y);if(d<430){e.aggro=true;if(d>68){e.x+=(p.x-e.x)/d*1.15;e.y+=(p.y-e.y)/d*1.15;}else if(now-e.attackAt>(e.boss?1150:1650)){e.attackAt=now;if(now>this.dodgeUntil){const dmg=Math.max(1,Math.floor(e.atk-(p.defense||0)*.35));p.hp=Math.max(0,(p.hp||p.maxHp||100)-dmg);this.addLog(e.name+"의 공격! "+dmg+" 피해.");}else this.addLog("회피 성공!");}}});
   this.elapsed++;if(this.elapsed%8===0){this.renderEnemies();this.renderHud();}
   GyunGame.updateCamera();GyunGame.renderPlayer();if(p.hp<=0){p.hp=Math.max(1,Math.floor((p.maxHp||100)*.35));p.x=1150;p.y=1320;this.addLog("전투 불능! 야영지에서 체력을 일부 회복했다.");}
  },
