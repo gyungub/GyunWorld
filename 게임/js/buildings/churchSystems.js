@@ -1276,16 +1276,98 @@
         const relation = this.getRelationship(npcId);
         const relationRank = this.getRelationshipRank(npcId);
 
-        const options = [
-            {
-                label: "퀘스트 확인",
-                action: () => this.openQuestMenu(npcId)
-            },
-            {
-                label: "대화 기록 확인",
-                action: () => this.showDialogueHistory(npcId)
+        const options = [];
+
+        // 접수 담당자: 현재 대화 시스템에서 신도 가입 기능 연결
+        if (npcId === "receptionist") {
+            if (!this.data.joined) {
+                options.push({
+                    label: "균교 신도로 가입하기",
+                    action: () => {
+                        const success = this.join();
+
+                        if (success) {
+                            this.refreshDoorLocks();
+
+                            this.addDialogueHistory(
+                                npcId,
+                                profile.name,
+                                "균교 신도 등록이 완료되었습니다."
+                            );
+
+                            this.showDialogue(
+                                npcId,
+                                "신도 등록이 완료되었습니다. 이제 균교의 신입 신도로 활동할 수 있습니다.\n\n기본 시설을 이용하고 활동을 통해 경험치를 쌓아 계급을 올려 보십시오.",
+                                [
+                                    {
+                                        label: "확인",
+                                        action: () => this.openNPCMenu(npcId)
+                                    },
+                                    {
+                                        label: "대화 종료",
+                                        action: () => this.closeDialogue()
+                                    }
+                                ]
+                            );
+                        } else {
+                            this.showDialogue(
+                                npcId,
+                                "이미 균교에 등록된 신도입니다.",
+                                [
+                                    {
+                                        label: "확인",
+                                        action: () => this.openNPCMenu(npcId)
+                                    }
+                                ]
+                            );
+                        }
+                    }
+                });
+
+                options.push({
+                    label: "균교에 대해 알아보기",
+                    action: () => this.showDialogue(
+                        npcId,
+                        "균교는 균을 중심으로 형성된 종교 조직입니다. 신도로 등록하면 계급과 활동 기록에 따라 이용할 수 있는 시설이 늘어납니다.",
+                        [
+                            {
+                                label: "돌아가기",
+                                action: () => this.openNPCMenu(npcId)
+                            }
+                        ]
+                    )
+                });
+            } else {
+                const nextRank = this.getNextRank();
+
+                options.push({
+                    label: "내 신도 등록 정보 확인",
+                    action: () => this.showDialogue(
+                        npcId,
+                        `등록 상태: 완료\n현재 계급: ${this.getRankName()}\n보유 EXP: ${this.data.exp}\n다음 계급: ${nextRank ? nextRank.name : "최고 계급"}\n승급 진행도: ${this.getRankProgress()}%`,
+                        [
+                            {
+                                label: "돌아가기",
+                                action: () => this.openNPCMenu(npcId)
+                            }
+                        ]
+                    )
+                });
             }
-        ];
+        }
+
+        if (this.data.joined) {
+            options.push(
+                {
+                    label: "퀘스트 확인",
+                    action: () => this.openQuestMenu(npcId)
+                },
+                {
+                    label: "대화 기록 확인",
+                    action: () => this.showDialogueHistory(npcId)
+                }
+            );
+        }
 
         if (
             this.data.rank >= 2 &&
