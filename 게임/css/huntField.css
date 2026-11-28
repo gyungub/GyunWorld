@@ -59,3 +59,12 @@
 .hunt-zone-red_canyon .hunt-field-path{background:#87513c;border-color:#c17b56}
 .hunt-zone-crystal_cave .hunt-field-path{background:#397284;border-color:#82c5d2}
 .hunt-zone-sealed_depths .hunt-field-path,.hunt-zone-rift_nexus .hunt-field-path{background:#51465e;border-color:#a48cb8}
+
+/* Screen-fixed hunting controls. */
+.hunt-screen-controls{position:absolute;inset:0;z-index:120;pointer-events:none}
+.hunt-screen-controls .hunt-field-top{position:absolute;top:18px;right:22px;display:flex;gap:8px;pointer-events:auto}
+.hunt-screen-controls .hunt-field-actions{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;pointer-events:auto}
+.hunt-screen-controls .hunt-field-log{position:absolute;left:18px;bottom:18px;width:230px;max-height:100px;overflow:hidden;padding:9px 11px;background:#101a19df;border:1px solid #8f9b7b;border-radius:8px;font-size:11px;line-height:1.5;pointer-events:none}
+.hunt-screen-controls .hunt-field-top button,.hunt-screen-controls .hunt-field-actions button{pointer-events:auto}
+.hunt-field-vitals{display:none!important}
+@media(max-width:760px){.hunt-screen-controls .hunt-field-top{top:8px;right:8px}.hunt-screen-controls .hunt-field-actions{bottom:8px;gap:4px;flex-wrap:wrap;width:calc(100% - 12px)}.hunt-screen-controls .hunt-field-actions button{padding:8px 10px}.hunt-screen-controls .hunt-field-log{display:none}}
