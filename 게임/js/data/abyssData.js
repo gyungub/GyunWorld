@@ -1,25 +1,22 @@
-/* GYUNWORLD / SOUTHERN ABYSS DATA */
+/* GYUNWORLD · SOUTHERN ABYSS REGION DATA */
 window.GyunAbyssData = {
   branches: [
-    {id:"black_ravine",name:"검은 협곡",subtitle:"부서진 대지의 첫 관문",level:35,color:"#514b63",unlocked:true,description:"균열에서 흘러나온 어둠이 협곡 전체를 뒤덮었다.",monsters:[
-      {id:"abyss_hound",name:"심연 사냥개",glyph:"狼",hp:1850,atk:92,def:24,exp:180,coins:85,drop:"심연의 송곳니",color:"#9b83b8"},
-      {id:"rift_guard",name:"균열 수호병",glyph:"♜",hp:2600,atk:118,def:42,exp:250,coins:110,drop:"균열 파편",color:"#8d91b4"},
-      {id:"shade_wisp",name:"그림자 도깨비불",glyph:"✦",hp:1450,atk:105,def:16,exp:210,coins:95,drop:"응축된 어둠",color:"#b48ad8"}
-    ],boss:{id:"ravine_warden",name:"협곡의 파수자",glyph:"♛",hp:14500,atk:185,def:68,exp:2200,coins:1800,drop:"파수자의 핵",color:"#d7a9ff"}},
-    {id:"forgotten_channel",name:"망각의 수로",subtitle:"기억이 가라앉는 지하 수로",level:42,color:"#315d67",unlocked:false,description:"오래전 버려진 수로. 물 아래에서 무언가 움직인다.",monsters:[
-      {id:"drowned_knight",name:"침식된 기사",glyph:"⚔",hp:3300,atk:155,def:58,exp:310,coins:140,drop:"침식된 갑편",color:"#78b9c4"},
-      {id:"deep_eel",name:"심층 전류뱀",glyph:"ϟ",hp:2350,atk:178,def:34,exp:290,coins:135,drop:"전류 비늘",color:"#75d6d0"},
-      {id:"memory_leech",name:"기억 포식자",glyph:"◉",hp:2800,atk:165,def:46,exp:330,coins:150,drop:"망각의 점액",color:"#9bd4cf"}
-    ],boss:{id:"channel_keeper",name:"수로의 망각자",glyph:"♜",hp:23500,atk:245,def:92,exp:3600,coins:2600,drop:"망각의 심장",color:"#8fe4df"}},
-    {id:"crimson_fissure",name:"핏빛 균열",subtitle:"붉은 빛이 맥동하는 전장",level:50,color:"#713b48",unlocked:false,description:"균열의 열기가 땅을 갈라놓았다. 살아남은 것들은 모두 사납다.",monsters:[
-      {id:"blood_reaver",name:"혈흔 약탈자",glyph:"†",hp:4300,atk:215,def:72,exp:390,coins:180,drop:"응고된 혈정",color:"#e77b83"},
-      {id:"ember_colossus",name:"잿불 거체",glyph:"♟",hp:6200,atk:245,def:105,exp:470,coins:220,drop:"홍염의 핵",color:"#f0a36f"},
-      {id:"scarlet_moth",name:"홍련 나방",glyph:"✹",hp:3600,atk:230,def:54,exp:420,coins:195,drop:"붉은 날개가루",color:"#ff9eae"}
-    ],boss:{id:"fissure_regent",name:"균열의 혈왕",glyph:"♛",hp:36000,atk:330,def:138,exp:6200,coins:4200,drop:"혈왕의 심장",color:"#ff7d91"}},
-    {id:"abyssal_throne",name:"심연 왕좌",subtitle:"모든 어둠이 모이는 최심부",level:60,color:"#29263e",unlocked:false,description:"심연의 가장 깊은 곳. 이곳의 왕좌는 아직 비어 있지 않다.",monsters:[
-      {id:"void_executioner",name:"공허 집행자",glyph:"⚒",hp:7800,atk:310,def:120,exp:620,coins:280,drop:"공허의 주괴",color:"#b5a0e8"},
-      {id:"abyss_priest",name:"심연 사제",glyph:"☠",hp:6100,atk:355,def:88,exp:590,coins:265,drop:"검은 성흔",color:"#c18be0"},
-      {id:"null_beast",name:"무의 짐승",glyph:"獣",hp:9200,atk:330,def:145,exp:700,coins:320,drop:"무의 파편",color:"#8f83c9"}
-    ],boss:{id:"throne_abyss",name:"심연의 왕",glyph:"♛",hp:62000,atk:430,def:185,exp:12000,coins:8500,drop:"심연왕의 핵",color:"#e0c6ff"}}
+    {id:"ashen_quarter",name:"잿빛 거주구",tag:"ABANDONED QUARTER",subtitle:"버려진 집과 아직 꺼지지 않은 등불",description:"심연이 내려앉기 전 사람들이 살던 마을. 떠난 사람들의 흔적과 잠긴 창고가 남아 있다.",color:"#a18b82",accent:"#d6aa83",spots:[{id:"storehouse",name:"봉인된 창고",x:1420,y:570,kind:"search"},{id:"old_well",name:"마른 우물",x:520,y:1030,kind:"lore"}]},
+    {id:"sunken_chapel",name:"가라앉은 예배당",tag:"SUNKEN CHAPEL",subtitle:"부서진 종탑 아래 남은 기도",description:"균교의 오래된 예배당. 지금은 누구의 기도도 닿지 않는다고 한다.",color:"#6f91a0",accent:"#a9d5d8",spots:[{id:"bell",name:"부서진 종탑",x:1450,y:470,kind:"lore"},{id:"altar",name:"침수된 제단",x:920,y:1080,kind:"search"}]},
+    {id:"rebel_hideout",name:"반균파 은신처",tag:"ANTI-GYUN HIDEOUT",subtitle:"균교의 감시를 피해 모인 사람들",description:"반균파가 임시 거점으로 삼은 지하 은신처. 이곳의 사람들은 모두 같은 생각을 하지는 않는다.",color:"#9a6b68",accent:"#d28c84",spots:[{id:"map_table",name:"작전 지도",x:960,y:530,kind:"lore"},{id:"supply",name:"보급 상자",x:1470,y:1040,kind:"search"}]}
+  ],
+  npcs: [
+    {id:"merchant",name:"떠돌이 상인",role:"상인",x:500,y:690,look:"merchant",line:"이런 곳까지 손님이 오다니. 필요한 게 있으면 말해 봐요."},
+    {id:"mira",name:"미라",role:"여관 주인",x:1190,y:930,look:"resident",line:"여관은 작고 낡았지만, 적어도 오늘 밤은 안전할 거예요."},
+    {id:"watcher",name:"북쪽 길잡이",role:"길 안내인",x:950,y:220,look:"guard",line:"북쪽길은 수도로 돌아가는 유일한 안전 통로예요. 길을 잃지 마세요."},
+    {id:"rebel_scout",name:"반균파 정찰병",role:"반균파",x:1480,y:730,look:"rebel",line:"우릴 적으로 단정하지 마. 여기 있는 사람들은 각자 다른 이유로 균교를 떠났어."},
+    {id:"old_priest",name:"떠난 사제",role:"전직 사제",x:760,y:1190,look:"priest",line:"믿음이 사라진 건 아니오. 다만, 그 이름을 입에 올리기 어려워졌을 뿐."}
+  ],
+  buildings: [
+    {id:"inn",name:"잔불 여관",x:1030,y:790,w:300,h:205,kind:"inn",label:"THE LAST EMBER"},
+    {id:"shop",name:"떠돌이 상점",x:330,y:500,w:250,h:170,kind:"shop",label:"TRAVELER'S GOODS"},
+    {id:"workshop",name:"폐쇄된 공방",x:1450,y:370,w:260,h:175,kind:"workshop",label:"SEALED WORKSHOP"},
+    {id:"chapel",name:"낡은 예배당",x:300,y:1040,w:300,h:210,kind:"chapel",label:"OLD CHAPEL"},
+    {id:"hideout",name:"지하 은신처 입구",x:1440,y:960,w:290,h:180,kind:"hideout",label:"NO FLAGS · NO GODS"}
   ]
 };
