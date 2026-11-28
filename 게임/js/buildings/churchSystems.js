@@ -408,6 +408,11 @@
             Object.prototype.hasOwnProperty.call(rawQuests, key)
         );
 
+        const rawG = Number(saved.g);
+        const churchWallet = Number.isFinite(rawG)
+            ? Math.max(0, rawG)
+            : 0;
+
         const questData = {
             active:
                 rawQuests.active &&
@@ -568,7 +573,7 @@
         return {
             ...base,
 
-            g: Math.max(0, Number(saved.g) || 0),
+            g: churchWallet,
 
             npcRelations:
                 saved.npcRelations &&
