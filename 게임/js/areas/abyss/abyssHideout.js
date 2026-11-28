@@ -3,6 +3,8 @@ window.GyunAbyssHideout = {
   active:false,
   render(){
     const map=document.getElementById("worldMap"),data=GyunAbyssHideoutData,player=document.getElementById("player");
+    // 잠결의 은신실 입구에서 시작해 창립자를 바로 확인할 수 있게 한다.
+    GyunGame.player.x=1115;GyunGame.player.y=700;GyunGame.player.direction="up";GyunGame.player.moving=false;
     map.innerHTML='<div class="abyss-hideout"><div class="hideout-floor"></div><div class="hideout-wall outer"></div><div class="hideout-corridor horizontal"></div><div class="hideout-corridor vertical"></div><div class="hideout-corridor upper"></div><div class="hideout-corridor lower"></div>'+data.rooms.map(r=>'<button class="hideout-room '+r.id+'" data-hideout-room="'+r.id+'" style="left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px"><b>'+r.name+'</b><small>'+r.tag+'</small><span>'+r.desc+'</span></button>').join("")+'<div class="hideout-console"></div><div class="hideout-lamp l1"></div><div class="hideout-lamp l2"></div><div class="hideout-lamp l3"></div><div class="hideout-lamp l4"></div><div class="hideout-lamp l5"></div><div class="hideout-lamp l6"></div><div class="hideout-npc-layer" id="hideoutNpcLayer"></div><div id="abyssPlayerLayer"></div></div>';
     map.style.width=data.width+"px";map.style.height=data.height+"px";map.style.overflow="hidden";
     const layer=document.getElementById("hideoutNpcLayer");
