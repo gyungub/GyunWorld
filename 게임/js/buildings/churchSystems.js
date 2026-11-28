@@ -733,7 +733,16 @@
 
 
     C.createDialogueUI = function () {
-        if (document.getElementById("gyunDialogue")) return;
+        const gameScreen = document.getElementById("gameScreen");
+        const dialogueHost = gameScreen?.querySelector(".game-client") || gameScreen || document.body;
+        const existingOverlay = document.getElementById("gyunDialogue");
+        if (existingOverlay) {
+            if (existingOverlay.parentElement !== dialogueHost) {
+                dialogueHost.appendChild(existingOverlay);
+            }
+            this.dialogueOverlay = existingOverlay;
+            return;
+        }
 
         const style = document.createElement("style");
         style.id = "gyunDialogueStyle";
@@ -742,7 +751,7 @@
             #gyunDialogue {
                 position: fixed;
                 inset: 0;
-                z-index: 10000;
+                z-index: 999999;
                 display: none;
                 align-items: flex-end;
                 justify-content: center;
@@ -995,7 +1004,7 @@
             </div>
         `;
 
-        document.body.appendChild(overlay);
+        dialogueHost.appendChild(overlay);
 
         overlay.querySelector(".dialogue-close")
             .addEventListener("click", () => this.closeDialogue());
