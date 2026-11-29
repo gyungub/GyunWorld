@@ -120,7 +120,7 @@
       }
       /* Portrait bottom-right corner touches the dialogue panel's top-right corner. */
       #gyunDialogue .dialogue-panel {
-        position:relative!important; z-index:3!important; width:100%!important;
+        position:relative!important; z-index:3!important; width:min(850px,72%)!important;
         margin:0 auto!important; overflow:visible!important;
       }
       #gyunDialogue .dialogue-player-portrait,
