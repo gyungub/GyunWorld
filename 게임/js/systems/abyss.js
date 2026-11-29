@@ -110,10 +110,49 @@ window.GyunAbyss = {
       portrait.alt="잠결";
       portrait.decoding="async";
       portrait.onerror=()=>{portrait.remove();console.error("[GyunWorld] 잠결 초상화 파일을 불러오지 못했습니다:",portrait.src);};
-      portrait.onload=()=>portrait.classList.add("is-loaded");
       const dialog=layer.querySelector(".game-dialog");
-      // Absolute positioning keeps the dialogue box's original size and position.
-      dialog.appendChild(portrait);
+
+      // Anchor the portrait to the rendered dialogue box, not to a guessed CSS parent.
+      // The image lives directly under body so transformed game containers cannot
+      // change the fixed-position coordinate system.
+      const placePortrait=()=>{
+        if(!dialog.isConnected || !portrait.isConnected) return;
+        const rect=dialog.getBoundingClientRect();
+        const width=Math.min(440,window.innerWidth*0.35);
+        const height=Math.min(690,window.innerHeight*0.78);
+        portrait.style.position="fixed";
+        portrait.style.width=width+"px";
+        portrait.style.height=height+"px";
+        portrait.style.maxWidth="none";
+        portrait.style.maxHeight="none";
+        portrait.style.left=(rect.right-width)+"px";
+        portrait.style.top=(rect.top-height)+"px";
+        portrait.style.right="auto";
+        portrait.style.bottom="auto";
+        portrait.style.transform="none";
+        portrait.style.objectFit="contain";
+        portrait.style.objectPosition="bottom right";
+        portrait.style.zIndex="1000000";
+        portrait.style.opacity="1";
+        portrait.style.pointerEvents="none";
+      };
+      document.body.appendChild(portrait);
+      portrait.addEventListener("load",placePortrait,{once:true});
+      const resizeObserver=typeof ResizeObserver!=="undefined" ? new ResizeObserver(placePortrait) : null;
+      resizeObserver?.observe(dialog);
+      window.addEventListener("resize",placePortrait);
+      const cleanupObserver=new MutationObserver(()=>{
+        if(!dialog.isConnected){
+          portrait.remove();
+          resizeObserver?.disconnect();
+          cleanupObserver.disconnect();
+          window.removeEventListener("resize",placePortrait);
+        } else {
+          placePortrait();
+        }
+      });
+      cleanupObserver.observe(layer,{childList:true,subtree:true});
+      placePortrait();
     }
     const wrap=layer.querySelector(".abyss-panel-actions");actions.forEach(a=>{const b=document.createElement("button");b.className="game-dialog-close";b.textContent=a.label;b.onclick=()=>{layer.innerHTML="";GyunGame.dialogOpen=false;a.run();};wrap.appendChild(b);});
   },
