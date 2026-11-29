@@ -79,8 +79,8 @@
 /* Jamgyeol dialogue portrait: render as a sibling of the panel on the right */
 #dialogLayer .gyun-jamgyeol-portrait {
   position:absolute!important;
-  right:2.5vw!important;
-  bottom:350px!important;
+  right:calc(2.5vw + 20px)!important;
+  bottom:370px!important;
   width:auto!important;
   height:min(78vh,760px)!important;
   max-width:38vw!important;
