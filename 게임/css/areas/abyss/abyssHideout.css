@@ -76,17 +76,8 @@
 .abyss-hideout .hideout-npc.jamgyeol b{border-color:#d4b294;color:#ffe9d5}
 
 
-/* 잠결 초상화도 다른 대화 일러스트와 동일하게 대화창 우측 상단에 고정한다. */
+/* 잠결 초상화의 표시 효과만 관리한다. 위치는 playerSpeech 공통 규칙을 따른다. */
 #dialogLayer .gyun-jamgyeol-portrait {
-  position:absolute!important;
-  left:auto!important; right:0!important; top:0!important; bottom:auto!important;
-  transform:translateX(100%)!important;
-  width:min(440px,35vw)!important;
-  height:min(690px,78vh)!important;
-  max-width:38vw!important;
-  object-fit:contain!important;
-  object-position:top right!important;
-  z-index:4!important;
   display:block!important;
   opacity:0!important;
   transition:opacity .15s ease!important;
