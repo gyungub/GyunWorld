@@ -76,17 +76,11 @@
 .abyss-hideout .hideout-npc.jamgyeol b{border-color:#d4b294;color:#ffe9d5}
 
 
-/* 잠결 초상화를 대화창 자체에 고정한다. 대화창 높이가 바뀌어도 아래쪽 끝에 붙는다. */
-#dialogLayer .game-dialog.has-jamgyeol-portrait {
-  position:relative!important;
-  overflow:visible!important;
-  z-index:302!important;
-}
-#dialogLayer .game-dialog .gyun-jamgyeol-portrait {
+/* 잠결 초상화는 대화창과 별도 배치해 대화창의 원래 위치와 크기를 유지한다. */
+#dialogLayer .gyun-jamgyeol-portrait {
   position:absolute!important;
-  left:calc(100% + 12px)!important;
   right:auto!important;
-  bottom:0!important;
+  bottom:15px;
   width:auto!important;
   height:min(78vh,760px)!important;
   max-width:38vw!important;
@@ -99,10 +93,9 @@
   pointer-events:none!important;
   background:transparent!important;
 }
-#dialogLayer .game-dialog .gyun-jamgyeol-portrait.is-loaded { opacity:1!important; }
+#dialogLayer .gyun-jamgyeol-portrait.is-loaded { opacity:1!important; }
 @media(max-width:700px){
-  #dialogLayer .game-dialog .gyun-jamgyeol-portrait {
-    left:calc(100% + 6px)!important;
+  #dialogLayer .gyun-jamgyeol-portrait {
     height:min(52vh,460px)!important;
     max-width:34vw!important;
   }
