@@ -112,23 +112,10 @@ window.GyunAbyss = {
       portrait.onerror=()=>{portrait.remove();console.error("[GyunWorld] 잠결 초상화 파일을 불러오지 못했습니다:",portrait.src);};
       portrait.onload=()=>portrait.classList.add("is-loaded");
       const dialog=layer.querySelector(".game-dialog");
-      layer.appendChild(portrait);
-      const placePortrait=()=>{
-        if(!dialog.isConnected||!portrait.isConnected)return;
-        const layerRect=layer.getBoundingClientRect();
-        const dialogRect=dialog.getBoundingClientRect();
-        portrait.style.left=(dialogRect.right-layerRect.left+12)+"px";
-        portrait.style.bottom=(layerRect.bottom-dialogRect.bottom)+"px";
-      };
-      placePortrait();
-      const portraitObserver=new ResizeObserver(placePortrait);
-      portraitObserver.observe(dialog);
-      window.addEventListener("resize",placePortrait);
-      portrait.dataset.anchorObserver="active";
-      portrait._anchorObserver=portraitObserver;
-      portrait._anchorResize=placePortrait;
+      // Absolute positioning keeps the dialogue box's original size and position.
+      dialog.appendChild(portrait);
     }
-    const wrap=layer.querySelector(".abyss-panel-actions");actions.forEach(a=>{const b=document.createElement("button");b.className="game-dialog-close";b.textContent=a.label;b.onclick=()=>{const portrait=layer.querySelector(".gyun-jamgyeol-portrait");if(portrait?._anchorObserver)portrait._anchorObserver.disconnect();if(portrait?._anchorResize)window.removeEventListener("resize",portrait._anchorResize);layer.innerHTML="";GyunGame.dialogOpen=false;a.run();};wrap.appendChild(b);});
+    const wrap=layer.querySelector(".abyss-panel-actions");actions.forEach(a=>{const b=document.createElement("button");b.className="game-dialog-close";b.textContent=a.label;b.onclick=()=>{layer.innerHTML="";GyunGame.dialogOpen=false;a.run();};wrap.appendChild(b);});
   },
   showToast(message){GyunGame.showToast(message);}
 };
