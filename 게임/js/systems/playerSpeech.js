@@ -118,36 +118,26 @@
         padding:0!important; display:flex!important; flex-direction:column!important;
         justify-content:flex-end!important; pointer-events:auto!important; overflow:visible!important;
       }
-      /* Every dialogue illustration is attached to the dialogue window's north-east corner. */
+      /* Portrait bottom-right corner touches the dialogue panel's top-right corner. */
       #gyunDialogue .dialogue-panel {
         position:relative!important; z-index:3!important; width:100%!important;
         margin:0 auto!important; overflow:visible!important;
       }
       #gyunDialogue .dialogue-player-portrait,
       #gyunDialogue .dialogue-portrait,
-      #gyunDialogue .gyun-protagonist-portrait {
+      #gyunDialogue .gyun-protagonist-portrait,
+      #dialogLayer .gyun-protagonist-portrait,
+      #dialogLayer .gyun-jamgyeol-portrait {
         display:block!important; position:absolute!important;
-        left:auto!important; right:0!important; top:0!important; bottom:auto!important;
-        transform:translateX(100%)!important;
+        left:auto!important; right:0!important; top:auto!important; bottom:100%!important;
+        transform:none!important;
         width:min(440px,35vw)!important; height:min(690px,78vh)!important;
-        object-fit:contain!important; object-position:top right!important;
+        object-fit:contain!important; object-position:bottom right!important;
         z-index:4!important; pointer-events:none!important;
         background:transparent!important; background-color:transparent!important; filter:none!important;
       }
       #gyunDialogue:has(.dialogue-portrait.gyun-protagonist-active) {
         background:transparent!important;
-      }
-      #dialogLayer .game-dialog {overflow:visible!important}
-      #dialogLayer .gyun-protagonist-portrait,
-      #dialogLayer .gyun-jamgyeol-portrait {
-        display:block!important; position:absolute!important;
-        left:auto!important; right:0!important; top:0!important; bottom:auto!important;
-        transform:translateX(100%)!important;
-        width:min(440px,35vw)!important; height:min(690px,78vh)!important;
-        object-fit:contain!important; object-position:top right!important;
-        z-index:4!important; pointer-events:none!important;
-        background:transparent!important; background-color:transparent!important;
-        filter:none!important;
       }
       #dialogLayer .game-dialog {overflow:visible!important}
       #dialogLayer .game-dialog-name,
