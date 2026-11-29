@@ -106,7 +106,7 @@ window.GyunAbyss = {
     if(String(title).includes("잠결")){
       const portrait=document.createElement("img");
       portrait.className="gyun-jamgyeol-portrait";
-      portrait.src="../../캐릭터/완성본/잠결_대화창.webp";
+      portrait.src="../../캐릭터/완성본/잠결.png";
       portrait.alt="잠결";
       portrait.decoding="async";
       portrait.onerror=()=>{portrait.remove();console.error("[GyunWorld] 잠결 초상화 파일을 불러오지 못했습니다:",portrait.src);};
