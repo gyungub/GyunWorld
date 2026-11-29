@@ -108,8 +108,10 @@ window.GyunAbyss = {
       portrait.className="gyun-jamgyeol-portrait";
       portrait.src="../../캐릭터/완성본/잠결_대화창.webp";
       portrait.alt="잠결";
-      portrait.onerror=()=>portrait.remove();
-      layer.querySelector(".game-dialog").appendChild(portrait);
+      portrait.decoding="async";
+      portrait.onerror=()=>{portrait.remove();console.error("[GyunWorld] 잠결 초상화 파일을 불러오지 못했습니다:",portrait.src);};
+      portrait.onload=()=>portrait.classList.add("is-loaded");
+      layer.appendChild(portrait);
     }
     const wrap=layer.querySelector(".abyss-panel-actions");actions.forEach(a=>{const b=document.createElement("button");b.className="game-dialog-close";b.textContent=a.label;b.onclick=()=>{layer.innerHTML="";GyunGame.dialogOpen=false;a.run();};wrap.appendChild(b);});
   },
