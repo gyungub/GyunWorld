@@ -102,6 +102,15 @@ window.GyunAbyss = {
     const layer=document.getElementById("dialogLayer");if(!layer)return;GyunGame.dialogOpen=true;GyunGame.keys={};
     layer.innerHTML='<div class="game-dialog west-dialog"><div class="game-dialog-name"></div><div class="game-dialog-text"></div><div class="abyss-panel-actions"></div></div>';
     layer.querySelector(".game-dialog-name").textContent=title;layer.querySelector(".game-dialog-text").textContent=message;
+    // 잠결이 직접 말할 때만 전용 초상화를 대화창 오른쪽에 표시한다.
+    if(String(title).includes("잠결")){
+      const portrait=document.createElement("img");
+      portrait.className="gyun-jamgyeol-portrait";
+      portrait.src="../../캐릭터/완성본/잠결_대화창.webp";
+      portrait.alt="잠결";
+      portrait.onerror=()=>portrait.remove();
+      layer.querySelector(".game-dialog").appendChild(portrait);
+    }
     const wrap=layer.querySelector(".abyss-panel-actions");actions.forEach(a=>{const b=document.createElement("button");b.className="game-dialog-close";b.textContent=a.label;b.onclick=()=>{layer.innerHTML="";GyunGame.dialogOpen=false;a.run();};wrap.appendChild(b);});
   },
   showToast(message){GyunGame.showToast(message);}
