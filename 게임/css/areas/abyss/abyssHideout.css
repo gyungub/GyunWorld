@@ -76,27 +76,29 @@
 .abyss-hideout .hideout-npc.jamgyeol b{border-color:#d4b294;color:#ffe9d5}
 
 
-/* Jamgyeol dialogue portrait: right side, protagonist remains on the left */
-#dialogLayer .game-dialog { position:relative!important; overflow:visible!important; }
+/* Jamgyeol dialogue portrait: render as a sibling of the panel on the right */
 #dialogLayer .gyun-jamgyeol-portrait {
   position:absolute!important;
-  right:-220px!important;
-  bottom:calc(100% - 12px)!important;
-  width:min(440px,35vw)!important;
-  height:min(690px,78vh)!important;
+  right:2.5vw!important;
+  bottom:0!important;
+  width:auto!important;
+  height:min(78vh,760px)!important;
+  max-width:38vw!important;
   object-fit:contain!important;
   object-position:bottom center!important;
-  z-index:1!important;
+  z-index:301!important;
+  display:block!important;
+  opacity:0!important;
+  transition:opacity .15s ease!important;
   pointer-events:none!important;
   background:transparent!important;
 }
-#dialogLayer .game-dialog-name,
-#dialogLayer .game-dialog-text,
-#dialogLayer .abyss-panel-actions { position:relative!important; z-index:2!important; }
+#dialogLayer .gyun-jamgyeol-portrait.is-loaded { opacity:1!important; }
+#dialogLayer .game-dialog { z-index:302!important; }
 @media(max-width:700px){
   #dialogLayer .gyun-jamgyeol-portrait {
-    right:-8px!important;
-    width:44vw!important;
-    height:48vh!important;
+    right:0!important;
+    height:min(52vh,460px)!important;
+    max-width:48vw!important;
   }
 }
