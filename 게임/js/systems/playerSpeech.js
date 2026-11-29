@@ -136,6 +136,17 @@
         z-index:4!important; pointer-events:none!important;
         background:transparent!important; background-color:transparent!important; filter:none!important;
       }
+      #dialogLayer .game-dialog-portrait-wrap {
+        position:absolute!important; left:auto!important; right:0!important;
+        top:auto!important; bottom:100%!important; transform:none!important;
+        width:250px!important; height:340px!important;
+        display:flex!important; justify-content:flex-end!important; align-items:flex-end!important;
+        z-index:4!important; pointer-events:none!important; overflow:visible!important;
+      }
+      #dialogLayer .game-dialog-portrait {
+        display:block!important; max-width:100%!important; max-height:100%!important;
+        object-fit:contain!important; object-position:bottom right!important;
+      }
       #gyunDialogue:has(.dialogue-portrait.gyun-protagonist-active) {
         background:transparent!important;
       }
@@ -199,6 +210,20 @@
     };
     attachChurchPortraits();
     new MutationObserver(attachChurchPortraits).observe(document.body, {childList:true, subtree:true});
+
+    // Legacy NPC portrait wrappers are also anchored to the dialogue's top-right corner.
+    const dialogLayer = document.getElementById("dialogLayer");
+    if (dialogLayer) {
+      const attachLegacyPortraits = () => {
+        const dialog = dialogLayer.querySelector(".game-dialog");
+        if (!dialog) return;
+        dialogLayer.querySelectorAll(".game-dialog-portrait-wrap")
+          .forEach(wrap => { if (wrap.parentElement !== dialog) dialog.appendChild(wrap); });
+      };
+      attachLegacyPortraits();
+      new MutationObserver(attachLegacyPortraits)
+        .observe(dialogLayer, {childList:true, subtree:true});
+    }
   }
 
   function restorePending() {
