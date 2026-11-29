@@ -118,43 +118,38 @@
         padding:0!important; display:flex!important; flex-direction:column!important;
         justify-content:flex-end!important; pointer-events:auto!important; overflow:visible!important;
       }
-      #gyunDialogue .dialogue-player-portrait {
-        display:block!important; position:absolute!important; left:2%!important; right:auto!important;
-        bottom:145px!important; width:min(440px,35vw)!important; height:min(690px,78vh)!important;
-        object-fit:contain!important; object-position:bottom center!important; z-index:1!important;
-        pointer-events:none!important; background:transparent!important; filter:none!important;
-      }
-      #gyunDialogue .dialogue-portrait {
-        position:absolute!important; left:auto!important; right:2%!important;
-        top:-170px!important; bottom:auto!important; width:min(440px,35vw)!important; height:min(650px,72vh)!important
-        object-fit:contain!important; object-position:bottom center!important; z-index:1!important;
-        pointer-events:none!important; background:transparent!important; filter:none!important;
-      }
+      /* Every dialogue illustration is attached to the dialogue window's north-east corner. */
       #gyunDialogue .dialogue-panel {
-        position:relative!important; z-index:3!important; width:min(850px,72%)!important;
-        margin:0 auto!important;
+        position:relative!important; z-index:3!important; width:100%!important;
+        margin:0 auto!important; overflow:visible!important;
       }
-      #gyunDialogue .dialogue-portrait.gyun-protagonist-active {
-        display:block!important; position:absolute!important; left:2%!important; right:auto!important;
-        top:-160px!important; bottom:auto!important; width:min(440px,35vw)!important;
-        height:min(690px,78vh)!important; object-fit:contain!important;
-        object-position:bottom center!important; z-index:1!important;
-        pointer-events:none!important; background:transparent!important;
-        background-color:transparent!important; filter:none!important;
+      #gyunDialogue .dialogue-player-portrait,
+      #gyunDialogue .dialogue-portrait,
+      #gyunDialogue .gyun-protagonist-portrait {
+        display:block!important; position:absolute!important;
+        left:auto!important; right:0!important; top:0!important; bottom:auto!important;
+        transform:translateX(100%)!important;
+        width:min(440px,35vw)!important; height:min(690px,78vh)!important;
+        object-fit:contain!important; object-position:top right!important;
+        z-index:4!important; pointer-events:none!important;
+        background:transparent!important; background-color:transparent!important; filter:none!important;
       }
       #gyunDialogue:has(.dialogue-portrait.gyun-protagonist-active) {
         background:transparent!important;
       }
       #dialogLayer .game-dialog {overflow:visible!important}
-      #dialogLayer .gyun-protagonist-portrait {
-        position:absolute!important; left:2%!important; right:auto!important;
-        bottom:calc(100% - 10px)!important;
+      #dialogLayer .gyun-protagonist-portrait,
+      #dialogLayer .gyun-jamgyeol-portrait {
+        display:block!important; position:absolute!important;
+        left:auto!important; right:0!important; top:0!important; bottom:auto!important;
+        transform:translateX(100%)!important;
         width:min(440px,35vw)!important; height:min(690px,78vh)!important;
-        object-fit:contain!important; object-position:bottom center!important;
-        z-index:1!important; pointer-events:none!important;
+        object-fit:contain!important; object-position:top right!important;
+        z-index:4!important; pointer-events:none!important;
         background:transparent!important; background-color:transparent!important;
         filter:none!important;
       }
+      #dialogLayer .game-dialog {overflow:visible!important}
       #dialogLayer .game-dialog-name,
       #dialogLayer .game-dialog-text,
       #dialogLayer .west-actions,
@@ -196,6 +191,24 @@
       }
     `;
     document.head.appendChild(style);
+
+    // The church dialogue creates portraits as siblings of the panel.
+    // Move them into the panel so their position is measured from its NE corner.
+    const attachChurchPortraits = () => {
+      const root = document.getElementById("gyunDialogue");
+      if (!root || root.dataset.gyunPortraitAnchor === "1") return;
+      root.dataset.gyunPortraitAnchor = "1";
+      const movePortraits = () => {
+        const panel = root.querySelector(".dialogue-panel");
+        if (!panel) return;
+        root.querySelectorAll(".dialogue-player-portrait, .dialogue-portrait, .gyun-protagonist-portrait")
+          .forEach(portrait => { if (portrait.parentElement !== panel) panel.appendChild(portrait); });
+      };
+      new MutationObserver(movePortraits).observe(root, {childList:true, subtree:true});
+      movePortraits();
+    };
+    attachChurchPortraits();
+    new MutationObserver(attachChurchPortraits).observe(document.body, {childList:true, subtree:true});
   }
 
   function restorePending() {
