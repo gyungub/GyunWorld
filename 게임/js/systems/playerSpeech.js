@@ -123,10 +123,20 @@
         position:relative!important; z-index:3!important; width:min(850px,72%)!important;
         margin:0 auto!important; overflow:visible!important;
       }
+      /* The protagonist portrait belongs on the LEFT side of the dialogue. */
       #gyunDialogue .dialogue-player-portrait,
       #gyunDialogue .dialogue-portrait,
       #gyunDialogue .gyun-protagonist-portrait,
-      #dialogLayer .gyun-protagonist-portrait,
+      #dialogLayer .gyun-protagonist-portrait {
+        display:block!important; position:absolute!important;
+        left:0!important; right:auto!important; top:auto!important; bottom:100%!important;
+        transform:none!important;
+        width:min(440px,35vw)!important; height:min(690px,78vh)!important;
+        object-fit:contain!important; object-position:bottom left!important;
+        z-index:4!important; pointer-events:none!important;
+        background:transparent!important; background-color:transparent!important; filter:none!important;
+      }
+      /* Jamgyeol remains on the RIGHT, only in Jamgyeol's own dialogue. */
       #dialogLayer .gyun-jamgyeol-portrait {
         display:block!important; position:absolute!important;
         left:auto!important; right:0!important; top:auto!important; bottom:100%!important;
@@ -247,6 +257,11 @@
         ps.node.onerror = ps.onerror;
         if (!ps.hadActiveClass) ps.node.classList.remove("gyun-protagonist-active");
       }
+      (ps.hiddenJamgyeol || []).forEach(({node,display,visibility}) => {
+        if (!node.isConnected) return;
+        node.style.display = display;
+        node.style.visibility = visibility;
+      });
     }
     p.hidden.forEach(({node,display,disabled}) => {
       if (node.isConnected) { node.style.display = display; node.disabled = disabled; }
@@ -312,13 +327,19 @@
       portrait.alt = "주인공";
       root.appendChild(portrait);
     }
+    const hiddenJamgyeol = [...document.querySelectorAll(".gyun-jamgyeol-portrait")].map(node => ({
+      node, display:node.style.display, visibility:node.style.visibility
+    }));
+    // A protagonist line must never show Jamgyeol's separate portrait.
+    hiddenJamgyeol.forEach(({node}) => { node.style.display = "none"; });
     const portraitState = {
       node:portrait,
       created:createdPortrait,
       src:portrait.getAttribute("src"),
       display:portrait.style.display,
       hadActiveClass:portrait.classList.contains("gyun-protagonist-active"),
-      onerror:portrait.onerror
+      onerror:portrait.onerror,
+      hiddenJamgyeol
     };
     portrait.onerror = () => { portrait.style.display = "none"; };
     portrait.src = "../../캐릭터/완성본/주인공_투명배경.png";
