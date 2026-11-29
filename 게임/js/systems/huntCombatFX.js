@@ -4,7 +4,9 @@
   if (!H || H.__fxInstalled) return;
   H.__fxInstalled = true;
 
-  const styleId = "huntCombatFXStyle";
+  let cooldownUi = null;
+  let lastCooldownPaint = 0;
+  const COOLDOWN_PAINT_INTERVAL = 120;
   function ensure() {
     const field = document.querySelector(".hunt-field");
     if (!field) return null;
@@ -105,24 +107,35 @@
     this.updateCombatCooldowns();
   };
 
-  H.updateCombatCooldowns = function() {
-    const ui = ensure();
-    if (!ui) return;
+  H.updateCombatCooldowns = function(force = false) {
     const now = performance.now();
+    if (!force && now - lastCooldownPaint < COOLDOWN_PAINT_INTERVAL) return;
+    lastCooldownPaint = now;
+    if (!cooldownUi || !cooldownUi.cooldowns?.isConnected || !cooldownUi.field?.isConnected) {
+      cooldownUi = ensure();
+    }
+    const ui = cooldownUi;
+    if (!ui) return;
     const items = [
       ["attack", this.lastAttack, 480],
       ["skill", this.lastSkill, 3200],
       ["dodge", this.dodgeUntil - 1250, 2250]
     ];
-    items.forEach(([id, started, duration]) => {
-      const node = ui.cooldowns.querySelector('[data-cd="' + id + '"]');
-      if (!node) return;
+    if (!this.__cooldownNodes) {
+      this.__cooldownNodes = items.map(([id]) => {
+        const node = ui.cooldowns.querySelector('[data-cd="' + id + '"]');
+        return node ? {node, label:node.querySelector("small")} : null;
+      });
+    }
+    this.__cooldownNodes.forEach((entry, index) => {
+      if (!entry) return;
+      const [, started, duration] = items[index];
       const elapsed = now - started;
       const remain = Math.max(0, duration - elapsed);
       const pct = Math.max(0, Math.min(100, remain / duration * 100));
-      node.style.setProperty("--cooldown", (100 - pct) + "%");
-      node.classList.toggle("cooling", remain > 0);
-      node.querySelector("small").textContent = remain > 0 ? (remain / 1000).toFixed(1) + "초" : "준비 완료";
+      entry.node.style.setProperty("--cooldown", (100 - pct) + "%");
+      entry.node.classList.toggle("cooling", remain > 0);
+      if (entry.label) entry.label.textContent = remain > 0 ? (remain / 1000).toFixed(1) + "초" : "준비 완료";
     });
   };
 
