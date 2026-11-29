@@ -126,7 +126,7 @@
       }
       #gyunDialogue .dialogue-portrait {
         position:absolute!important; left:auto!important; right:2%!important;
-        top:-120px!important; bottom:auto!important; width:min(440px,35vw)!important; height:min(650px,72vh)!important
+        top:-150px!important; bottom:auto!important; width:min(440px,35vw)!important; height:min(650px,72vh)!important
         object-fit:contain!important; object-position:bottom center!important; z-index:1!important;
         pointer-events:none!important; background:transparent!important; filter:none!important;
       }
