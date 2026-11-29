@@ -212,8 +212,10 @@
     new MutationObserver(attachChurchPortraits).observe(document.body, {childList:true, subtree:true});
 
     // Legacy NPC portrait wrappers are also anchored to the dialogue's top-right corner.
-    const dialogLayer = document.getElementById("dialogLayer");
-    if (dialogLayer) {
+    const installLegacyPortraitAnchor = () => {
+      const dialogLayer = document.getElementById("dialogLayer");
+      if (!dialogLayer || dialogLayer.dataset.gyunPortraitAnchor === "1") return;
+      dialogLayer.dataset.gyunPortraitAnchor = "1";
       const attachLegacyPortraits = () => {
         const dialog = dialogLayer.querySelector(".game-dialog");
         if (!dialog) return;
@@ -223,7 +225,10 @@
       attachLegacyPortraits();
       new MutationObserver(attachLegacyPortraits)
         .observe(dialogLayer, {childList:true, subtree:true});
-    }
+    };
+    installLegacyPortraitAnchor();
+    new MutationObserver(installLegacyPortraitAnchor)
+      .observe(document.body, {childList:true, subtree:true});
   }
 
   function restorePending() {
