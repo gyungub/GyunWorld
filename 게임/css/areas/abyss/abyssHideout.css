@@ -74,3 +74,29 @@
 .abyss-hideout .hideout-room.leader_chamber b{color:#f2d9c2}
 .abyss-hideout .hideout-npc.jamgyeol i{height:68px;background:linear-gradient(90deg,#22232b,#a08b80 50%,#22232b)}
 .abyss-hideout .hideout-npc.jamgyeol b{border-color:#d4b294;color:#ffe9d5}
+
+
+/* Jamgyeol dialogue portrait: right side, protagonist remains on the left */
+#dialogLayer .game-dialog { position:relative!important; overflow:visible!important; }
+#dialogLayer .gyun-jamgyeol-portrait {
+  position:absolute!important;
+  right:-220px!important;
+  bottom:calc(100% - 12px)!important;
+  width:min(440px,35vw)!important;
+  height:min(690px,78vh)!important;
+  object-fit:contain!important;
+  object-position:bottom center!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  background:transparent!important;
+}
+#dialogLayer .game-dialog-name,
+#dialogLayer .game-dialog-text,
+#dialogLayer .abyss-panel-actions { position:relative!important; z-index:2!important; }
+@media(max-width:700px){
+  #dialogLayer .gyun-jamgyeol-portrait {
+    right:-8px!important;
+    width:44vw!important;
+    height:48vh!important;
+  }
+}
